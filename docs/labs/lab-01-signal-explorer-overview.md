@@ -1,6 +1,6 @@
 # Lab 01: Signal explorer
 
-You'll load AD101 into your workspace, write your first signal scripts, and use three slider explorers (F1–F3) to measure a sine's period, peak-to-peak and RMS, compare common waveform shapes, and turn a phase difference into a time delay. Before each script runs, you'll write down the numbers you expect it to print.
+You'll load AD101 into your workspace and work through the Lab 01 notebook. In it you'll measure a sine's period, peak-to-peak and RMS off its plot, compare common waveform shapes, and turn a phase difference into a time delay. Along the way you'll predict numbers before you measure them, fill in a few lines of code, and check your work with the lab's checker.
 
 Lab package: [`labs/lab-01-signal-explorer/`](https://github.com/uoftasic/ad101/tree/main/labs/lab-01-signal-explorer)
 
@@ -8,20 +8,25 @@ Lab package: [`labs/lab-01-signal-explorer/`](https://github.com/uoftasic/ad101/
 
 - Read [Getting started](../guide/getting-started.md) and Movement I: [What is a signal?](../guide/what-is-a-signal.md), [Pitch and loudness](../guide/pitch-and-loudness.md), [A family of waveforms](../guide/a-family-of-waveforms.md) and [Two voices in time](../guide/two-voices-in-time.md).
 - Keep [Reading plots](../reference/reading-plots.md) open as a cheat sheet.
-- Have a sheet of paper or a text file for your predictions.
 
 Time: about 1.5 hours.
 
-### How the labs work
+### How the notebook works
 
-Part 1 loads the course and Part 2 is a snippet on its own. Parts 3 to 5 each pair an explorer with a snippet, and the list below explains what each of those is.
+This lab runs in a Jupyter notebook, `lab-01.ipynb`: one file that holds the lab's code, its plots and your answers. Engineers and scientists use notebooks a lot, so the lab is also a chance to get used to one.
 
-- An **explorer** is a plot window with sliders, which you open with `python3 src/explore.py --figure <id>`. The terminal stays busy until you close the window.
-- A **snippet** is a short Python script that you save as a new `.py` file in the lab folder and run with `python3 <file>.py`. Part 2 shows you how to save one, either with VS Code on your laptop or with `gedit` in the desktop (the desktop also has `nano` and `vim`). The steps suggest a file name for each snippet, but any name works. Snippets use only numpy and matplotlib.
+A notebook is a column of cells. Text cells explain a step, and code cells hold Python that you run.
 
-Run explorers and snippets from the lab folder, which Part 2 takes you to. If you open a new terminal partway through, run `mod ad101` and `cd labs/lab-01-signal-explorer` first, to get back to the lab folder. Your snippet files are under `/foss/designs`, which is your `workspace` folder on the host, so they survive a container restart.
+- To run a cell, click it and press **Shift+Enter**. Its output (a plot, a printed line or an explorer) appears under it, and the selection moves to the next cell. The number in `[ ]` to the left of a cell shows the order the cells ran in.
+- A `___` in a code cell, with a `# TODO` comment on the same line, is a blank for you to fill in. A cell with a blank left in it stops with a `BlankError` that names the line, for example `BlankError: Line 5 of this cell has a blank (___) to fill in:`.
+- A cell that starts with `# Your answer` is where you record a number. Replace each `None` with the number, in the unit the comment gives, and run the cell. Predictions aren't graded, but fill them in before you measure.
+- A cell that says *Write your answer here.* is for a sentence or two. Double-click it, replace that line with your answer, and press Shift+Enter.
 
-## Part 1: Load the course
+Python remembers everything from the cells you've run, in the order you ran them. If you've edited a cell above, or run cells out of order, use **Kernel → Restart Kernel and Run All Cells** before you read your results.
+
+The notebook is a file in the lab folder, under `/foss/designs`, which is your `workspace` folder on the host. JupyterLab saves your changes to that file as you work, and **Ctrl+S** saves straight away, so there's nothing to copy anywhere else, and the notebook survives a container restart.
+
+## Part 1: Load the course and open the notebook
 
 If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic101/labs/lab-03-launch-the-workbench-overview.html) first.
 
@@ -57,84 +62,62 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
    === All checks passed ===
    ```
 
-   We checked the outputs printed in Labs 01–05 with these numpy and matplotlib versions, in the IIC-OSIC-TOOLS 2026.08 image that the workbench runs. If your versions differ and a printed number disagrees with these pages, the difference may come from the version rather than from your code. The backend is the part of matplotlib that opens plot windows, and the `matplotlib backend:` line names the GUI toolkit that matplotlib found to do it. `adsig` is the course's small signal library, in `labs/common/`, and the explorers use it, so the `adsig smoke` line checks that it works.
+   We checked the outputs in Labs 01–05 with these numpy and matplotlib versions, in the IIC-OSIC-TOOLS 2026.08 image that the workbench runs. If your versions differ and a number disagrees with these pages, the difference may come from the version rather than from your code. `adsig` is the course's small signal library, in `labs/common/`, and the explorers use it, so the `adsig smoke` line checks that it works.
 
-If `check_env.py` prints one of these lines, here's what to do:
+   If `check_env.py` prints `FAIL numpy` or `FAIL matplotlib`, run `pip install --user numpy matplotlib` in the desktop terminal, then run `check_env.py` again. The packages are installed inside the container rather than in your `workspace` folder, so you'll have to repeat the install if you remove the container. For anything else about the desktop, Docker or `mod`, see IC101's [Troubleshooting](https://uoftasic.com/ic101/reference/troubleshooting.html) page.
 
-| What you see | What to do |
-|---|---|
-| `WARN no interactive GUI backend (Agg / headless)` | matplotlib has no way to open a window, so the explorers won't work. First check that you ran `check_env.py` in a terminal in the noVNC desktop, not on your host. If you did, see "If the GUI won't open" in [Python in the workbench](../reference/python-in-the-workbench.md). |
-| `FAIL numpy` or `FAIL matplotlib` | Run `pip install --user numpy matplotlib` in the desktop terminal, then run `check_env.py` again. The packages are installed inside the container rather than in your `workspace` folder, so you'll have to repeat the install if you remove the container. |
+4. Go to the lab folder and open the notebook:
 
-For anything else about the desktop, Docker or `mod`, see IC101's [Troubleshooting](https://uoftasic.com/ic101/reference/troubleshooting.html) page.
+   ```bash
+   cd labs/lab-01-signal-explorer
+   jupyter lab --ip=localhost lab-01.ipynb
+   ```
+
+   The terminal fills with JupyterLab's log and stays busy while JupyterLab runs, so leave it open. The log includes some warnings, such as `[W ...] All authentication is disabled` and `Kernel is running over TCP without encryption`. You can ignore them: JupyterLab only listens inside the container.
+
+   You should see Firefox open on the desktop after a few seconds, with `lab-01.ipynb` open in JupyterLab: the lab folder's files on the left and the notebook on the right. The first time, Firefox also opens a "Firefox Privacy Notice" tab, which you can close, and JupyterLab asks whether you'd like to be notified about Jupyter news; either answer is fine.
+
+   Don't leave out `--ip=localhost`. Without it, Firefox opens `http://0.0.0.0:8888/...` and shows "Unable to connect". If that happens, or Firefox doesn't open, go to <http://127.0.0.1:8888/lab> in Firefox, one of the addresses JupyterLab prints in the terminal.
+
+5. Click the code cell under Setup and press Shift+Enter.
+
+   You should see `[1]:` to the left of the cell and no output under it.
 
 ## Part 2: Plot your first signal
 
 What does the pair of arrays from [What is a signal?](../guide/what-is-a-signal.md) look like as a plot?
 
-1. Go to the lab folder:
+1. In the Part 2, step 1 answer cell, predict how many full cycles of a 440 Hz sine fit in a 50 ms window, and run the cell.
 
-   ```bash
-   cd labs/lab-01-signal-explorer
-   ```
+2. The step 2 cell is the pair of arrays from [What is a signal?](../guide/what-is-a-signal.md), plus four lines that plot them. Fill in the blank in the `t` line, the time between two samples at 10,000 samples per second, and run the cell.
 
-2. Save this as `first_signal.py` in the lab folder. It's the pair of arrays from [What is a signal?](../guide/what-is-a-signal.md), plus four lines that plot them:
+   You should see a plot under the cell, with "Figure 1" above it. If you run the cell before you fill in the blank, it stops with a `BlankError` instead; fill in the blank and run it again.
 
-   ```python
-   import numpy as np
-   import matplotlib.pyplot as plt
+3. Measure the signal on the plot. Every plot in the notebook has the same tools:
 
-   t = np.arange(0, 0.05, 1 / 10_000)   # 50 ms of timestamps, 10,000 per second
-   v = np.sin(2 * np.pi * 440 * t)      # a voltage at each of those timestamps
+   - Move the pointer over the plot, and its position appears under the plot as `(x, y) = (…, …)`: x is the time in ms and y the voltage in V.
+   - A column of buttons appears on the left of the plot. To zoom in, click the square button, then drag a box over the part you want to see. The house button at the top takes you back to the whole plot.
+   - To read a time, put the pointer on the feature (a crest, or the edge of a pulse) and read x. Zoom in first if the feature is narrow.
 
-   plt.plot(t * 1e3, v)          # ×1e3 to show milliseconds instead of seconds
-   plt.xlabel("Time (ms)")
-   plt.ylabel("Voltage (V)")
-   plt.show()
-   ```
+   Then fill in the step 3 answer cell: the time from one crest to the next, in milliseconds, and the number of full cycles from 0 to 50 ms.
 
-   The lab folder is `/foss/designs/modules/ad101/labs/lab-01-signal-explorer` in the desktop and `modules/ad101/labs/lab-01-signal-explorer` inside your `workspace` folder on your laptop (the host). These are the same folder, as IC101's [The workbench desktop](https://uoftasic.com/ic101/guide/launch-novnc.html#your-files-on-your-laptop-and-in-the-desktop) explains, so you can make the file from either side, in one of these two ways:
-
-   - With VS Code on your laptop: open your `workspace` folder in VS Code, as in [IC101 Lab 03, Part 6](https://uoftasic.com/ic101/labs/lab-03-launch-the-workbench-overview.html#part-6-edit-a-file-from-your-laptop). In the Explorer, click the folder `modules/ad101/labs/lab-01-signal-explorer` to select it, then click the New File button in the Explorer toolbar and name the file `first_signal.py`. Copy the code above, paste it into the new file with Ctrl+V (Cmd+V on macOS), and press Ctrl+S (Cmd+S) to save it.
-   - With gedit in the desktop: in the desktop terminal, which step 1 left in the lab folder, run `gedit first_signal.py &`. A gedit window titled `first_signal.py` opens, and the `&` gives you the terminal back while gedit stays open. To paste the code, copy it on this page, click the clipboard icon in the noVNC sidebar, and paste the code into the text box that opens. Then click in the gedit window and press Ctrl+V. In gedit it's plain Ctrl+V; Ctrl+Shift+V is the terminal's paste. Press Ctrl+S to save. When you paste, gedit prints a `Gtk-WARNING` line about `org.xfce.Session.Manager.Inhibit` in the terminal, which doesn't affect your file.
-
-   Then, in the desktop terminal, check that the file is in the lab folder:
-
-   ```bash
-   ls
-   ```
-
-   You should see `first_signal.py` next to the lab's own files and folders:
-
-   ```text
-   first_signal.py  README.md  requirements.txt  results  src
-   ```
-
-   If `first_signal.py` isn't in the list, it went into another folder. Save it again in `lab-01-signal-explorer`.
-
-3. Before you run it, work out how many full cycles of a 440 Hz sine fit in the 50 ms window and write the number down. Then run it with `python3 first_signal.py`.
-
-You should see a sine wave swinging between −1 V and +1 V across 0 to 50 ms. It's one held note, A4 at 440 Hz, and 22 cycles of it fit in the window. Close the window to get the terminal back.
+4. Answer the question under the answer cell: does your count agree with your prediction?
 
 ## Part 3: Measure a sine (F1)
 
 How does each of a sine's four knobs (amplitude, frequency, phase and DC offset) change its period, peak-to-peak and RMS?
 
-1. Open the sine explorer:
-
-   ```bash
-   python3 src/explore.py --figure f1
-   ```
+1. Run the Part 3 cell, `sine_explorer()`, to open the sine explorer F1.
 
    ![F1](../assets/img/f01-sine-explorer.png)
 
-2. Leave the sliders at their starting values (amplitude 1, 100 Hz, phase 0°, DC offset 0) and read the box in the top-left corner of the plot.
+   You should see a plot with a box of readouts in its top-left corner and a dashed vertical line, and four sliders under it: Amplitude, Freq (Hz), Phase (°) and DC offset. They start at amplitude 1, 100 Hz, phase 0° and DC offset 0. The dashed line marks one period, and the box shows the period T, the frequency f, the peak-to-peak and the RMS.
 
-   You should see `T = 10.00 ms   f = 100 Hz` and `pk-pk = 2.00 V   RMS = 0.707 V`. The dashed vertical line marks one period.
+2. With every slider at its starting value, measure the period (crest to crest) and the peak-to-peak (from the lowest point to the highest) on the plot, and read the RMS from the box. Record the three numbers in the step 2 answer cell, then compare your two plot measurements with T and pk-pk in the box.
 
-3. Drag Amplitude, Freq (Hz), Phase (°) and DC offset one at a time, putting each back to its starting value before you move the next. Before each drag, write down what you expect the readout to do. The formulas $T = 1/f$, peak-to-peak $= 2A$ and $\mathrm{RMS} = A/\sqrt{2}$ tell you what Amplitude and Freq will do; for Phase and DC offset you'll have to make a guess.
+3. Move the sliders one at a time, and put each one back to its starting value before you move the next. First predict what each will do: in the answer cell, work out the period with Freq at 200 Hz from $T = 1/f$, and the RMS with Amplitude at 2 from $\mathrm{RMS} = A/\sqrt{2}$. For Phase and DC offset you'll have to make a guess, which goes in the cell below.
 
-   You should see the period marker track $T = 1/f$, RMS stay at about 0.707× the amplitude while DC is 0, Phase slide the wave sideways, and the DC slider lift the whole wave without changing the size of the wiggle. With DC offset at 0.5 and the other sliders at their starting values, the box reads `pk-pk = 2.00 V   RMS = 0.866 V`.
+   Then move each slider and record the four readings the next answer cell asks for: the period with Freq at 200 Hz, measured on the plot, the RMS with Amplitude at 2, and the pk-pk and RMS with DC offset at 0.5, all three from the box. In the cell after it, write down what each slider did and whether your predictions held.
 
    Why does RMS go up when you add DC, while pk-pk stays the same?
 
@@ -145,41 +128,13 @@ How does each of a sine's four knobs (amplitude, frequency, phase and DC offset)
 
    </details>
 
-   Close the window.
+4. The step 4 cell builds a sine with A = 1.5 V and f = 220 Hz, computes its period from $T = 1/f$, and measures its peak-to-peak and RMS from the samples in the array, rather than off a plot by eye. Before you touch it, use $T = 1/f$, peak-to-peak $= 2A$ and $\mathrm{RMS} = A/\sqrt{2}$ to predict what it will print, and record your predictions in the answer cell above it.
 
-4. Save this as `measure_sine.py` in the lab folder, the same way you saved `first_signal.py` in [Part 2](#part-2-plot-your-first-signal), but don't run it yet. It builds a sine at a chosen amplitude and frequency, computes the period from $T = 1/f$, and measures peak-to-peak and RMS from the samples in the array, rather than off a scope trace by eye:
+   Then fill in the cell's three blanks, `period_s`, `peak_to_peak` and `rms`, and run it.
 
-   ```python
-   import numpy as np
-   import matplotlib.pyplot as plt
+   You should see a line starting `T =` printed under the cell, and a plot with an orange dashed line at one period. Compare the printout with your predictions in the cell below.
 
-   fs = 10_000                         # samples per second
-   t = np.arange(0, 0.05, 1 / fs)      # 50 ms window
-
-   A, f = 1.5, 220.0                   # amplitude (V), frequency (Hz) — the note A3
-   v = A * np.sin(2 * np.pi * f * t)
-
-   period_s = 1 / f
-   peak_to_peak = v.max() - v.min()
-   rms = np.sqrt(np.mean(v**2))
-
-   print(f"T = {period_s*1e3:.2f} ms   pk-pk = {peak_to_peak:.2f} V   RMS = {rms:.3f} V")
-
-   plt.plot(t * 1e3, v)
-   plt.axvline(period_s * 1e3, color="orange", linestyle="--", label="one period")
-   plt.xlabel("Time (ms)")
-   plt.ylabel("Voltage (V)")
-   plt.legend()
-   plt.show()
-   ```
-
-   Before you run it, use the three formulas from step 3 to work out what it will print for A = 1.5 V and f = 220 Hz, and write the numbers down. Then run it.
-
-   You should see `T = 4.55 ms   pk-pk = 3.00 V   RMS = 1.061 V` printed, and a plot with an orange dashed line at one period.
-
-5. Pick your own values of `A` and `f`. Write down the T, pk-pk and RMS you expect, then change the two values in the script and re-run. Keep your numbers and the printout for the Finishing section at the end of this page.
-
-   You should see your predicted numbers in the printout. If a number is off by more than its last digit, recheck your arithmetic and your edit before you move on.
+5. Pick your own values of `A` and `f`. Work out the T, pk-pk and RMS you expect and record them in the step 5 answer cell. Then change the two values in the step 4 cell and run it again, and compare the printout with your predictions.
 
    If a number is off in its last digit, why?
 
@@ -194,112 +149,45 @@ How does each of a sine's four knobs (amplitude, frequency, phase and DC offset)
 
 How do square, triangle, pulse and noise differ from a sine, and what does the duty cycle change?
 
-1. Open the signal zoo:
-
-   ```bash
-   python3 src/explore.py --figure f2
-   ```
+1. Run the Part 4 cell, `signal_zoo()`, to open the signal zoo F2.
 
    ![F2](../assets/img/f02-signal-zoo.png)
 
-2. Click through sine, square, triangle, pulse and noise on the left. With pulse selected, sweep the Duty slider (it starts at 0.25), and compare 0.25 with 0.5.
+   You should see the five shapes (sine, square, triangle, pulse and noise) listed to the left of the plot, and two sliders under it: Duty, which starts at 0.25, and Amplitude.
 
-   You should see five very different shapes from the same Amplitude setting, and noise is the only one that never repeats. At 25% duty the pulse looks clearly lopsided next to the pulse at 50%. Close the window.
+2. Click through the five shapes. Then pick pulse, leave Duty at 0.25, and measure one pulse on the plot: how long it stays high, and the time from the start of one pulse to the start of the next. Record both in the answer cell, and sweep the Duty slider to compare 0.25 with 0.5. In the cell below, write which shape never repeats, what fraction of each period the pulse is on, and how that fraction compares with the Duty slider.
 
-3. Save this as `waveform_zoo.py` in the lab folder, as you saved `first_signal.py` in [Part 2](#part-2-plot-your-first-signal), and run it. It builds a sine, which it doesn't plot, and then square, pulse and triangle waves from the same time array `t`, using a `phase` variable that counts from 0 to 1 once per cycle. It also adds a noise trace:
+3. The step 3 cell builds a sine, which it doesn't plot, and then square, pulse and triangle waves from the same time array `t`, using a `phase` variable that counts from 0 to 1 once per cycle. It also adds a noise trace. Look at how the `square` line uses `phase`, then fill in the blank in the `pulse` line so the pulse is on for the first `duty` of each cycle, and run the cell.
 
-   ```python
-   import numpy as np
-   import matplotlib.pyplot as plt
+   You should see four stacked plots, square, pulse, triangle and noise, over a 20 ms window.
 
-   fs = 10_000
-   t = np.arange(0, 0.02, 1 / fs)     # 20 ms window
-   f = 200.0                          # Hz
-
-   sine = np.sin(2 * np.pi * f * t)
-
-   # phase goes 0 -> 1 once per cycle; comparing it to a threshold builds
-   # square, pulse, and triangle without any new math
-   phase = (f * t) % 1.0
-
-   square = np.where(phase < 0.5, 1.0, -1.0)          # snap high/low at the halfway point
-   pulse = np.where(phase < 0.25, 1.0, 0.0)           # on 25% of the cycle (duty = 0.25)
-   triangle = np.where(phase < 0.5, -1 + 4 * phase, 3 - 4 * phase)   # ramp up, ramp down
-   noise = 0.3 * np.random.default_rng(0).standard_normal(len(t))
-
-   fig, axes = plt.subplots(4, 1, sharex=True, figsize=(7, 6))
-   for ax, y, name in zip(axes, [square, pulse, triangle, noise], ["square", "pulse (25%)", "triangle", "noise"]):
-       ax.plot(t * 1e3, y)
-       ax.set_ylabel(name, fontsize=9)
-   axes[-1].set_xlabel("Time (ms)")
-   plt.tight_layout()
-   plt.show()
-   ```
-
-   You should see four stacked plots (square, pulse at 25%, triangle and noise) over a 20 ms window.
-
-4. Change the `0.25` in the `pulse` line to `0.5`, then to `0.75`, re-running each time.
-
-   You should see the on-time of each pulse grow. The number you changed is the duty cycle, the fraction of each cycle that the pulse is on, and you'll meet it again in [Rhythm and duty cycle](../guide/rhythm-and-duty-cycle.md).
+4. Change `duty` to `0.5`, then to `0.75`, re-running the cell each time, and write down what `duty` controls. That number is the pulse's duty cycle, and you'll meet it again in [Rhythm and duty cycle](../guide/rhythm-and-duty-cycle.md).
 
 ## Part 5: Turn phase into delay (F3)
 
 How long is a phase difference in milliseconds, and what does it do to the sum of two equal sines?
 
-1. Open the two-signal comparator:
-
-   ```bash
-   python3 src/explore.py --figure f3
-   ```
+1. Run the Part 5 cell, `two_signal_comparator()`, to open the two-signal comparator F3.
 
    ![F3](../assets/img/f03-two-signal.png)
 
    The explorer starts at Phase Δ = 60° and 100 Hz. The Phase Δ slider sets the phase difference $\phi$ between the two signals, which the readout labels Δφ. Signal A is $\sin(2\pi f t)$ and signal B is $\sin(2\pi f t + \phi)$, so B is offset from A in time by $t_{\mathrm{delay}} = \frac{\phi}{360^\circ}\,T$. With a positive $\phi$, B runs ahead of A by $t_{\mathrm{delay}}$, and the readout shows that time as `delay`.
 
-2. Before you move anything, use the formula to predict the delay for a 90° phase difference at 100 Hz, and write it down.
+2. Before you move anything, use the formula to predict the delay for a 90° phase difference at 100 Hz, and record it in the answer cell.
 
-3. Set Phase Δ to 90° and read the delay in the box.
+3. Set Phase Δ to 90°. Measure the delay on the plot, from a crest of signal B to the next crest of signal A, and record it. Compare it with your prediction and with the delay in the box.
 
-   You should see `delay = 2.500 ms`, a quarter of the 10 ms period.
+4. Sweep Phase Δ from 0° to 180° and watch the green sum A+B. Record how high the sum reaches at 0° and at 180°, and write down what happens to the sum in between.
 
-4. Sweep Phase Δ from 0° to 180° and watch the green sum A+B.
+5. In the step 5 cell you plot the two signals and their sum yourself, as two voices. Fill in its two blanks: the phase in radians, because `np.sin` works in radians, and the delay from the formula in step 2. Then run it.
 
-   You should see the sum at its tallest at 0° and cancelled to a flat line at 180°. Close the window.
+   You should see a line starting `delay =` printed under the cell, and a plot of voice A, voice B and A + B.
 
-5. Save this as `two_voices.py` in the lab folder, as you saved `first_signal.py` in [Part 2](#part-2-plot-your-first-signal), and run it:
+6. Predict the delays for phase differences of 0°, 60°, 180° and 360° at 100 Hz, and record all four. The step 6 cell is a loop that works out the delay for each of those four phases; fill in its blank with the same formula, run it, and compare the four printed delays with your predictions.
 
-   ```python
-   import numpy as np
-   import matplotlib.pyplot as plt
+7. In the step 5 cell, set `phase_deg` to `180` and run it again, then do the same with `360`, and look at the `A + B` trace each time.
 
-   fs = 10_000
-   t = np.arange(0, 0.02, 1 / fs)
-   f = 100.0                      # Hz
-   phase_deg = 90.0                # try 0, 60, 180, 360
-
-   voice_a = np.sin(2 * np.pi * f * t)
-   voice_b = np.sin(2 * np.pi * f * t + np.deg2rad(phase_deg))
-   together = voice_a + voice_b
-
-   delay_ms = (phase_deg / 360.0) * (1000.0 / f)
-   print(f"delay = {delay_ms:.3f} ms  (period = {1000.0/f:.2f} ms)")
-
-   plt.plot(t * 1e3, voice_a, label="voice A")
-   plt.plot(t * 1e3, voice_b, label="voice B")
-   plt.plot(t * 1e3, together, label="A + B", linewidth=2)
-   plt.xlabel("Time (ms)")
-   plt.ylabel("Voltage (V)")
-   plt.legend()
-   plt.show()
-   ```
-
-   You should see `delay = 2.500 ms  (period = 10.00 ms)`, the same delay F3 showed.
-
-6. Predict the delay the script will print for `phase_deg` = 0, 60, 180 and 360, and write the four numbers down. Then set `phase_deg` to each in turn and re-run.
-
-   You should see `delay = 0.000 ms`, `delay = 1.667 ms`, `delay = 5.000 ms` and `delay = 10.000 ms`. The `A + B` trace is tall at 0° and flat at 180°, and 360° looks the same as 0°.
-
-   Why is the sum flat at 180°, and why does 360° look like 0° when the delay is 10 ms?
+   Why is the sum flat at 180°, and why does 360° look the same as 0°?
 
    <details>
    <summary>Answer</summary>
@@ -308,19 +196,39 @@ How long is a phase difference in milliseconds, and what does it do to the sum o
 
    </details>
 
+## Part 6: Check your work
+
+Do your code and your measurements give the results the lab's own code does?
+
+1. Save the notebook with Ctrl+S. Then choose **Kernel → Restart Kernel and Run All Cells…** and click **Restart**. JupyterLab runs every cell from the top, ending with the check cell, and stops at the first cell that raises an error.
+
+   You should see a number in `[ ]` next to every code cell. If the run stopped at a `BlankError` or another error, fix that cell and do this step again.
+
+2. The last cell, `!python3 src/check.py`, runs the checker; to run it again on its own, click it and press Shift+Enter. The checker reads the saved notebook, runs a copy of it from the top in a fresh kernel, and doesn't change your file.
+
+   It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5% (and never needs to be closer than 0.15 ms or 0.05 V), because that's about as close as you can read a plot by eye. A number read off the box has to match it to within its last printed digit. Predictions only have to be filled in.
+
+   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`.
+
+3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer, save, and run the check cell again.
+
+The worked answers are in [`solutions/lab-01-solution.ipynb`](https://github.com/uoftasic/ad101/blob/main/labs/lab-01-signal-explorer/solutions/lab-01-solution.ipynb), for after the lab.
+
 ## Finishing
 
-You're done when `measure_sine.py`, run with an A and f you chose, prints the T, pk-pk and RMS you wrote down before running it, to within the last digit (Part 3, step 5), and `two_voices.py` prints the four delays you predicted (Part 5, step 6).
+You're done when the check cell prints `Result: PASS` (Part 6, step 2), and none of your written-answer cells still says *Write your answer here.*
+
+When you've finished for the day, choose **File → Shut Down** in JupyterLab and click **Shut Down**. JupyterLab stops, the terminal gets its prompt back, and you can close Firefox.
 
 ### Questions
 
 1. Why does RMS go up with a DC offset while peak-to-peak stays the same? (Answered in Part 3, step 3.)
-2. Why does the sum of two equal sines cancel at 180°, and come back at 360°? (Answered in Part 5, step 6.)
+2. Why does the sum of two equal sines cancel at 180°, and come back at 360°? (Answered in Part 5, step 7.)
 
 ### Submit
 
 Nothing to submit.
 
-Keep your snippet files anyway, because Lab 05 asks you to write the same kinds of pieces again and assemble them into one script.
+Keep your notebook anyway, because Lab 05 asks you to write the same kinds of pieces again and assemble them into one script.
 
 Next on the [Course path](../index.md#course-path): read Movement II, [Adding signals](../guide/adding-signals.md), [Timbre and harmonics](../guide/timbre-and-harmonics.md) and [Rhythm and duty cycle](../guide/rhythm-and-duty-cycle.md), then do [Lab 02: Harmonic builder](../labs/lab-02-harmonic-builder-overview.md).

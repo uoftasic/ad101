@@ -28,7 +28,7 @@ The terminal stays busy until you close the plot windows, so you won't get a pro
 
 ## Running the snippets
 
-The short Python snippets in Labs 01–04 import only `numpy` and `matplotlib`. Unlike the explorers, they don't need `_path.py` or `mod ad101`, so they run in any Python 3 that has those two packages, whether that's the noVNC desktop, your host machine or your own laptop. Save each snippet as its own `.py` file and run it with `python3 <file>.py`. In the desktop, anything you save under `/foss/designs` is stored in your `workspace` folder on the host, so it survives a container restart.
+The short Python snippets in Labs 02–04 import only `numpy` and `matplotlib`. Unlike the explorers, they don't need `_path.py` or `mod ad101`, so they run in any Python 3 that has those two packages, whether that's the noVNC desktop, your host machine or your own laptop. Save each snippet as its own `.py` file and run it with `python3 <file>.py`. In the desktop, anything you save under `/foss/designs` is stored in your `workspace` folder on the host, so it survives a container restart.
 
 ## GUI backend
 
