@@ -7,7 +7,7 @@ Lab package: [`labs/lab-01-signal-explorer/`](https://github.com/uoftasic/ad101/
 ## Before you start
 
 - Read [Getting started](../guide/getting-started.md) and Movement I: [What is a signal?](../guide/what-is-a-signal.md), [Pitch and loudness](../guide/pitch-and-loudness.md), [A family of waveforms](../guide/a-family-of-waveforms.md) and [Two voices in time](../guide/two-voices-in-time.md).
-- Keep [Reading plots](../reference/reading-plots.md) open as a cheat sheet.
+- Keep this page open in your own browser, next to the desktop, while you work in the notebook. Keep [Reading plots](../reference/reading-plots.md) open too, as a cheat sheet.
 
 Time: about 1.5 hours.
 
@@ -17,12 +17,12 @@ This lab runs in a Jupyter notebook, `lab-01.ipynb`: one file that holds the lab
 
 A notebook is a column of cells. Text cells explain a step, and code cells hold Python that you run.
 
-- To run a cell, click it and press **Shift+Enter**. Its output (a plot, a printed line or an explorer) appears under it, and the selection moves to the next cell. The number in `[ ]` to the left of a cell shows the order the cells ran in.
-- A `___` in a code cell, with a `# TODO` comment on the same line, is a blank for you to fill in. A cell with a blank left in it stops with a `BlankError` that names the line, for example `BlankError: Line 5 of this cell has a blank (___) to fill in:`.
-- A cell that starts with `# Your answer` is where you record a number. Replace each `None` with the number, in the unit the comment gives, and run the cell. Predictions aren't graded, but fill them in before you measure.
+- To run a cell, click it and press **Shift+Enter**. Its output (a plot, a printed line, or an explorer: a plot with sliders) appears under it, and the selection moves to the next cell. The number in `[ ]` to the left of a cell shows the order the cells ran in.
+- A `___` in a code cell, with a `# TODO:` comment on the same line saying what goes there, is a blank for you to fill in. A cell with a blank left in it stops with a `BlankError` that names the line, for example `BlankError: Line 5 of this cell has a blank (___) to fill in:`.
+- A cell that starts with `# Your answer` is where you record a number. Replace each `None` with the number, in the unit the comment gives, and run the cell. Predictions aren't graded, but the checker in Part 6 needs a number in every one, so fill them in before you measure.
 - A cell that says *Write your answer here.* is for a sentence or two. Double-click it, replace that line with your answer, and press Shift+Enter.
 
-Python remembers everything from the cells you've run, in the order you ran them. If you've edited a cell above, or run cells out of order, use **Kernel → Restart Kernel and Run All Cells** before you read your results.
+The **kernel** is the Python process that runs your cells. It remembers everything from the cells you've run, in the order you ran them. If you've edited a cell above, or run cells out of order, use **Kernel → Restart Kernel and Run All Cells** before you read your results.
 
 The notebook is a file in the lab folder, under `/foss/designs`, which is your `workspace` folder on the host. JupyterLab saves your changes to that file as you work, and **Ctrl+S** saves straight away, so there's nothing to copy anywhere else, and the notebook survives a container restart.
 
@@ -39,6 +39,8 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
    mod add ad101    # first time only: clones github.com/uoftasic/ad101 into modules/ad101
    mod ad101        # every time after that
    ```
+
+   The first time, run all three lines. After that, `mod ad101` on its own is enough.
 
    You should see `cwd: /foss/designs/modules/ad101` after `mod ad101`.
 
@@ -81,7 +83,7 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
 
 5. Click the code cell under Setup and press Shift+Enter.
 
-   You should see `[1]:` to the left of the cell and no output under it.
+   You should see `[1]:` to the left of the cell and no output under it. If you ever restart the kernel on its own, run this cell again before any other.
 
 ## Part 2: Plot your first signal
 
@@ -89,7 +91,7 @@ What does the pair of arrays from [What is a signal?](../guide/what-is-a-signal.
 
 1. In the Part 2, step 1 answer cell, predict how many full cycles of a 440 Hz sine fit in a 50 ms window, and run the cell.
 
-2. The step 2 cell is the pair of arrays from [What is a signal?](../guide/what-is-a-signal.md), plus four lines that plot them. Fill in the blank in the `t` line, the time between two samples at 10,000 samples per second, and run the cell.
+2. The step 2 cell is the pair of arrays from [What is a signal?](../guide/what-is-a-signal.md), plus four lines that plot them. Fill in the blank in the `t` line: the time from one sample to the next, in seconds, at 10,000 samples per second. Then run the cell.
 
    You should see a plot under the cell, with "Figure 1" above it. If you run the cell before you fill in the blank, it stops with a `BlankError` instead; fill in the blank and run it again.
 
@@ -113,11 +115,19 @@ How does each of a sine's four knobs (amplitude, frequency, phase and DC offset)
 
    You should see a plot with a box of readouts in its top-left corner and a dashed vertical line, and four sliders under it: Amplitude, Freq (Hz), Phase (°) and DC offset. They start at amplitude 1, 100 Hz, phase 0° and DC offset 0. The dashed line marks one period, and the box shows the period T, the frequency f, the peak-to-peak and the RMS.
 
-2. With every slider at its starting value, measure the period (crest to crest) and the peak-to-peak (from the lowest point to the highest) on the plot, and read the RMS from the box. Record the three numbers in the step 2 answer cell, then compare your two plot measurements with T and pk-pk in the box.
+   To set a slider to an exact value, drag it until the number to its right reads that value. Freq moves in steps of 5 Hz, Phase in steps of 5°, and Amplitude and DC offset in steps of 0.05.
+
+2. With every slider at its starting value, measure the period (crest to crest) and the peak-to-peak (from the lowest point to the highest) on the plot, and read the RMS from the box. Record the three numbers in the step 2 answer cell. Then, in the cell under it, write whether your two plot measurements agree with T and pk-pk in the box.
 
 3. Move the sliders one at a time, and put each one back to its starting value before you move the next. First predict what each will do: in the answer cell, work out the period with Freq at 200 Hz from $T = 1/f$, and the RMS with Amplitude at 2 from $\mathrm{RMS} = A/\sqrt{2}$. For Phase and DC offset you'll have to make a guess, which goes in the cell below.
 
-   Then move each slider and record the four readings the next answer cell asks for: the period with Freq at 200 Hz, measured on the plot, the RMS with Amplitude at 2, and the pk-pk and RMS with DC offset at 0.5, all three from the box. In the cell after it, write down what each slider did and whether your predictions held.
+   Then move each slider, with the others at their starting values, and record these four readings in the next answer cell:
+
+   - the period with Freq at 200 Hz, measured on the plot
+   - the RMS with Amplitude at 2, from the box
+   - the pk-pk and the RMS with DC offset at 0.5, both from the box
+
+   In the cell after it, write down what each slider did and whether your predictions held.
 
    Why does RMS go up when you add DC, while pk-pk stays the same?
 
@@ -132,16 +142,16 @@ How does each of a sine's four knobs (amplitude, frequency, phase and DC offset)
 
    Then fill in the cell's three blanks, `period_s`, `peak_to_peak` and `rms`, and run it.
 
-   You should see a line starting `T =` printed under the cell, and a plot with an orange dashed line at one period. Compare the printout with your predictions in the cell below.
+   You should see a line starting `T =` printed under the cell, and a plot with an orange dashed line at one period. In the cell under the plot, write whether the printout agrees with your predictions.
 
-5. Pick your own values of `A` and `f`. Work out the T, pk-pk and RMS you expect and record them in the step 5 answer cell. Then change the two values in the step 4 cell and run it again, and compare the printout with your predictions.
+5. Pick your own values of `A` and `f`. Work out the T, pk-pk and RMS you expect and record them in the step 5 answer cell. Then change the two values in the step 4 cell, run it again, and compare the printout with your predictions. Leave your values in the cell; the checker reads them from there.
 
    If a number is off in its last digit, why?
 
    <details>
    <summary>Answer</summary>
 
-   The script measures the sampled array rather than evaluating the formulas, and a finite set of samples doesn't always match them exactly. If $f \times 0.05$ s isn't a whole number, the 50 ms window ends partway through a cycle and RMS comes out slightly off; for example, A = 1, f = 333 Hz prints `RMS = 0.705 V`. If no sample lands exactly on a peak, pk-pk comes out a little short; A = 2, f = 200 Hz prints `pk-pk = 3.99 V`.
+   The cell measures the sampled array rather than evaluating the formulas, and a finite set of samples doesn't always match them exactly. If $f \times 0.05$ s isn't a whole number, the 50 ms window ends partway through a cycle and RMS comes out slightly off; for example, A = 1, f = 333 Hz prints `RMS = 0.705 V`. If no sample lands exactly on a peak, pk-pk comes out a little short; A = 2, f = 200 Hz prints `pk-pk = 3.99 V`.
 
    </details>
 
@@ -171,7 +181,9 @@ How long is a phase difference in milliseconds, and what does it do to the sum o
 
    ![F3](../assets/img/f03-two-signal.png)
 
-   The explorer starts at Phase Δ = 60° and 100 Hz. The Phase Δ slider sets the phase difference $\phi$ between the two signals, which the readout labels Δφ. Signal A is $\sin(2\pi f t)$ and signal B is $\sin(2\pi f t + \phi)$, so B is offset from A in time by $t_{\mathrm{delay}} = \frac{\phi}{360^\circ}\,T$. With a positive $\phi$, B runs ahead of A by $t_{\mathrm{delay}}$, and the readout shows that time as `delay`.
+   You should see three traces, signal A in blue, signal B in red and their sum A+B in green, with a legend in the top-right corner and a box of readouts in the top-left. Under the plot are two sliders, Phase Δ (°) and Freq (Hz).
+
+   The explorer starts at Phase Δ = 60° and 100 Hz. The Phase Δ slider sets the phase difference $\phi$ between the two signals, which the readout labels Δφ. Signal A is $\sin(2\pi f t)$ and signal B is $\sin(2\pi f t + \phi)$, so B is offset from A in time by $t_{\mathrm{delay}} = \frac{\phi}{360^\circ}\,T$. With a positive $\phi$, B runs ahead of A by $t_{\mathrm{delay}}$, and the box shows that time as `delay`.
 
 2. Before you move anything, use the formula to predict the delay for a 90° phase difference at 100 Hz, and record it in the answer cell.
 
@@ -204,21 +216,21 @@ Do your code and your measurements give the results the lab's own code does?
 
    You should see a number in `[ ]` next to every code cell. If the run stopped at a `BlankError` or another error, fix that cell and do this step again.
 
-2. The last cell, `!python3 src/check.py`, runs the checker; to run it again on its own, click it and press Shift+Enter. The checker reads the saved notebook, runs a copy of it from the top in a fresh kernel, and doesn't change your file.
+2. The last cell, `!python3 src/check.py`, runs the checker; the `!` runs the line as a terminal command. To run the checker again on its own, click that cell and press Shift+Enter. The checker reads the saved notebook, runs a copy of it from the top in a fresh kernel, and doesn't change your file.
 
-   It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5% (and never needs to be closer than 0.15 ms or 0.05 V), because that's about as close as you can read a plot by eye. A number read off the box has to match it to within its last printed digit. Predictions only have to be filled in.
+   It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5%, or within 0.15 ms or 0.05 V if that's more, because that's about as close as you can read a plot by eye. A number read off the box has to match it to within its last printed digit. Predictions only have to be filled in.
 
-   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`.
+   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. The result is `PASS` only when every line is `PASS`.
 
 3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer, save, and run the check cell again.
 
-The worked answers are in [`solutions/lab-01-solution.ipynb`](https://github.com/uoftasic/ad101/blob/main/labs/lab-01-signal-explorer/solutions/lab-01-solution.ipynb), for after the lab.
+The worked answers are in the lab folder's `solutions` folder, in [`lab-01-solution.ipynb`](https://github.com/uoftasic/ad101/blob/main/labs/lab-01-signal-explorer/solutions/lab-01-solution.ipynb), for after the lab.
 
 ## Finishing
 
 You're done when the check cell prints `Result: PASS` (Part 6, step 2), and none of your written-answer cells still says *Write your answer here.*
 
-When you've finished for the day, choose **File → Shut Down** in JupyterLab and click **Shut Down**. JupyterLab stops, the terminal gets its prompt back, and you can close Firefox.
+When you've finished for the day, choose **File → Shut Down** in JupyterLab and click **Shut Down**. JupyterLab stops, the terminal gets its prompt back, and you can close Firefox. To carry on later, open the notebook as in Part 1, steps 4 and 5, and use Restart Kernel and Run All Cells: the notebook keeps its outputs, but the kernel starts with nothing in memory.
 
 ### Questions
 
