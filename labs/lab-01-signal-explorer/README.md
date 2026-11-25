@@ -1,6 +1,6 @@
 # Lab 01: Signal explorer
 
-This package holds the interactive matplotlib explorers F1, F2 and F3, for looking at waveforms in the time domain.
+This package holds the Lab 01 notebook, `lab-01.ipynb`, and the code behind it: the explorers F1, F2 and F3 for looking at waveforms in the time domain, and the checker for the notebook.
 
 You work through the lab from its writeup, [`docs/labs/lab-01-signal-explorer-overview.md`](../../docs/labs/lab-01-signal-explorer-overview.md), which is published at https://uoftasic.com/ad101/labs/lab-01-signal-explorer-overview.html. This README only lists the commands and files, for when you need to look one up.
 
@@ -15,24 +15,31 @@ cd labs/lab-01-signal-explorer
 
 | Command | What it does |
 |---|---|
-| `python3 src/explore.py` | Opens F1, F2 and F3 |
-| `python3 src/explore.py --figure f1` | Opens one explorer: `f1`, `f2` or `f3` |
+| `jupyter lab lab-01.ipynb` | Opens the notebook in JupyterLab, in the desktop's Firefox |
+| `python3 src/check.py` | Checks `lab-01.ipynb` (the notebook's last cell runs the same command) |
+| `python3 src/check.py solutions/lab-01-solution.ipynb` | Checks another notebook, here the worked answers |
+| `python3 src/explore.py --figure f1` | Opens one explorer in its own window instead: `f1`, `f2` or `f3` |
 | `python3 src/explore.py --headless` | Writes the figures as PNGs into `results/` instead of opening windows (`--out DIR` to change the folder) |
 
 ## Explorers
 
-| ID | Explorer |
-|----|----------|
-| F1 | Sine explorer (amplitude, frequency, phase, DC) |
-| F2 | Signal zoo (sine / square / triangle / pulse / noise) |
-| F3 | Two-signal comparator (phase as delay) |
+| ID | Explorer | In the notebook |
+|----|----------|-----------------|
+| F1 | Sine explorer (amplitude, frequency, phase, DC) | `sine_explorer()` |
+| F2 | Signal zoo (sine / square / triangle / pulse / noise) | `signal_zoo()` |
+| F3 | Two-signal comparator (phase as delay) | `two_signal_comparator()` |
 
 ## Files
 
 | Path | Contents |
 |---|---|
-| `src/explore.py` | Interactive explorers; `--headless` exports PNGs |
+| `lab-01.ipynb` | The lab: code cells with blanks marked `# TODO`, the explorers, and answer cells |
+| `src/nb_explorers.py` | F1, F2 and F3 for the notebook (ipympl figures with ipywidgets sliders) |
+| `src/blanks.py` | The `___` blank, which stops a cell with a message naming the line still to fill in |
+| `src/check.py` | Runs a copy of the notebook from the top and checks its code and answers |
+| `src/explore.py` | The same explorers in their own windows (Qt); `--headless` exports PNGs |
 | `src/export_figures.py` | Exports F1, F2 and F3 as PNGs; used by `--headless` and `scripts/build_figures.py` |
 | `src/_path.py` | Adds `labs/` to `sys.path` so `from common.adsig import ...` works |
-| `requirements.txt` | numpy and matplotlib, already inside IIC-OSIC-TOOLS |
-| `results/` | Output folder for `--headless` (ignored by git) |
+| `solutions/lab-01-solution.ipynb` | Worked answers, for after the lab |
+| `requirements.txt` | numpy, matplotlib, JupyterLab, ipywidgets and ipympl, already inside IIC-OSIC-TOOLS |
+| `results/` | Output folder for `--headless`, and `check-attempts.json`, where the checker counts failed attempts (ignored by git) |
