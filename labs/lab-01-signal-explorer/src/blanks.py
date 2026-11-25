@@ -14,24 +14,35 @@ import sys
 class BlankError(Exception):
     """A ___ in a code cell hasn't been filled in yet."""
 
+    def __init__(self, where, line=""):
+        self.lines = [where] + ([f"    {line}"] if line else []) + [
+            "Replace each ___ as its # TODO comment says, then run the cell again."]
+        super().__init__("  ".join(s.strip() for s in self.lines))
+
     def _render_traceback_(self):
         # IPython shows these lines in place of a traceback.
-        return [f"BlankError: {self}"]
+        return [f"BlankError: {self.lines[0]}", *self.lines[1:]]
 
 
 def _stop(*_args, **_kwargs):
     frame = sys._getframe(1)
     while frame is not None and frame.f_globals.get("__name__") != "__main__":
         frame = frame.f_back
-    where = "This cell"
-    if frame is not None:
-        line = linecache.getline(frame.f_code.co_filename, frame.f_lineno).strip()
-        where = f"Line {frame.f_lineno} of this cell"
-        where += f" ({line})" if line else ""
-    raise BlankError(
-        f"{where} has a blank (___) to fill in."
-        "  Replace the ___ as the # TODO comment says, then run the cell again."
-    )
+    if frame is None:
+        raise BlankError("This cell has a blank (___) to fill in.")
+    # The line that used the blank may not be the blank itself (period_s = ___
+    # only fails at the print below it), so name every line that still has one.
+    lines = linecache.getlines(frame.f_code.co_filename)
+    blanks = [(n, text.strip()) for n, text in enumerate(lines, 1) if "___" in text]
+    if not blanks:
+        blanks = [(frame.f_lineno, lines[frame.f_lineno - 1].strip() if lines else "")]
+    numbers = [str(n) for n, _ in blanks]
+    if len(blanks) == 1:
+        where = f"Line {numbers[0]} of this cell has a blank (___) to fill in:"
+    else:
+        listed = ", ".join(numbers[:-1]) + " and " + numbers[-1]
+        where = f"Lines {listed} of this cell have blanks (___) to fill in. The first is:"
+    raise BlankError(where, blanks[0][1])
 
 
 class _Blank:

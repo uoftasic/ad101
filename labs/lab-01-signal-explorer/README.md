@@ -15,7 +15,7 @@ cd labs/lab-01-signal-explorer
 
 | Command | What it does |
 |---|---|
-| `jupyter lab lab-01.ipynb` | Opens the notebook in JupyterLab, in the desktop's Firefox |
+| `jupyter lab --ip=localhost lab-01.ipynb` | Opens the notebook in JupyterLab, in the desktop's Firefox (without `--ip=localhost`, Firefox gets an address it can't open) |
 | `python3 src/check.py` | Checks `lab-01.ipynb` (the notebook's last cell runs the same command) |
 | `python3 src/check.py solutions/lab-01-solution.ipynb` | Checks another notebook, here the worked answers |
 | `python3 src/explore.py --figure f1` | Opens one explorer in its own window instead: `f1`, `f2` or `f3` |

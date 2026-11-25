@@ -72,7 +72,7 @@ SPEC = [
      "Write it as a fraction of a second: one second divided by the number of samples in it."),
     ("measure", "period_ms", "Part 2, step 3", 1000.0 / 440.0, plot_time(1000.0 / 440.0),
      "Zoom in on the first few milliseconds of the Part 2 plot, put the pointer on two neighbouring crests, "
-     "and read their times from the x= value under the plot. The period is the difference.",
+     "and read their times from the (x, y) = readout under the plot. The period is the difference.",
      "Read the 1st and the 11th crest instead, and divide the time between them by 10. Check the unit: ms, not s."),
     ("measure", "cycles_in_window", "Part 2, step 3", 440.0 * 0.05, 0.0,
      "Count the crests across the whole 0 to 50 ms window. Zoom in on 10 ms at a time so you don't skip or count any twice.",
@@ -241,11 +241,11 @@ CODE_CHECKS = {"first-signal": check_first_signal, "measure-sine": check_measure
 
 
 def _label(nb, index):
-    """'Part 3, step 4' for a cell, from its first line or the heading above it."""
+    """'the Part 3, step 4 code cell' for a cell, from its first line or the heading above it."""
     first = (nb.cells[index].source.strip().splitlines() or [""])[0]
-    for prefix in ("# Your answer (", "# "):
+    for prefix, kind in (("# Your answer (", "answer"), ("# ", "code")):
         if first.startswith(prefix) and first[len(prefix):].startswith("Part "):
-            return first[len(prefix):].split(":")[0]
+            return f"the {first[len(prefix):].split(':')[0]} {kind} cell"
     for cell in reversed(nb.cells[:index]):
         if cell.cell_type == "markdown" and cell.source.startswith("## "):
             return f"the cell under {cell.source.splitlines()[0][3:]} that starts `{first}`"
@@ -324,10 +324,12 @@ def run(path):
             if out.output_type == "error":
                 if cell.metadata.get("ad101_check"):
                     failed_cells.add(cell.metadata["ad101_check"])
+                label = _label(nb, i)
+                label = label[0].upper() + label[1:]
                 if out.ename == "BlankError":
-                    errors.append(f"{_label(nb, i)}: {out.evalue.split('  Replace')[0]}")
+                    errors.append(f"{label}: {out.evalue.split('  Replace each')[0]}")
                 else:
-                    errors.append(f"{_label(nb, i)}: {out.ename}: {out.evalue}")
+                    errors.append(f"{label}: {out.ename}: {out.evalue}")
         if cell.metadata.get("ad101_check"):
             found[cell.metadata["ad101_check"]] = True
     probes = {}
