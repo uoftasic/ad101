@@ -18,13 +18,18 @@ Lab package: [`labs/lab-02-harmonic-builder/`](https://github.com/uoftasic/ad101
 
 Time: about 1 hour.
 
-Part 1 is a snippet on its own, like Part 2 of Lab 01, and the other parts each pair an explorer (`python3 src/explore.py --figure <id>`) with a snippet. You save each snippet as a new `.py` file in this lab folder and run it with `python3 <file>.py`. The folder is `/foss/designs/modules/ad101/labs/lab-02-harmonic-builder` in the desktop and `modules/ad101/labs/lab-02-harmonic-builder` in your `workspace` folder on your laptop, and you save a snippet there the same way you saved `first_signal.py` in [Lab 01, Part 2](../labs/lab-01-signal-explorer-overview.md#part-2-plot-your-first-signal).
+Part 1 is a snippet on its own, and the other parts each pair an explorer with a snippet.
+
+- An **explorer** is a plot window with sliders, which you open with `python3 src/explore.py --figure <id>`. The terminal stays busy until you close the window. (Lab 01's explorers were cells in the notebook; these are separate windows.)
+- A **snippet** is a short Python script that you save as a new `.py` file in this lab folder and run with `python3 <file>.py`. Part 1, step 1 shows you how to save one, either with VS Code on your laptop or with `gedit` in the desktop (the desktop also has `nano` and `vim`). The steps suggest a file name for each snippet, but any name works. Snippets use only numpy and matplotlib.
+
+Run explorers and snippets from the lab folder. If you open a new terminal partway through, run `mod ad101` and `cd labs/lab-02-harmonic-builder` first, to get back to it. Your snippet files are under `/foss/designs`, which is your `workspace` folder on the host, so they survive a container restart.
 
 ## Part 1: Build a chord
 
 What does the sum of three notes look like in time?
 
-1. Save this as `chord.py` in the lab folder, as you saved `first_signal.py` in [Lab 01, Part 2](../labs/lab-01-signal-explorer-overview.md#part-2-plot-your-first-signal), and run it. It adds the three notes of a C-major triad, sample by sample:
+1. Save this as `chord.py` in the lab folder. It adds the three notes of a C-major triad, sample by sample:
 
    ```python
    import numpy as np
@@ -53,6 +58,27 @@ What does the sum of three notes look like in time?
    plt.tight_layout()
    plt.show()
    ```
+
+   The lab folder is `/foss/designs/modules/ad101/labs/lab-02-harmonic-builder` in the desktop and `modules/ad101/labs/lab-02-harmonic-builder` inside your `workspace` folder on your laptop (the host). These are the same folder, as IC101's [The workbench desktop](https://uoftasic.com/ic101/guide/launch-novnc.html#your-files-on-your-laptop-and-in-the-desktop) explains, so you can make the file from either side, in one of these two ways:
+
+   - With VS Code on your laptop: open your `workspace` folder in VS Code, as in [IC101 Lab 03, Part 6](https://uoftasic.com/ic101/labs/lab-03-launch-the-workbench-overview.html#part-6-edit-a-file-from-your-laptop). In the Explorer, click the folder `modules/ad101/labs/lab-02-harmonic-builder` to select it, then click the New File button in the Explorer toolbar and name the file `chord.py`. Copy the code above, paste it into the new file with Ctrl+V (Cmd+V on macOS), and press Ctrl+S (Cmd+S) to save it.
+   - With gedit in the desktop: in the desktop terminal, which Before you start left in the lab folder, run `gedit chord.py &`. A gedit window titled `chord.py` opens, and the `&` gives you the terminal back while gedit stays open. To paste the code, copy it on this page, click the clipboard icon in the noVNC sidebar, and paste the code into the text box that opens. Then click in the gedit window and press Ctrl+V. In gedit it's plain Ctrl+V; Ctrl+Shift+V is the terminal's paste. Press Ctrl+S to save. When you paste, gedit prints a `Gtk-WARNING` line about `org.xfce.Session.Manager.Inhibit` in the terminal, which doesn't affect your file.
+
+   Then, in the desktop terminal, check that the file is in the lab folder:
+
+   ```bash
+   ls
+   ```
+
+   You should see `chord.py` next to the lab's own files and folders:
+
+   ```text
+   chord.py  README.md  requirements.txt  results  src
+   ```
+
+   If `chord.py` isn't in the list, it went into another folder. Save it again in `lab-02-harmonic-builder`.
+
+   Then run it with `python3 chord.py`.
 
 You should see the three notes in the top panel and their sum in black in the bottom panel. From the bottom trace alone you couldn't tell by eye that it's made of three sines, and Movement III gives you a tool that can.
 
@@ -89,7 +115,7 @@ Which sines, at which amplitudes, add up to a square wave?
 
    You should see the sum stop looking like a square as the stems move off the dashed curve, and look like one again as they move back onto it. Close the window.
 
-5. Save this as `square_from_sines.py` in the lab folder, as you saved `first_signal.py` in [Lab 01, Part 2](../labs/lab-01-signal-explorer-overview.md#part-2-plot-your-first-signal), but don't run it yet. It prints the amplitude it uses for each harmonic:
+5. Save this as `square_from_sines.py` in the lab folder, as you saved `chord.py` in [Part 1](#part-1-build-a-chord), but don't run it yet. It prints the amplitude it uses for each harmonic:
 
    ```python
    import numpy as np
@@ -152,7 +178,7 @@ Which harmonics does a pulse train's duty cycle switch on and off?
 
    You should see the even stems vanish at exactly 50% and come back on either side of it (harmonic 2 is the easiest to spot), with the box switching to `even harmonics PRESENT`. Close the window.
 
-3. Save this as `duty_sweep.py` in the lab folder, as you saved `first_signal.py` in [Lab 01, Part 2](../labs/lab-01-signal-explorer-overview.md#part-2-plot-your-first-signal), but don't run it yet. It uses `np.fft.rfft`, the "count the harmonics for me" machine you'll meet properly in [The FFT as an equalizer](../guide/the-fft-as-an-equalizer.md). For now, treat it as a black box:
+3. Save this as `duty_sweep.py` in the lab folder, as you saved `chord.py` in [Part 1](#part-1-build-a-chord), but don't run it yet. It uses `np.fft.rfft`, the "count the harmonics for me" machine you'll meet properly in [The FFT as an equalizer](../guide/the-fft-as-an-equalizer.md). For now, treat it as a black box:
 
    ```python
    import numpy as np
