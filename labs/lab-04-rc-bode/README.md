@@ -6,7 +6,7 @@ The steps and questions are in the lab writeup, [`docs/labs/lab-04-rc-bode-overv
 
 ## How to run
 
-In a terminal in the IIC-OSIC-TOOLS noVNC desktop:
+In a VS Code terminal in the workbench's Dev Container (the windows open on the EDA Desktop):
 
 ```bash
 mod ad101

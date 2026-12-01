@@ -9,17 +9,18 @@ Lab package: [`labs/lab-03-spectrum-detective/`](https://github.com/uoftasic/ad1
 - Finish [Lab 02](../labs/lab-02-harmonic-builder-overview.md).
 - Read Movement III: [The FFT as an equalizer](../guide/the-fft-as-an-equalizer.md), [Finding a quiet note](../guide/finding-a-quiet-note.md), [Distortion and THD](../guide/distortion-and-thd.md) and [Sampling fast enough](../guide/sampling-fast-enough.md).
 - Know the dB table in [Reading plots](../reference/reading-plots.md).
-- In a terminal in the noVNC desktop, go to the lab folder:
+- With your `workspace` open in VS Code in its Dev Container, choose **Terminal → New Terminal** and go to the lab folder:
 
   ```bash
-  . /foss/designs/common/.designinit
   mod ad101
   cd labs/lab-03-spectrum-detective
   ```
 
+- Open the EDA Desktop: open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on a Mac) and choose **UofT ASIC: Open EDA Desktop**. The explorer windows in this lab open there.
+
 Time: about 1.5 hours, not counting the optional Part 5.
 
-As before, most parts pair an explorer (`python3 src/explore.py --figure <id>`) with a short snippet that you save as a new `.py` file in this lab folder and run with `python3 <file>.py`. The folder is `/foss/designs/modules/ad101/labs/lab-03-spectrum-detective` in the desktop and `modules/ad101/labs/lab-03-spectrum-detective` in your `workspace` folder on your laptop, and you save a snippet there the same way you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord).
+As before, most parts pair an explorer (`python3 src/explore.py --figure <id>`) with a short snippet that you save as a new `.py` file in this lab folder and run with `python3 <file>.py`. The folder is `/foss/designs/modules/ad101/labs/lab-03-spectrum-detective` in the container and `modules/ad101/labs/lab-03-spectrum-detective` in your `workspace` folder on your laptop, and you save a snippet there the same way you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord).
 
 ## Part 1: Your first FFT (F7)
 

@@ -11,19 +11,20 @@ Lab package: [`labs/lab-05-signal-workshop/`](https://github.com/uoftasic/ad101/
 - Finish Labs 01–04 first, because this lab puts the ideas from their snippets together into one script.
 - Read all four movements, [What is a signal?](../guide/what-is-a-signal.md) through [More filter shapes](../guide/more-filter-shapes.md).
 - Keep [Music and signals](../reference/music-and-signals.md) open for its note-frequency table.
-- In a terminal in the noVNC desktop, go to the lab folder:
+- With your `workspace` open in VS Code in its Dev Container, choose **Terminal → New Terminal** and go to the lab folder:
 
   ```bash
-  . /foss/designs/common/.designinit
   mod ad101
   cd labs/lab-05-signal-workshop
   ```
+
+- Open the EDA Desktop: open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on a Mac) and choose **UofT ASIC: Open EDA Desktop**. Your script's plot windows open there.
 
 Time: about 2 hours.
 
 ## How the scaffold works
 
-Open `src/workshop.py` in an editor. Seven functions are stubbed out with `raise NotImplementedError(...)`, and each one has a docstring that tells you exactly what to write. The part numbers below match the `Part` labels in those docstrings and in the comments in `run()`:
+Open `src/workshop.py` in VS Code: in the Explorer, it's under `modules/ad101/labs/lab-05-signal-workshop/src`. Seven functions are stubbed out with `raise NotImplementedError(...)`, and each one has a docstring that tells you exactly what to write. The part numbers below match the `Part` labels in those docstrings and in the comments in `run()`:
 
 | Part | Function | What it does |
 |------|----------|----------------|
@@ -118,7 +119,7 @@ Can you hear what the filter did?
 
 2. Fill in `play_audio`. Try `sounddevice` first, with the imports and the playback all inside one `try/except Exception`. If it fails, print the file's path and tell the user to open it from their host's file manager. Playback failing must never crash the script.
 
-   Neither `sounddevice` nor `soundfile` (which the docstring uses to read the WAV back) is installed in the course image. Both are listed as optional in this lab's `requirements.txt`; install them with `pip install --user sounddevice soundfile` if you want to try live playback. That install goes into the container, not your `workspace` folder, so you'd have to repeat it if you remove the container. Without them your fallback runs instead, and that's fine, because the noVNC desktop may not have a sound device anyway; see [Python in the workbench](../reference/python-in-the-workbench.md).
+   Neither `sounddevice` nor `soundfile` (which the docstring uses to read the WAV back) is installed in the course image. Both are listed as optional in this lab's `requirements.txt`; install them with `pip install --user sounddevice soundfile` if you want to try live playback. That install goes into the container, not your `workspace` folder, so you'd have to repeat it if you remove the container. Without them your fallback runs instead, and that's fine, because the container may not have a sound device anyway; see [Python in the workbench](../reference/python-in-the-workbench.md).
 
 3. Run the headless version:
 
@@ -136,7 +137,7 @@ Can you hear what the filter did?
 
    The three plots open first. Close them, and the script plays the unfiltered chord and then the filtered one, or prints your fallback message for each if live playback isn't available.
 
-5. Listen to `chord-unfiltered.wav` and `chord-filtered.wav`. If playback doesn't work over your noVNC session, open them from your host machine: they're in `workspace/modules/ad101/labs/lab-05-signal-workshop/results/`.
+5. Listen to `chord-unfiltered.wav` and `chord-filtered.wav`. If playback doesn't work in the container, open them on your laptop: they're in `workspace/modules/ad101/labs/lab-05-signal-workshop/results/`.
 
    You should hear the same notes in both files. The filtered one sounds duller and more muffled, but its pitch is the same.
 

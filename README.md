@@ -22,8 +22,7 @@ quarto preview docs
 # The whole course as one PDF, in docs/_book/
 quarto render docs --profile pdf --to typst
 
-# Inside the IIC-OSIC-TOOLS noVNC desktop
-. /foss/designs/common/.designinit
+# In a VS Code terminal in the workbench's Dev Container (windows open on the EDA Desktop)
 mod ad101
 python3 scripts/check_env.py
 cd labs/lab-01-signal-explorer && python3 src/explore.py

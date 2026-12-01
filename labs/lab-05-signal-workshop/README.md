@@ -6,7 +6,7 @@ Follow the lab writeup, [`docs/labs/lab-05-signal-workshop-overview.md`](../../d
 
 ## How to run
 
-In a terminal in the IIC-OSIC-TOOLS noVNC desktop:
+In a VS Code terminal in the workbench's Dev Container (the windows open on the EDA Desktop):
 
 ```bash
 mod ad101

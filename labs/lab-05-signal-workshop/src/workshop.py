@@ -11,7 +11,7 @@ Run it once you've filled everything in:
     cd /foss/designs/modules/ad101/labs/lab-05-signal-workshop
     python3 src/workshop.py
 
-Headless (no GUI / no speakers, e.g. over a bare noVNC session):
+Headless (no GUI / no speakers, e.g. in the container with no sound device):
 
     python3 src/workshop.py --headless
 """
@@ -146,7 +146,7 @@ def play_audio(path: Path, fs: float) -> None:
         sd.wait()
 
     Wrap the whole thing in `try/except Exception`. If it fails (no
-    `sounddevice`, no audio device passed through from noVNC, etc.), just
+    `sounddevice`, no audio device in the container, etc.), just
     print the file path and tell the student to open it from their host
     file manager instead. Playback failing should never crash the script.
     """

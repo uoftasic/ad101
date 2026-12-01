@@ -10,7 +10,7 @@ The course uses music as its running example. A held note is a sine wave, a chor
 
 | | |
 |---|---|
-| Prerequisite | [IC101](https://uoftasic.com/ic101/): Docker and the IIC-OSIC-TOOLS noVNC desktop working, with the shared `workspace` repo from IC101 cloned. The labs run inside that workspace. |
+| Prerequisite | [IC101](https://uoftasic.com/ic101/): the shared `workspace` repo from IC101 cloned and open in VS Code in its IIC-OSIC-TOOLS Dev Container, with the EDA Desktop working. The labs run inside that workspace. |
 | Math | High-school level: sines, logarithms and basic algebra. You won't need calculus. |
 | Tools | Python, numpy and matplotlib, which are already installed in IIC-OSIC-TOOLS |
 | Time | About 10 hours 20 minutes: 2 hours 50 minutes of reading and 7.5 hours of labs, not counting the optional spectral-leakage part at the end of Lab 03 |

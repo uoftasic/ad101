@@ -8,13 +8,14 @@ Lab package: [`labs/lab-04-rc-bode/`](https://github.com/uoftasic/ad101/tree/mai
 
 - Finish [Lab 03](../labs/lab-03-spectrum-detective-overview.md).
 - Read Movement IV: [Filters are tone knobs](../guide/filters-are-tone-knobs.md), [Reading a Bode plot](../guide/reading-a-bode-plot.md), [Filtering a beat](../guide/filtering-a-beat.md) and [More filter shapes](../guide/more-filter-shapes.md).
-- In a terminal in the noVNC desktop, go to the lab folder:
+- With your `workspace` open in VS Code in its Dev Container, choose **Terminal → New Terminal** and go to the lab folder:
 
   ```bash
-  . /foss/designs/common/.designinit
   mod ad101
   cd labs/lab-04-rc-bode
   ```
+
+- Open the EDA Desktop: open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on a Mac) and choose **UofT ASIC: Open EDA Desktop**. The explorer windows in this lab open there.
 
 Time: about 1.5 hours.
 
@@ -28,7 +29,7 @@ f_c = \frac{1}{2\pi R C}
 \angle H(f) = -\arctan(f/f_c)
 $$
 
-As before, each part pairs an explorer (`python3 src/explore.py --figure <id>`) with a snippet that you save as a new `.py` file in this lab folder and run with `python3 <file>.py`. The folder is `/foss/designs/modules/ad101/labs/lab-04-rc-bode` in the desktop and `modules/ad101/labs/lab-04-rc-bode` in your `workspace` folder on your laptop, and you save a snippet there the same way you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord).
+As before, each part pairs an explorer (`python3 src/explore.py --figure <id>`) with a snippet that you save as a new `.py` file in this lab folder and run with `python3 <file>.py`. The folder is `/foss/designs/modules/ad101/labs/lab-04-rc-bode` in the container and `modules/ad101/labs/lab-04-rc-bode` in your `workspace` folder on your laptop, and you save a snippet there the same way you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord).
 
 ## Part 1: The Bode explorer (F12)
 
