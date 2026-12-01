@@ -1,6 +1,6 @@
 # Python in the workbench
 
-This page explains how to run the AD101 explorers and scripts in the workbench you set up in IC101, VS Code in the IIC-OSIC-TOOLS Dev Container, and what to do when something goes wrong. The first time you load the course, [Lab 01](../labs/lab-01-signal-explorer-overview.md), Part 1 walks you through it.
+This page explains how to run the AD101 explorers and scripts in the workbench you set up in IC101 (VS Code with the IIC-OSIC-TOOLS Dev Container), and what to do when something goes wrong. The first time you load the course, [Lab 01](../labs/lab-01-signal-explorer-overview.md), Part 1 walks you through it.
 
 ## One-time setup
 

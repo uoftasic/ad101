@@ -13,7 +13,7 @@ Time: about 1.5 hours.
 
 ### How the notebook works
 
-This lab runs in a Jupyter notebook, `lab-01.ipynb`, which you open in VS Code: one file that holds the lab's code, its plots and your answers. Engineers and scientists use notebooks a lot, so the lab is also a chance to get used to one.
+This lab runs in a Jupyter notebook, `lab-01.ipynb`, which you open in VS Code. The notebook is one file that holds the lab's code, its plots and your answers. Engineers and scientists use notebooks a lot, so the lab is also a chance to get used to one.
 
 A notebook is a column of cells. Text cells explain a step, and code cells hold Python that you run.
 
@@ -88,7 +88,7 @@ What does the pair of arrays from [What is a signal?](../guide/what-is-a-signal.
 3. Measure the signal on the plot. Every plot in the notebook has the same tools:
 
    - Move the pointer over the plot, and its position appears under the plot as `(x, y) = (…, …)`: x is the time in ms and y the voltage in V.
-   - A column of buttons appears on the left of the plot. To zoom in, click the square button, then drag a box over the part you want to see. The house button at the top takes you back to the whole plot.
+   - While the pointer is over the plot, a column of buttons shows on its left. To zoom in, click the square button, then drag a box over the part you want to see. The house button at the top takes you back to the whole plot.
    - To read a time, put the pointer on the feature (a crest, or the edge of a pulse) and read x. Zoom in first if the feature is narrow.
 
    Then fill in the step 3 answer cell: the time from one crest to the next, in milliseconds, and the number of full cycles from 0 to 50 ms.
@@ -101,7 +101,7 @@ How does each of a sine's four knobs (amplitude, frequency, phase and DC offset)
 
 1. Run the Part 3 cell, `sine_explorer()`, to open the sine explorer F1.
 
-   ![F1](../assets/img/f01-sine-explorer.png)
+   ![F1 in VS Code](../assets/img/vscode-lab-01-sine-explorer.png){fig-alt="VS Code with lab-01.ipynb open. Under the sine_explorer() cell is the F1 plot of a sine against time in ms, with a readout box in its top-left corner reading T = 10.00 ms, f = 100 Hz, pk-pk = 2.00 V and RMS = 0.707 V, a dashed vertical line at 10 ms, and a column of plot buttons on its left. Under the plot are four sliders: Amplitude at 1.00, Freq (Hz) at 100, Phase (°) at 0 and DC offset at 0.00."}
 
    You should see a plot with a box of readouts in its top-left corner and a dashed vertical line, and four sliders under it: Amplitude, Freq (Hz), Phase (°) and DC offset. They start at amplitude 1, 100 Hz, phase 0° and DC offset 0. The dashed line marks one period, and the box shows the period T, the frequency f, the peak-to-peak and the RMS.
 
@@ -211,6 +211,8 @@ Do your code and your measurements give the results the lab's own code does?
    It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5%, or within 0.15 ms or 0.05 V if that's more, because that's about as close as you can read a plot by eye. A number read off the box has to match it to within its last printed digit. Predictions only have to be filled in.
 
    You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. The result is `PASS` only when every line is `PASS`.
+
+   VS Code shows only the first and last lines of a long output, with `...` between them and a line under them that starts `Output is truncated.` The checker's output is that long, so to see every line, click **scrollable element** in that line.
 
 3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer and run the check cell again.
 

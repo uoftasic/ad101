@@ -66,7 +66,7 @@ What does the sum of three notes look like in time?
    - Click the **New File...** button at the top of the Explorer, type `chord.py`, and press Enter. The button shows when the pointer is over the Explorer. VS Code makes the file in the folder you selected and opens it in an editor.
    - Copy the code above, click in the editor, and paste with **Ctrl+V** (**Cmd+V** on a Mac). VS Code saves the file about a second later, as it did when you edited a file in [IC101 Lab 03, Part 6](https://uoftasic.com/ic101/labs/lab-03-launch-the-workbench-overview.html#part-6-edit-a-file-in-vs-code-and-read-it-on-the-desktop).
 
-   The file is in your `workspace` folder on your laptop too, at `modules/ad101/labs/lab-02-harmonic-builder/chord.py`, because the container's `/foss/designs` is that folder, as IC101's [The workbench in VS Code](https://uoftasic.com/ic101/guide/workbench.html#your-files-on-your-laptop-and-in-the-container) explains.
+   The file is on your laptop too, in your `workspace` folder at `modules/ad101/labs/lab-02-harmonic-builder/chord.py`, because the container's `/foss/designs` is that folder; see IC101's [Your files on your laptop and in the container](https://uoftasic.com/ic101/guide/workbench.html#your-files-on-your-laptop-and-in-the-container).
 
    Then, in the VS Code terminal, which Before you start left in the lab folder, check that the file is there:
 
@@ -83,6 +83,8 @@ What does the sum of three notes look like in time?
    If `chord.py` isn't in the list, it went into another folder. Make it again with `lab-02-harmonic-builder` selected in the Explorer.
 
    Then run it with `python3 chord.py`. The plot opens in a window on the EDA Desktop tab.
+
+   ![chord.py in VS Code](../assets/img/vscode-lab-02-chord.png){fig-alt="VS Code with chord.py open in an editor on the left and the EDA Desktop tab on the right, showing a window titled Figure 1 with the three notes C4, E4 and G4 in the top panel and their sum in black in the bottom panel. The terminal panel underneath shows ls listing chord.py, README.md, requirements.txt, results and src, then the command python3 chord.py."}
 
 You should see the three notes in the top panel and their sum in black in the bottom panel. From the bottom trace alone you couldn't tell by eye that it's made of three sines, and Movement III gives you a tool that can. Close the window to get the terminal back.
 
