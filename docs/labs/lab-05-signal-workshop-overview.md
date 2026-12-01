@@ -105,7 +105,7 @@ The first factor is the magnitude and the exponential carries the phase, the sam
 
    You should see `Filter cutoff fc = 1061 Hz`, then three `wrote …` lines for `results/workshop-waveform.png`, `results/workshop-spectrum.png` and `results/workshop-before-after.png`. The run then stops at `NotImplementedError: TODO: export a WAV file — see the docstring above`.
 
-3. Open the three PNGs and check them:
+3. Open the three PNGs from the Explorer, in the lab folder's `results` folder, and check them:
 
    - Waveform: a dense, harmonic-rich wiggle, not a clean sine, because each note is built from several harmonics.
    - Spectrum: three clear peaks near 262 Hz (C4), 330 Hz (E4) and 392 Hz (G4), plus smaller peaks at their odd harmonics.
