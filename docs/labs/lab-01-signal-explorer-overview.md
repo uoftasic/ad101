@@ -214,6 +214,8 @@ Do your code and your measurements give the results the lab's own code does?
 
    VS Code shows only the first and last lines of a long output, with `...` between them and a line under them that starts `Output is truncated.` The checker's output is that long, so to see every line, click **scrollable element** in that line.
 
+   ![The checker's output in VS Code](../assets/img/vscode-lab-01-checker.png){fig-alt="The check cell, !python3 src/check.py, in VS Code after Restart and Run All, with its output in a scrollable box: a PASS line for each check from Part 2, step 3 to Part 5, step 6, and the last line, Result: PASS (31 passed, 0 failed, 0 still empty)."}
+
 3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer and run the check cell again.
 
 The worked answers are in the lab folder's `solutions` folder, in [`lab-01-solution.ipynb`](https://github.com/uoftasic/ad101/blob/main/labs/lab-01-signal-explorer/solutions/lab-01-solution.ipynb), for after the lab.
