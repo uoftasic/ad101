@@ -212,9 +212,9 @@ Do your code and your measurements give the results the lab's own code does?
 
    You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. The result is `PASS` only when every line is `PASS`.
 
-   VS Code shows only the first and last lines of a long output, with `...` between them and a line under them that starts `Output is truncated.` The checker's output is that long, so to see every line, click **scrollable element** in that line.
+   If the notebook was already open when VS Code started, the output is in a box with its own scroll bar, scrolled to the end, so scroll up in the box to see the first lines.
 
-   ![The checker's output in VS Code](../assets/img/vscode-lab-01-checker.png){fig-alt="The check cell, !python3 src/check.py, in VS Code after Restart and Run All, with its output in a scrollable box: a PASS line for each check from Part 2, step 3 to Part 5, step 6, and the last line, Result: PASS (31 passed, 0 failed, 0 still empty)."}
+   ![The checker's output in VS Code](../assets/img/vscode-lab-01-checker.png){fig-alt="The check cell, !python3 src/check.py, in VS Code after Restart and Run All, with its whole output under it: two lines about the run, a PASS line for each check from Part 2, step 1 to Part 5, step 6, and the last line, Result: PASS (31 passed, 0 failed, 0 still empty)."}
 
 3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer and run the check cell again.
 
