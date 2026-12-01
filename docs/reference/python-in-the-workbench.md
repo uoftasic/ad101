@@ -17,9 +17,9 @@ python3 scripts/check_env.py
 ## Running an explorer
 
 ```bash
-cd labs/lab-01-signal-explorer
+cd labs/lab-02-harmonic-builder
 python3 src/explore.py              # interactive windows
-python3 src/explore.py --figure f1  # one figure
+python3 src/explore.py --figure f4  # one figure
 python3 src/explore.py --headless   # PNGs into results/ (no GUI)
 ```
 
@@ -84,7 +84,7 @@ The noise figures use fixed random seeds (`RNG_SEED = 42` in `labs/common/adsig.
 |---------|-----|
 | `ModuleNotFoundError: common` | Run it from the lab folder as `python3 src/explore.py`, which uses `_path.py` to find `common`, or run `mod ad101` first |
 | `ModuleNotFoundError: numpy` | Install the packages with `pip install --user numpy matplotlib` |
-| Blank or frozen window on the EDA Desktop | Open fewer windows (`--figure f1` opens just one), and close any extras |
+| Blank or frozen window on the EDA Desktop | Open fewer windows (`--figure f4` opens just one), and close any extras |
 | `check.py` says `Not quite` | Read the spectrum peak again; your answer has to be within ±5 Hz |
 | `NotImplementedError: TODO: …` in Lab 05 | This is expected. Fill in the function the message names, then re-run |
 

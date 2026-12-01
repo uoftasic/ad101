@@ -73,7 +73,7 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
 
 5. Click in the code cell under Setup and press Shift+Enter.
 
-   You should see `[1]` at the bottom-left of the cell, next to a ✓ and the time the cell took, and no output under it. If you ever restart the kernel on its own, run this cell again before any other.
+   You should see `[1]` at the bottom-left of the cell, next to a ✓ and the time the cell took, and no output under it. If you ever click **Restart** without **Run All** after it, run this cell again before any other.
 
 ## Part 2: Plot your first signal
 

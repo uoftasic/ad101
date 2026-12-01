@@ -68,7 +68,7 @@ What does the sum of three notes look like in time?
 
    The file is on your laptop too, in your `workspace` folder at `modules/ad101/labs/lab-02-harmonic-builder/chord.py`, because the container's `/foss/designs` is that folder; see IC101's [Your files on your laptop and in the container](https://uoftasic.com/ic101/guide/workbench.html#your-files-on-your-laptop-and-in-the-container).
 
-   Then, in the VS Code terminal, which Before you start left in the lab folder, check that the file is there:
+   Then check that the file is there. The VS Code terminal from Before you start is in the lab folder, so run this in it:
 
    ```bash
    ls
