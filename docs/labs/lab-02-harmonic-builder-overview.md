@@ -8,28 +8,29 @@ Lab package: [`labs/lab-02-harmonic-builder/`](https://github.com/uoftasic/ad101
 
 - Finish [Lab 01](../labs/lab-01-signal-explorer-overview.md).
 - Read Movement II: [Adding signals](../guide/adding-signals.md), [Timbre and harmonics](../guide/timbre-and-harmonics.md) and [Rhythm and duty cycle](../guide/rhythm-and-duty-cycle.md).
-- In a terminal in the noVNC desktop, go to the lab folder:
+- With your `workspace` open in VS Code in its Dev Container, choose **Terminal → New Terminal** and go to the lab folder:
 
   ```bash
-  . /foss/designs/common/.designinit
   mod ad101
   cd labs/lab-02-harmonic-builder
   ```
+
+- Open the EDA Desktop: open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on a Mac) and choose **UofT ASIC: Open EDA Desktop**. The plot windows in this lab open there.
 
 Time: about 1 hour.
 
 Part 1 is a snippet on its own, and the other parts each pair an explorer with a snippet.
 
-- An **explorer** is a plot window with sliders, which you open with `python3 src/explore.py --figure <id>`. The terminal stays busy until you close the window. (Lab 01's explorers were cells in the notebook; these are separate windows.)
-- A **snippet** is a short Python script that you save as a new `.py` file in this lab folder and run with `python3 <file>.py`. Part 1, step 1 shows you how to save one, either with VS Code on your laptop or with `gedit` in the desktop (the desktop also has `nano` and `vim`). The steps suggest a file name for each snippet, but any name works. Snippets use only numpy and matplotlib.
+- An **explorer** is a plot window with sliders, which you open with `python3 src/explore.py --figure <id>`. The window opens on the EDA Desktop tab, and the terminal stays busy until you close the window. (Lab 01's explorers were cells in the notebook; these are separate windows.)
+- A **snippet** is a short Python script that you save as a new `.py` file in this lab folder and run with `python3 <file>.py`. Part 1, step 1 shows you how to make one in VS Code. The steps suggest a file name for each snippet, but any name works. Snippets use only numpy and matplotlib.
 
-Run explorers and snippets from the lab folder. If you open a new terminal partway through, run `mod ad101` and `cd labs/lab-02-harmonic-builder` first, to get back to it. Your snippet files are under `/foss/designs`, which is your `workspace` folder on the host, so they survive a container restart.
+Run explorers and snippets from the lab folder, in the VS Code terminal. If you open a new terminal partway through, run `mod ad101` and `cd labs/lab-02-harmonic-builder` first, to get back to it. Your snippet files are under `/foss/designs`, which is your `workspace` folder on your laptop, so they survive a rebuild of the container.
 
 ## Part 1: Build a chord
 
 What does the sum of three notes look like in time?
 
-1. Save this as `chord.py` in the lab folder. It adds the three notes of a C-major triad, sample by sample:
+1. Make a new file, `chord.py`, in the lab folder, with this code in it. It adds the three notes of a C-major triad, sample by sample:
 
    ```python
    import numpy as np
@@ -59,12 +60,15 @@ What does the sum of three notes look like in time?
    plt.show()
    ```
 
-   The lab folder is `/foss/designs/modules/ad101/labs/lab-02-harmonic-builder` in the desktop and `modules/ad101/labs/lab-02-harmonic-builder` inside your `workspace` folder on your laptop (the host). These are the same folder, as IC101's [The workbench desktop](https://uoftasic.com/ic101/guide/launch-novnc.html#your-files-on-your-laptop-and-in-the-desktop) explains, so you can make the file from either side, in one of these two ways:
+   To make the file in VS Code:
 
-   - With VS Code on your laptop: open your `workspace` folder in VS Code, as in [IC101 Lab 03, Part 6](https://uoftasic.com/ic101/labs/lab-03-launch-the-workbench-overview.html#part-6-edit-a-file-from-your-laptop). In the Explorer, click the folder `modules/ad101/labs/lab-02-harmonic-builder` to select it, then click the New File button in the Explorer toolbar and name the file `chord.py`. Copy the code above, paste it into the new file with Ctrl+V (Cmd+V on macOS), and press Ctrl+S (Cmd+S) to save it.
-   - With gedit in the desktop: in the desktop terminal, which Before you start left in the lab folder, run `gedit chord.py &`. A gedit window titled `chord.py` opens, and the `&` gives you the terminal back while gedit stays open. To paste the code, copy it on this page, click the clipboard icon in the noVNC sidebar, and paste the code into the text box that opens. Then click in the gedit window and press Ctrl+V. In gedit it's plain Ctrl+V; Ctrl+Shift+V is the terminal's paste. Press Ctrl+S to save. When you paste, gedit prints a `Gtk-WARNING` line about `org.xfce.Session.Manager.Inhibit` in the terminal, which doesn't affect your file.
+   - In the Explorer, open `modules`, then `ad101` and `labs`, and click `lab-02-harmonic-builder` to select it.
+   - Click the **New File...** button at the top of the Explorer, type `chord.py`, and press Enter. The button shows when the pointer is over the Explorer. VS Code makes the file in the folder you selected and opens it in an editor.
+   - Copy the code above, click in the editor, and paste with **Ctrl+V** (**Cmd+V** on a Mac). VS Code saves the file about a second later, as it did when you edited a file in [IC101 Lab 03, Part 6](https://uoftasic.com/ic101/labs/lab-03-launch-the-workbench-overview.html#part-6-edit-a-file-in-vs-code-and-read-it-on-the-desktop).
 
-   Then, in the desktop terminal, check that the file is in the lab folder:
+   The file is in your `workspace` folder on your laptop too, at `modules/ad101/labs/lab-02-harmonic-builder/chord.py`, because the container's `/foss/designs` is that folder, as IC101's [The workbench in VS Code](https://uoftasic.com/ic101/guide/workbench.html#your-files-on-your-laptop-and-in-the-container) explains.
+
+   Then, in the VS Code terminal, which Before you start left in the lab folder, check that the file is there:
 
    ```bash
    ls
@@ -76,11 +80,11 @@ What does the sum of three notes look like in time?
    chord.py  README.md  requirements.txt  results  src
    ```
 
-   If `chord.py` isn't in the list, it went into another folder. Save it again in `lab-02-harmonic-builder`.
+   If `chord.py` isn't in the list, it went into another folder. Make it again with `lab-02-harmonic-builder` selected in the Explorer.
 
-   Then run it with `python3 chord.py`.
+   Then run it with `python3 chord.py`. The plot opens in a window on the EDA Desktop tab.
 
-You should see the three notes in the top panel and their sum in black in the bottom panel. From the bottom trace alone you couldn't tell by eye that it's made of three sines, and Movement III gives you a tool that can.
+You should see the three notes in the top panel and their sum in black in the bottom panel. From the bottom trace alone you couldn't tell by eye that it's made of three sines, and Movement III gives you a tool that can. Close the window to get the terminal back.
 
 ## Part 2: Build a square wave from sines (F4/F5)
 
