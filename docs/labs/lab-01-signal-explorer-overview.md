@@ -1,52 +1,51 @@
 # Lab 01: Signal explorer
 
-You'll load AD101 into your workspace and work through the Lab 01 notebook. In it you'll measure a sine's period, peak-to-peak and RMS off its plot, compare common waveform shapes, and turn a phase difference into a time delay. Along the way you'll predict numbers before you measure them, fill in a few lines of code, and check your work with the lab's checker.
+You'll load AD101 into your workspace and work through the Lab 01 notebook in VS Code. In it you'll measure a sine's period, peak-to-peak and RMS off its plot, compare common waveform shapes, and turn a phase difference into a time delay. Along the way you'll predict numbers before you measure them, fill in a few lines of code, and check your work with the lab's checker.
 
 Lab package: [`labs/lab-01-signal-explorer/`](https://github.com/uoftasic/ad101/tree/main/labs/lab-01-signal-explorer)
 
 ## Before you start
 
 - Read [Getting started](../guide/getting-started.md) and Movement I: [What is a signal?](../guide/what-is-a-signal.md), [Pitch and loudness](../guide/pitch-and-loudness.md), [A family of waveforms](../guide/a-family-of-waveforms.md) and [Two voices in time](../guide/two-voices-in-time.md).
-- Keep this page open in your own browser, next to the desktop, while you work in the notebook. Keep [Reading plots](../reference/reading-plots.md) open too, as a cheat sheet.
+- Keep this page open in your browser beside VS Code while you work in the notebook. Keep [Reading plots](../reference/reading-plots.md) open too, as a cheat sheet.
 
 Time: about 1.5 hours.
 
 ### How the notebook works
 
-This lab runs in a Jupyter notebook, `lab-01.ipynb`: one file that holds the lab's code, its plots and your answers. Engineers and scientists use notebooks a lot, so the lab is also a chance to get used to one.
+This lab runs in a Jupyter notebook, `lab-01.ipynb`, which you open in VS Code: one file that holds the lab's code, its plots and your answers. Engineers and scientists use notebooks a lot, so the lab is also a chance to get used to one.
 
 A notebook is a column of cells. Text cells explain a step, and code cells hold Python that you run.
 
-- To run a cell, click it and press **Shift+Enter**. Its output (a plot, a printed line, or an explorer: a plot with sliders) appears under it, and the selection moves to the next cell. The number in `[ ]` to the left of a cell shows the order the cells ran in.
+- To run a code cell, click in it and press **Shift+Enter**, or click the ▷ button to its left. Its output (a plot, a printed line, or an explorer: a plot with sliders) appears under it, and Shift+Enter also moves you on to the next cell. When the cell has run, a number in square brackets, such as `[1]`, appears at its bottom-left. The numbers show the order the cells ran in.
 - A `___` in a code cell, with a `# TODO:` comment on the same line saying what goes there, is a blank for you to fill in. A cell with a blank left in it stops with a `BlankError` that names the line, for example `BlankError: Line 5 of this cell has a blank (___) to fill in:`.
 - A cell that starts with `# Your answer` is where you record a number. Replace each `None` with the number, in the unit the comment gives, and run the cell. Predictions aren't graded, but the checker in Part 6 needs a number in every one, so fill them in before you measure.
 - A cell that says *Write your answer here.* is for a sentence or two. Double-click it, replace that line with your answer, and press Shift+Enter.
 
-The **kernel** is the Python process that runs your cells. It remembers everything from the cells you've run, in the order you ran them. If you've edited a cell above, or run cells out of order, use **Kernel → Restart Kernel and Run All Cells** before you read your results.
+The **kernel** is the Python process that runs your cells. It remembers everything from the cells you've run, in the order you ran them. If you've edited a cell above, or run cells out of order, click **Restart** and then **Run All** in the toolbar at the top of the notebook before you read your results, as in Part 6, step 1.
 
-The notebook is a file in the lab folder, under `/foss/designs`, which is your `workspace` folder on the host. JupyterLab saves your changes to that file as you work, and **Ctrl+S** saves straight away, so there's nothing to copy anywhere else, and the notebook survives a container restart.
+The notebook is a file in the lab folder, under `/foss/designs`, which is your `workspace` folder on your laptop, as IC101's [The workbench in VS Code](https://uoftasic.com/ic101/guide/workbench.html#your-files-on-your-laptop-and-in-the-container) explains. VS Code saves your changes to that file about a second after you stop typing, so there's nothing to copy anywhere else, and the notebook survives a rebuild of the container.
 
 ## Part 1: Load the course and open the notebook
 
 If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic101/labs/lab-03-launch-the-workbench-overview.html) first.
 
-1. Start the desktop from your `workspace` folder on the host (`./scripts/start_vnc.sh`, or `scripts\start_vnc.bat` on Windows), open it in your browser as in IC101, and open a terminal in the desktop.
+1. Open your `workspace` folder in VS Code in its Dev Container, as in [IC101 Lab 03, Part 2](https://uoftasic.com/ic101/labs/lab-03-launch-the-workbench-overview.html#part-2-open-the-workspace-in-its-dev-container).
 
-2. Load the workspace environment and get AD101:
+   You should see **Dev Container: UofT ASIC Workbench** in the bottom-left corner of the window.
+
+2. In the Explorer on the left, open the `modules` folder. If it has an `ad101` folder, AD101 is already in your workspace, so go on to step 3. If it doesn't, choose **Terminal → New Terminal** and add AD101:
 
    ```bash
-   . /foss/designs/common/.designinit
-   mod add ad101    # first time only: clones github.com/uoftasic/ad101 into modules/ad101
-   mod ad101        # every time after that
+   mod add ad101
    ```
 
-   The first time, run all three lines. After that, `mod ad101` on its own is enough.
+   This clones github.com/uoftasic/ad101 into `modules/ad101`. You should see `cwd: /foss/designs/modules/ad101` as the last line, and `ad101` under `modules` in the Explorer.
 
-   You should see `cwd: /foss/designs/modules/ad101` after `mod ad101`.
-
-3. Check the Python environment, including the numpy and matplotlib versions:
+3. Check the Python environment, including the numpy and matplotlib versions. In a VS Code terminal (**Terminal → New Terminal** if none is open), run:
 
    ```bash
+   mod ad101
    python3 scripts/check_env.py
    ```
 
@@ -66,24 +65,15 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
 
    We checked the outputs in Labs 01–05 with these numpy and matplotlib versions, in the IIC-OSIC-TOOLS 2026.08 image that the workbench runs. If your versions differ and a number disagrees with these pages, the difference may come from the version rather than from your code. `adsig` is the course's small signal library, in `labs/common/`, and the explorers use it, so the `adsig smoke` line checks that it works.
 
-   If `check_env.py` prints `FAIL numpy` or `FAIL matplotlib`, run `pip install --user numpy matplotlib` in the desktop terminal, then run `check_env.py` again. The packages are installed inside the container rather than in your `workspace` folder, so you'll have to repeat the install if you remove the container. For anything else about the desktop, Docker or `mod`, see IC101's [Troubleshooting](https://uoftasic.com/ic101/reference/troubleshooting.html) page.
+   If `check_env.py` prints `FAIL numpy` or `FAIL matplotlib`, run `pip install --user numpy matplotlib` in the same terminal, then run `check_env.py` again. The packages are installed inside the container rather than in your `workspace` folder, so you'll have to repeat the install after a rebuild of the container. For anything else about VS Code, Docker or `mod`, see IC101's [Troubleshooting](https://uoftasic.com/ic101/reference/troubleshooting.html) page.
 
-4. Go to the lab folder and open the notebook:
+4. In the Explorer, open `modules`, then `ad101`, `labs` and `lab-01-signal-explorer`, and click `lab-01.ipynb`.
 
-   ```bash
-   cd labs/lab-01-signal-explorer
-   jupyter lab --ip=localhost lab-01.ipynb
-   ```
+   You should see the notebook open in a tab, with a toolbar along its top that starts with **Code**, **Markdown** and **Run All**, and ends with **Python 3.12.3** at the right. That's the Python that runs your cells.
 
-   The terminal fills with JupyterLab's log and stays busy while JupyterLab runs, so leave it open. The log includes some warnings, such as `[W ...] All authentication is disabled` and `Kernel is running over TCP without encryption`. You can ignore them: JupyterLab only listens inside the container.
+5. Click in the code cell under Setup and press Shift+Enter.
 
-   You should see Firefox open on the desktop after a few seconds, with `lab-01.ipynb` open in JupyterLab: the lab folder's files on the left and the notebook on the right. The first time, Firefox also opens a "Firefox Privacy Notice" tab, which you can close, and JupyterLab asks whether you'd like to be notified about Jupyter news; either answer is fine.
-
-   Don't leave out `--ip=localhost`. Without it, Firefox opens `http://0.0.0.0:8888/...` and shows "Unable to connect". If that happens, or Firefox doesn't open, go to <http://127.0.0.1:8888/lab> in Firefox, one of the addresses JupyterLab prints in the terminal.
-
-5. Click the code cell under Setup and press Shift+Enter.
-
-   You should see `[1]:` to the left of the cell and no output under it. If you ever restart the kernel on its own, run this cell again before any other.
+   You should see `[1]` at the bottom-left of the cell, next to a ✓ and the time the cell took, and no output under it. If you ever restart the kernel on its own, run this cell again before any other.
 
 ## Part 2: Plot your first signal
 
@@ -212,17 +202,17 @@ How long is a phase difference in milliseconds, and what does it do to the sum o
 
 Do your code and your measurements give the results the lab's own code does?
 
-1. Save the notebook with Ctrl+S. Then choose **Kernel → Restart Kernel and Run All Cells…** and click **Restart**. JupyterLab runs every cell from the top, ending with the check cell, and stops at the first cell that raises an error.
+1. Click **Restart** in the toolbar at the top of the notebook. When VS Code asks `Do you want to restart the Jupyter kernel? All variables will be lost.`, click **Restart**. Then click **Run All**. VS Code runs every cell from the top, ending with the check cell, and stops at the first cell that raises an error.
 
-   You should see a number in `[ ]` next to every code cell. If the run stopped at a `BlankError` or another error, fix that cell and do this step again.
+   You should see a number in `[ ]` at the bottom-left of every code cell. If the run stopped at a `BlankError` or another error, fix that cell and do this step again.
 
-2. The last cell, `!python3 src/check.py`, runs the checker; the `!` runs the line as a terminal command. To run the checker again on its own, click that cell and press Shift+Enter. The checker reads the saved notebook, runs a copy of it from the top in a fresh kernel, and doesn't change your file.
+2. The last cell, `!python3 src/check.py`, runs the checker; the `!` runs the line as a terminal command. To run the checker again on its own, click the ▷ button to the left of that cell. The checker reads the saved notebook, runs a copy of it from the top in a fresh kernel, and doesn't change your file.
 
    It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5%, or within 0.15 ms or 0.05 V if that's more, because that's about as close as you can read a plot by eye. A number read off the box has to match it to within its last printed digit. Predictions only have to be filled in.
 
    You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. The result is `PASS` only when every line is `PASS`.
 
-3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer, save, and run the check cell again.
+3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer and run the check cell again.
 
 The worked answers are in the lab folder's `solutions` folder, in [`lab-01-solution.ipynb`](https://github.com/uoftasic/ad101/blob/main/labs/lab-01-signal-explorer/solutions/lab-01-solution.ipynb), for after the lab.
 
@@ -230,7 +220,7 @@ The worked answers are in the lab folder's `solutions` folder, in [`lab-01-solut
 
 You're done when the check cell prints `Result: PASS` (Part 6, step 2), and none of your written-answer cells still says *Write your answer here.*
 
-When you've finished for the day, choose **File → Shut Down** in JupyterLab and click **Shut Down**. JupyterLab stops, the terminal gets its prompt back, and you can close Firefox. To carry on later, open the notebook as in Part 1, steps 4 and 5, and use Restart Kernel and Run All Cells: the notebook keeps its outputs, but the kernel starts with nothing in memory.
+When you've finished for the day, close VS Code: **File → Exit**, or **Code → Quit Visual Studio Code** on a Mac. To carry on later, open your workspace in its Dev Container again, open `lab-01.ipynb` as in Part 1, step 4, and click **Run All**: the notebook keeps its outputs, but the kernel starts with nothing in memory.
 
 ### Questions
 

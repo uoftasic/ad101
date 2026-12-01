@@ -6,7 +6,9 @@ You work through the lab from its writeup, [`docs/labs/lab-01-signal-explorer-ov
 
 ## How to run
 
-Open a terminal in the IIC-OSIC-TOOLS noVNC desktop and start from the lab folder:
+With your `workspace` open in VS Code in its Dev Container, open `lab-01.ipynb` from the Explorer, under `modules/ad101/labs/lab-01-signal-explorer`.
+
+For the commands below, open a VS Code terminal (Terminal → New Terminal) and start from the lab folder:
 
 ```bash
 mod ad101
@@ -15,10 +17,9 @@ cd labs/lab-01-signal-explorer
 
 | Command | What it does |
 |---|---|
-| `jupyter lab --ip=localhost lab-01.ipynb` | Opens the notebook in JupyterLab, in the desktop's Firefox (without `--ip=localhost`, Firefox gets an address it can't open) |
 | `python3 src/check.py` | Checks `lab-01.ipynb` (the notebook's last cell runs the same command) |
 | `python3 src/check.py solutions/lab-01-solution.ipynb` | Checks another notebook, here the worked answers |
-| `python3 src/explore.py --figure f1` | Opens one explorer in its own window instead: `f1`, `f2` or `f3` |
+| `python3 src/explore.py --figure f1` | Opens one explorer in its own window instead, on the EDA Desktop: `f1`, `f2` or `f3` |
 | `python3 src/explore.py --headless` | Writes the figures as PNGs into `results/` instead of opening windows (`--out DIR` to change the folder) |
 
 ## Explorers

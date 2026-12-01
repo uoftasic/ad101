@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Lab 01 — Signal explorer (F1, F2, F3).
 
-Interactive matplotlib widgets. Run inside the IIC-OSIC-TOOLS noVNC desktop:
+Interactive matplotlib widgets. Run in a VS Code terminal in the workbench;
+the windows open on the EDA Desktop:
 
     cd /foss/designs/modules/ad101/labs/lab-01-signal-explorer
     python3 src/explore.py

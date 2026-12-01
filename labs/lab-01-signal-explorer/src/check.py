@@ -5,8 +5,8 @@
     python3 src/check.py my-copy.ipynb    # checks another notebook
 
 The checker runs a copy of the saved notebook from the top in a fresh kernel,
-as Kernel > Restart Kernel and Run All Cells does. It checks the code you
-filled in by what that code produces, and each measurement by comparing it
+as Restart and then Run All in the notebook's toolbar do. It checks the code
+you filled in by what that code produces, and each measurement by comparing it
 with the value the lab's own code computes. Predictions only have to be filled
 in. Your notebook file isn't changed.
 
@@ -260,7 +260,7 @@ def order_note(nb):
         if b < a:
             return (f"NOTE: in your saved notebook, {_label(nb, i)} was last run after {_label(nb, j)}, which is below it. "
                     "The checker runs every cell from the top, so if a result here differs from what you see, "
-                    "use Kernel > Restart Kernel and Run All Cells and look again.")
+                    "click Restart, then Run All, in the notebook's toolbar and look again.")
     return None
 
 
