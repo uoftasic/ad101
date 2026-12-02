@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Preflight check for AD101 labs.
 
-Reports Python, numpy, matplotlib, and whether an interactive GUI backend
-is available. Run this first inside the IIC-OSIC-TOOLS container:
+Reports Python, numpy and matplotlib, and checks that labs/common/adsig.py
+works. Run this first inside the IIC-OSIC-TOOLS container:
 
     python3 scripts/check_env.py
 """
@@ -42,29 +42,6 @@ def main() -> int:
         print("Then re-run this script.")
         return 1
 
-    # Backend probe
-    import matplotlib
-
-    backend = matplotlib.get_backend()
-    print(f"OK   matplotlib backend: {backend}")
-
-    interactive = backend.lower() not in ("agg", "svg", "pdf", "ps", "template")
-    if interactive:
-        print("OK   interactive GUI backend available")
-    else:
-        print("WARN no interactive GUI backend (Agg / headless)")
-        print("     Labs still work with:  python3 src/explore.py --headless")
-        print("     Or try:  pip install --user PyQt5   then re-check")
-        # Try to force an interactive backend
-        for candidate in ("TkAgg", "Qt5Agg", "QtAgg"):
-            try:
-                matplotlib.use(candidate, force=True)
-                print(f"     Tip: matplotlib.use({candidate!r}) succeeded")
-                interactive = True
-                break
-            except Exception as exc:
-                print(f"     {candidate}: unavailable ({exc})")
-
     # Quick smoke: generate a tiny sine and its spectrum
     from pathlib import Path
 
@@ -85,8 +62,6 @@ def main() -> int:
     print()
     if fail == 0:
         print("=== All checks passed ===")
-        if not interactive:
-            print("(Interactive plots may need --headless or a GUI backend.)")
         return 0
     print("=== Some checks failed ===")
     return 1

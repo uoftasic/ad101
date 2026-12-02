@@ -77,8 +77,6 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
    Python: 3.12.3  (/usr/bin/python3)
    OK   numpy 2.5.2
    OK   matplotlib 3.11.1
-   OK   matplotlib backend: qtagg
-   OK   interactive GUI backend available
    OK   adsig smoke: peak ≈ 100 Hz (expect ~100)
 
    === All checks passed ===
