@@ -12,7 +12,7 @@ A three-band EQ has bass, mid and treble knobs, and behind each knob is a filter
 
 All three curves in F15 are built around the same $f_c$, and which side of $f_c$ a filter keeps depends only on the shape of its formula. AD201 comes back to these shapes as blocks you design on purpose, not only as parasitics that turn up by accident.
 
-The band-pass curves in this course come from the textbook second-order formula, which has a quality factor $Q$ that sets how narrow the peak is: the higher the $Q$, the narrower the peak. F15 uses $Q = 1$, and the Part 4, step 4 cell of the Lab 04 notebook uses $Q = 2$. You can build a band-pass from R and C alone by following an RC high-pass with an RC low-pass, but with equal parts in both sections its $Q$ is only 1/3 and its peak sits 9.5 dB down, and no choice of R and C gets $Q$ up to 0.5. A band-pass with $Q = 1$ needs an inductor or an amplifier as well.
+The band-pass curves in this course come from the textbook second-order formula, which has a quality factor $Q$ that sets how narrow the peak is: the higher the $Q$, the narrower the peak. F15 uses $Q = 1$, and the code cell you finish in Lab 04, Part 4, uses $Q = 2$. You can build a band-pass from R and C alone by following an RC high-pass with an RC low-pass, but with equal parts in both sections its $Q$ is only 1/3 and its peak sits 9.5 dB down, and no choice of R and C gets $Q$ up to 0.5. A band-pass with $Q = 1$ needs an inductor or an amplifier as well.
 
 In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 4, you'll overlay the three shapes on the F15 explorer, and then finish a code cell that plots them from their formulas.
 

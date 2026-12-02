@@ -38,7 +38,7 @@ cd labs/lab-04-rc-bode
 | `src/blanks.py` | Gives the setup cell the `___` blank from `labs/common/blanks.py`, which stops a cell with a message naming the line still to fill in |
 | `src/kernel_fix.py` | Imported by the Setup cell: applies `labs/common/kernel_fix.py`, which works around a bug in ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0) that can leave a cell running while the kernel sits idle. It does nothing with ipykernel 7.4 or later |
 | `src/check.py` | Lab 04's checks, with their values, tolerances and hints. `labs/common/checker.py` runs a copy of the notebook from the top and checks its code and answers against them |
-| `src/explore.py` | An older, script version of the explorers, which the lab doesn't use |
+| `src/explore.py` | Kept for maintainers only: an older version of the explorers, from before the notebook. The lab doesn't use it |
 | `src/export_figures.py` | Draws F12 to F15 as the PNGs on the course site; `scripts/build_figures.py` runs it |
 | `src/_path.py` | Adds `labs/` to `sys.path` so `from common.adsig import ...` works |
 | `solutions/lab-04-solution.ipynb` | Worked answers, for after the lab |

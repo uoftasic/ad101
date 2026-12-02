@@ -15,7 +15,7 @@ Students should start at the docs site: its home page has the Course path, which
 mod add ad101
 # Then open modules/ad101/labs/lab-01-signal-explorer/lab-01.ipynb from VS Code's Explorer.
 
-# Check a lab's solution notebook (from the lab's folder)
+# Check a lab's solution notebook (from modules/ad101)
 cd labs/lab-01-signal-explorer
 python3 src/check.py solutions/lab-01-solution.ipynb
 

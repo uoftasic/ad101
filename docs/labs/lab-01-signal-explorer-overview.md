@@ -51,7 +51,17 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
    git pull
    ```
 
-   `mod ad101` takes the terminal to the course's folder, `modules/ad101`, and `git pull` brings in the newest version of the course. You should see `Already up to date.`, or `Updating` and `Fast-forward` followed by a list of the files that changed. If `git pull` stops with `error: Your local changes to the following files would be overwritten by merge:`, the files it lists are ones you changed, such as `labs/lab-05-signal-workshop/src/workshop.py` from an earlier version of Lab 05. Copy each one somewhere else if you want to keep it, put the original back with `git checkout --` followed by the path that `git pull` printed, and run `git pull` again.
+   `mod ad101` takes the terminal to the course's folder, `modules/ad101`, and `git pull` brings in the newest version of the course. You should see `Already up to date.`, or `Updating` and `Fast-forward` followed by a list of the files that changed.
+
+   If `git pull` stops with `error: Your local changes to the following files would be overwritten by merge:` and lists `labs/lab-05-signal-workshop/src/workshop.py`, you started the earlier version of Lab 05, in which you filled in that file. Keep your version under another name, put back the course's version, and pull again:
+
+   ```bash
+   mv labs/lab-05-signal-workshop/src/workshop.py labs/lab-05-signal-workshop/src/workshop-mine.py
+   git checkout -- labs/lab-05-signal-workshop/src/workshop.py
+   git pull
+   ```
+
+   You should see `Updating` and `Fast-forward` this time. If `git pull` lists any other file, do the same with that file.
 
 3. Check the Python environment, including the numpy and matplotlib versions. In a VS Code terminal (**Terminal → New Terminal** if none is open), go to the course's folder with `mod ad101`, and run `check_env.py`:
 
@@ -94,7 +104,7 @@ What does the pair of arrays from [What is a signal?](../guide/what-is-a-signal.
 
 2. The step 2 cell is the pair of arrays from [What is a signal?](../guide/what-is-a-signal.md), plus four lines that plot them. Fill in the blank in the `t` line: the time from one sample to the next, in seconds, at 10,000 samples per second. Then run the cell.
 
-   You should see a plot under the cell. If you run the cell before you fill in the blank, it stops with a `BlankError` instead; fill in the blank and run it again.
+   You should see a plot under the cell: a sine from 0 to 50 ms, swinging between −1 V and 1 V. If you run the cell before you fill in the blank, it stops with a `BlankError` instead; fill in the blank and run it again.
 
 3. Measure the signal on the plot. Every plot in the notebook has the same tools:
 

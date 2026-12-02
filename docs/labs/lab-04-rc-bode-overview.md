@@ -109,7 +109,7 @@ What does a low-pass do to a square wave, and which harmonics go first?
 
    You should see a 200 Hz square wave (gray) on the left, going through an RC low-pass with R = 1 kΩ, and the filtered output (blue). The box in the top-left corner of the left-hand plot reads `fc = 796 Hz`. The stem plot on the right compares harmonics 1, 3, 5, 7 and 9 of the input (gray, round markers) and of the output (blue, square markers). Under the plots is one slider, C (nF), at 200.
 
-2. Set C to 50 first, where every blue stem is nearly as tall as its gray one. C moves in steps of 10 nF. Then raise C, which lowers $f_c$, and compare the input and the output on both plots.
+2. C moves in steps of 10 nF. Set C to 50 first, where every blue stem is nearly as tall as its gray one. Then raise C, which lowers $f_c$, and compare the input and the output on both plots.
 
    You should see the edges of the output round off, and the blue stems for the high harmonics, 5, 7 and 9, lose a bigger share of their height than the stems for 1 and 3.
 

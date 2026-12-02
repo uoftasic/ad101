@@ -10,7 +10,7 @@ You don't need a musical background to follow along. Each analogy is explained t
 
 The course has four movements followed by a capstone lab, Lab 05. Each movement is a few short guide pages followed by a lab, and the Course path table on the [home page](../index.md) lists every step in order with a time estimate.
 
-Guide pages are for reading: they hold the concepts, figures and worked examples, and you don't need a terminal open while you read them. The labs are where you run things. Each lab is a Jupyter notebook that you work through in VS Code, with the lab's page open beside it, and the labs teach each idea in two ways:
+Guide pages are for reading: they hold the concepts, figures and worked examples, and you don't need VS Code open while you read them. The labs are where you run things. Each lab is a Jupyter notebook that you work through in VS Code, with the lab's page open beside it, and the labs teach each idea in two ways:
 
 1. **Drag it.** Labs 01–04 come with interactive explorers, which are plots with sliders and other controls, numbered F1 to F15 (F for figure). Each one opens under a cell of the lab's notebook. Dragging a slider and watching the plot update is the fastest way to build intuition for how a knob changes a curve.
 2. **Write it.** The same labs have you write Python yourself: you fill in the blanks in the notebook's code cells, run them, and then change them and run them again. [Lab 05: Signal workshop](../labs/lab-05-signal-workshop-overview.md) has no sliders at all. In that lab you put those ideas together into a small signal-analysis program of your own, one function at a time, and listen to what a filter does to a chord.

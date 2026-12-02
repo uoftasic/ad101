@@ -75,7 +75,7 @@ Every lab shares the files in `labs/common/`:
 | `notebook.py` | Runs a copy of a notebook in a fresh kernel and records the values that the checks need |
 | `checker.py` | The kinds of check, the tolerances for plot readings, the hints and the report |
 
-Explorers are numbered across the course (Lab 01 has F1 to F3, Lab 02 starts at F4), and a converted lab keeps its numbers. The notebook doesn't use `src/explore.py`, which opens the same explorers in their own windows, or `src/export_figures.py`, which makes the site's PNGs of them. A lab can keep both, with the same slider ranges, starting values and readout text as `nb_explorers.py`.
+Explorers are numbered across the course (Lab 01 has F1 to F3, Lab 02 starts at F4), and the numbers stay with the explorers when a lab changes. The notebook doesn't use `src/explore.py`, which opens the same explorers in their own windows, or `src/export_figures.py`, which makes the site's PNGs of them. A lab can keep both, with the same slider ranges, starting values and readout text as `nb_explorers.py`.
 
 In `nb_explorers.py`, as in Lab 01's:
 
@@ -205,7 +205,7 @@ The solution lives under `labs/`, never `docs/`, and the lab page links to it on
 
 ### Optional parts
 
-A lab can have an optional part, as Lab 03 has its Part 5, Spectral leakage. AGENTS.md has the general rules: it comes after the last required part, which in a notebook lab means just before "Check your work", it's marked "(optional)" in its heading (`## Part 5 (optional): Spectral leakage (F10)` in both the notebook and the page), it's left out of the time estimate or given its own time, and no required part depends on it. In a notebook lab, also:
+A lab can have an optional part, as Lab 03 has its Part 5, Spectral leakage. AGENTS.md has the general rules, with one exception for notebook labs: the optional part comes after the other parts but just before "Check your work", which stays last because the check cell has to be the notebook's last cell. It's marked "(optional)" in its heading (`## Part 5 (optional): Spectral leakage (F10)` in both the notebook and the page), it's left out of the time estimate or given its own time, and no required part depends on it. In a notebook lab, also:
 
 - An optional part has no checks and no blanks.
 - Its written-answer cells hold `*Optional: write your answer here.*` in place of `*Write your answer here.*`. The checker counts only cells that still say *Write your answer here.*, so it doesn't count these.
