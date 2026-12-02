@@ -37,7 +37,7 @@ LAB = Path(__file__).resolve().parents[1]
 
 # The lab's settings, as the notebook sets them.
 FS = 20_000
-T = np.arange(0, 1.0, 1 / FS)
+T = np.arange(0, 2.5, 1 / FS)
 NOTES_HZ = [261.6, 329.6, 392.0]
 R, C = 1_000.0, 150e-9
 HARMONICS = [1, 3, 5, 7, 9]
@@ -86,6 +86,9 @@ def check_synth(p):
     want = chord_of(t, notes)
     if np.allclose(chord, want):
         return None
+    if np.allclose(chord, want, rtol=1e-2, atol=1e-2):
+        return ("chord is close to the right result, but not exact. Write π as np.pi, and work everything out in "
+                "the function rather than typing in rounded numbers.")
     if np.allclose(chord, want * len(notes)):
         return (f"chord is the sum of the notes, so it's {len(notes)} times too big. Divide it by the number "
                 "of notes.")
@@ -134,7 +137,10 @@ def check_compute_spectrum(p):
         msgs.append("mag should hold one value for each bin of np.fft.rfft(v).")
     elif not np.allclose(mag[1:], want_m[1:], atol=1e-9):
         raw = np.abs(np.fft.rfft(v))
-        if np.allclose(mag[1:], raw[1:]):
+        if np.allclose(mag[1:], (2 * np.fft.rfft(v) / len(v)).real[1:]):
+            msgs.append("mag still holds complex numbers, so the printout has a j in it. Take np.abs of the bins of "
+                        "np.fft.rfft(v) for their size.")
+        elif np.allclose(mag[1:], raw[1:]):
             msgs.append("mag is the plain size of each bin, so the 0.5 V test tone doesn't peak at 0.5. Multiply by 2 "
                         "and divide by the number of samples.")
         elif np.allclose(mag[1:], want_m[1:] / 2):
@@ -193,6 +199,9 @@ def check_apply_lowpass(p):
         return np.fft.irfft(spec * h, n=len(chord))
 
     fc = 1 / (2 * np.pi * r * c)
+    if np.allclose(filtered, want, rtol=1e-2, atol=1e-2):
+        return ("filtered is close to the right result, but not exact. Work fc out from R and C inside the "
+                "function, with np.pi, rather than typing in a rounded number.")
     if np.allclose(filtered, through(1 / (r * c)), atol=1e-9):
         return "fc looks like 1/(RC), which is in radians per second. Divide by 2π for hertz."
     if np.allclose(filtered, through(fc, with_phase=False), atol=1e-9):
@@ -216,9 +225,10 @@ def check_export_wav(p):
     want = (filtered / np.max(np.abs(filtered)) * 32767).astype(np.int16)
     if np.max(np.abs(samples - want)) <= 1:
         return None
-    if np.max(np.abs(samples)) <= 2:
-        return (f"the samples in the file only run from {samples.min():g} to {samples.max():g}. Multiply the scaled "
-                "signal by the largest number a 16-bit sample holds.")
+    if np.max(np.abs(samples)) < 1000:
+        return (f"the samples in the file only run from {samples.min():g} to {samples.max():g}, far from full scale. "
+                "Multiply the scaled signal by the largest number a 16-bit sample can hold. (In Python, a power is "
+                "written **, not ^.)")
     return ("the samples in the file aren't filtered scaled so that its largest absolute value becomes 32767. Divide v "
             "by its largest absolute value, then multiply by 32767.")
 
@@ -243,6 +253,9 @@ def from_formula(where, items):
                 yield Row("FAIL", name, f"is {got}, not a number. Write just the number, without the unit.")
             elif abs(got - value) <= tol + 1e-9:
                 yield Row("PASS", name, fmt(got))
+            elif value < 0 and abs(got + value) <= tol + 1e-9:
+                yield Row("FAIL", name, f"is {fmt(got)}, which has the wrong sign. The filter turns this frequency "
+                                        "down, so |H| is below 1 and the gain in dB is negative.")
             else:
                 yield Row("FAIL", name, f"is {fmt(got)}. {look_again}", hint)
 
@@ -275,8 +288,8 @@ CHECKS = [
     Predict("pred_top_Hz", "Part 2, step 1"),
     Code("compute-spectrum", "Part 2, step 2", ["fs", "test", "test_freqs", "test_mag", "compute_spectrum"],
          check_compute_spectrum,
-         hint="np.fft.rfftfreq(len(v), d=1 / fs) gives the frequencies. For mag, take np.abs(np.fft.rfft(v)), "
-              "multiply by 2 and divide by len(v)."),
+         hint="Samples come fs times a second, so the time from one to the next is 1 / fs seconds. For mag, the "
+              "blank is np.abs(np.fft.rfft(v))."),
     Code("plot-spectrum", "Part 2, step 3", ["fs", "chord", "freqs", "mag", "x", "y", "plot_spectrum"],
          check_plot_spectrum,
          hint="20 * np.log10(mag) is mag in dB."),
@@ -297,18 +310,18 @@ CHECKS = [
          hint="fc = 1 / (2 * np.pi * R * C), mag = 1 / np.sqrt(1 + (f / fc)**2) and phase = -np.arctan(f / fc). The "
               "output's spectrum is V * H."),
     Measure("peak_before_dB", "Part 3, step 5", _db_at(CHORD, TOP_HZ), plot_reading(_db_at(CHORD, TOP_HZ), 0.5),
-            look_again="On the Before the filter plot in Part 3, step 4, zoom in on the peak at 3528 Hz, put the "
-                       "pointer on its tip, and read y under the plot.",
-            hint="Read the tip of the peak, not the floor beside it, and keep the minus sign."),
+            look_again="On the Before the filter plot in Part 3, step 4, zoom in on a small box around the top of the "
+                       "peak at 3528 Hz, put the pointer on its tip, and read y under the plot.",
+            hint="The peak is a thin vertical line, and its tip is its top end. Keep the minus sign."),
     Measure("peak_after_dB", "Part 3, step 5", _db_at(FILTERED, TOP_HZ), plot_reading(_db_at(FILTERED, TOP_HZ), 0.5),
-            look_again="On the After the filter plot in Part 3, step 4, zoom in on the peak at 3528 Hz, put the "
-                       "pointer on its tip, and read y under the plot.",
-            hint="Read the tip of the peak, not the floor beside it, and keep the minus sign. It should be lower than "
-                 "the same peak before the filter."),
+            look_again="On the After the filter plot in Part 3, step 4, zoom in on a small box around the top of the "
+                       "peak at 3528 Hz, put the pointer on its tip, and read y under the plot.",
+            hint="The peak is a thin vertical line, and its tip is its top end. Keep the minus sign: it should be "
+                 "lower than the same peak before the filter."),
     Code("export-wav", "Part 4, step 1",
          ["fs", "filtered", "wav_rate", "wav_samples", "before_wav", "after_wav", "export_wav"], check_export_wav,
-         hint="np.max(np.abs(v)) is v's largest absolute value. The largest number a 16-bit sample holds is "
-              "2**15 - 1."),
+         hint="np.max(np.abs(v)) is v's largest absolute value. A 16-bit sample holds whole numbers from -32768 to "
+              "32767."),
 ]
 
 
