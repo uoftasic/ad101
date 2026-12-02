@@ -188,10 +188,10 @@ CHECKS = [
             look_again="In F7, pick AM and read the x of the smaller peak just above the 500 Hz carrier.",
             hint="The two sidebands sit the same distance from the carrier, one on each side."),
     Measure("hidden_tone_Hz", "Part 2, step 2", HIDDEN_TONE_HZ, 5.0,
-            look_again="Drag Noise amp in F8 down and up again, and find the one narrow peak in the spectrum that "
-                       "stays at the same height while the noise moves. Zoom in on its tip and read x.",
-            hint="Lower Noise amp until the peak stands well clear of the noise. The answer is a frequency in Hz, the "
-                 "x of the tip, not its height in dB."),
+            look_again="Set Noise amp in F8 to 0.1, where the tone's peak stands well clear of the noise. Zoom in on "
+                       "its tip and read x.",
+            hint="The answer is a frequency in Hz, the x of the peak's tip, not its height in dB. At high Noise amp, "
+                 "peaks of noise can be as tall as the tone, so read it with the noise low."),
     Code("find-peak", "Part 2, step 3", ["seconds", "v", "spectrum", "freqs", "loudest", "peak_Hz"], check_find_peak,
          hint="np.argmax(spectrum) gives the index of the biggest value. freqs[...] at that index gives its "
               "frequency."),
@@ -214,8 +214,9 @@ CHECKS = [
          hint="The rule from step 4 is the sample rate minus the tone's frequency. In the loop, those are fs and "
               "true_freq."),
     Measure("alias_period_ms", "Part 4, step 5", ALIAS_PERIOD_MS, plot_time(ALIAS_PERIOD_MS),
-            look_again="On the step 4 plot, follow the fs = 1000 Hz points (the second colour in the legend), and "
-                       "read the times of two neighbouring crests of the slow wave they make.",
+            look_again="On the step 4 plot, follow the fs = 1000 Hz points (the second colour in the legend). Each "
+                       "crest of the slow wave they make is two points at the same height: read the time of the first "
+                       "point of one crest and of the first point of the next.",
             hint="Ignore the fast wave that the fs = 5000 Hz points trace. Measure the slow one, crest to crest, in ms."),
 ]
 

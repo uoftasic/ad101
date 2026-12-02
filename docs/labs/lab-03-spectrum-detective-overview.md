@@ -35,7 +35,7 @@ How does the same signal look in time and in frequency?
 
 3. Measure how high each peak reaches. Zoom in on the tip of the A4 peak with the square button, as in [Lab 01, Part 2, step 3](../labs/lab-01-signal-explorer-overview.md#part-2-plot-your-first-signal), then put the pointer on the tip and read y from the `(x, y) =` readout under the plot. Click the house button to go back to the whole plot, and do the same for the E5 peak. Record both heights in the step 3 answer cell, in dB, and answer the question under it in the notebook:
 
-   How far below the A4 peak does the E5 peak sit, and why isn't it exactly the 6 dB that the table gives?
+   How far below the A4 peak does the E5 peak sit, and why isn't it exactly the 6 dB that the table gives? Count the cycles of each note in the 0.2 s window, and see the section on leakage in [Finding a quiet note](../guide/finding-a-quiet-note.md).
 
    <details>
    <summary>Answer</summary>
@@ -54,7 +54,7 @@ How does the same signal look in time and in frequency?
 
    You should see one spike for the pure tone, two spikes for two tones, a spike standing above a noise floor for tone + noise, a carrier with a smaller peak on each side for AM, and a comb of odd harmonics for the square.
 
-   Then pick AM, with dB scale ticked and log freq not, and measure the frequencies of the two smaller peaks either side of the carrier: zoom in around 500 Hz and read x at each tip. Record both in the step 5 answer cell. In the cell under it, write what the dB scale shows that the linear scale hides.
+   Then pick AM, with dB scale ticked and log freq not, and measure the frequencies of the two smaller peaks either side of the carrier: zoom in around 500 Hz and read x at each tip. Record both in the step 5 answer cell, and answer the question under it in the notebook: what does the dB scale show that the linear scale hides?
 
 ## Part 2: Find the hidden tone (F8)
 
@@ -62,11 +62,11 @@ How can you find a tone you can't see in the time plot?
 
 1. Run the Part 2 cell `hidden_tone_hunt()` to open the hidden-tone hunt F8. Its signal holds a quiet tone under much louder noise.
 
-   ![F8](../assets/img/f08-hidden-tone.png)
-
    You should see the noisy signal against time, its spectrum in dB under it, and a Noise amp slider, which starts at 1.2.
 
-2. Drag Noise amp up to 3.0 and down to 0.1, and watch both plots. In the spectrum, the noise rises and falls with the slider, but one narrow peak stays at the same height: that's the tone. It's easiest to see with the noise low, where it stands well clear of the rest. Zoom in on its tip, read its frequency, and record it in the step 2 answer cell.
+2. At the starting Noise amp of 1.2, the time plot is all noise, but the tallest peak in the spectrum is the tone. Drag Noise amp down to 0.1 and watch both plots: the noise drops away, and the tone's peak stays about where it is. Then drag it up to 3.0: the noise rises until it hides the tone.
+
+   Set Noise amp low again, zoom in on the tip of the tone's peak, and read its frequency. Record it in the step 2 answer cell.
 
    Why can you find the tone in the spectrum when you can't see it in the time plot?
 
@@ -90,7 +90,7 @@ How can you find a tone you can't see in the time plot?
    <details>
    <summary>Answer</summary>
 
-   The FFT of a recording T seconds long has a value every 1/T Hz: every 10 Hz for 0.1 s, and every 1 Hz for 1 s, as the printout says. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. That's why the checker accepts your F8 reading within 5 Hz. With 1 s, they're 1 Hz apart, so the peak moves to within half a hertz of the tone.
+   The FFT of a recording has a value every 1 ÷ (the recording's length in seconds) Hz: every 10 Hz for 0.1 s, and every 1 Hz for 1 s, as the printout says. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. That's why the checker accepts your F8 reading within 5 Hz. With 1 s, they're 1 Hz apart, so the peak moves to within half a hertz of the tone.
 
    </details>
 
@@ -102,7 +102,7 @@ How big are the harmonics that clipping adds to a sine, compared with the sine i
 
    ![F9](../assets/img/f09-thd.png)
 
-   You should see a sine clipped by $\tanh$ against time, over the unclipped input in gray, with the THD in a box in the top-left corner. To the right are stems for harmonics 1 to 8, and under the plot is a Gain (into tanh) slider, which starts at 1.5.
+   You should see a sine clipped by $\tanh$ against time, over the unclipped input in gray, with the THD in a box in the top-left corner. To the right are stems for harmonics 1 to 8, and under the plot is a Gain (into tanh) slider, which starts at 1.5. F9 clips a 100 Hz sine, and works out the THD from harmonics 2 to 7.
 
 2. Drag Gain (into tanh) down to 0.5, then up to 8.0, and watch the waveform, the harmonic stems and the THD. $\tanh$ is the smooth clipping curve from [Distortion and THD](../guide/distortion-and-thd.md), and more gain drives the sine further into it.
 
@@ -110,16 +110,16 @@ How big are the harmonics that clipping adds to a sine, compared with the sine i
 
    Set Gain to 1.0, read the THD from the box, record it in the step 2 answer cell, and answer the question under it:
 
-   Which harmonics grow as you raise the gain, and why do the even ones stay at zero?
+   Which new harmonics appear as you raise the gain, and why do the even ones stay at zero?
 
    <details>
    <summary>Answer</summary>
 
-   The 3rd, 5th and 7th grow, and the 2nd, 4th, 6th and 8th stay at zero. $\tanh$ squashes the positive and the negative half of the sine in the same way, so each half-cycle of the output is the one before it turned upside down. A wave with that symmetry has only odd harmonics, like the square wave in [Timbre and harmonics](../guide/timbre-and-harmonics.md).
+   The 3rd, 5th and 7th appear and grow. (The 1st, the sine itself, grows too, because more gain makes a bigger output.) The 2nd, 4th, 6th and 8th stay at zero. $\tanh$ squashes the positive and the negative half of the sine in the same way, so each half-cycle of the output is the one before it turned upside down. A wave with that symmetry has only odd harmonics, like the square wave in [Timbre and harmonics](../guide/timbre-and-harmonics.md).
 
    </details>
 
-3. The step 3 cell clips a 200 Hz sine at three gains, 1, 3 and 8, and works out the THD of each from its spectrum, using harmonics 2 to 5. Before you fill it in, predict the three THDs, using F9 if it helps, and record them in the answer cell above it. Then fill in its two blanks: `a1`, the amplitude of the fundamental, which `amp_at(spectrum, freqs, f0)` gives you, and `thd`, the THD as a fraction, from the formula in [Distortion and THD](../guide/distortion-and-thd.md). Run the cell.
+3. The step 3 cell clips a 200 Hz sine at three gains, 1, 3 and 8, and works out the THD of each from its spectrum, using harmonics 2 to 5. Before you fill it in, predict the three THDs, using F9 if it helps, and record them in the answer cell above it. Then fill in its two blanks: `a1`, the amplitude of the fundamental, which `amp_at(spectrum, freqs, f0)` gives you, and `thd`, the THD as a fraction, from the formula in [Distortion and THD](../guide/distortion-and-thd.md). `harmonics_power` is already the sum of the squares of harmonics 2 to 5, so `thd` is its square root (`np.sqrt()`) divided by `a1`. Run the cell.
 
    You should see:
 
@@ -150,11 +150,20 @@ How slowly can you sample a tone before it shows up at the wrong frequency, and 
 
 2. Before you move anything, work out how fast you have to sample a 200 Hz tone so that it doesn't alias: the sample rate you have to be above. Record it in the step 2 answer cell.
 
-3. Drag Sample rate (Hz) down slowly until the box changes, then set it to 250 Hz.
+3. Drag Sample rate (Hz) down slowly, and watch the end of the line in the box: stop when it changes from `OK (fs > 2f)` to `ALIASED`.
 
-   You should see the box switch to `ALIASED → appears as … Hz` once the sample rate is down to 400 Hz. A slow green sine labelled `apparent` appears over the samples, and the spectrum's peak folds below the Nyquist value.
+   You should see it change when the sample rate gets down to 400 Hz. Below that, a slow green sine labelled `apparent` runs through the samples, and in the spectrum of the samples the peak moves left, away from the dashed line, to the frequency that the box gives.
 
-   Record the frequency that the box gives at 250 Hz in the step 3 answer cell. In the cell under it, write the sample rate at which the box switched, and whether it matches your prediction.
+   Set Sample rate to 250 Hz, and record the frequency that the box gives in the step 3 answer cell. Then answer the question under it in the notebook:
+
+   At what sample rate did the box switch to `ALIASED`, and does that match your prediction? Look at the samples at that rate: why isn't it fast enough?
+
+   <details>
+   <summary>Answer</summary>
+
+   At 400 Hz, which matches the Nyquist criterion: the sample rate has to be more than 2 × 200 = 400 Hz. 400 Hz is two samples per cycle, and here every sample lands where the sine crosses zero, so all the samples are 0 V and the tone disappears.
+
+   </details>
 
 4. At 250 Hz, F11 showed the 200 Hz tone as 50 Hz, which is 250 − 200. That's a general rule: a tone between half the sample rate and the sample rate shows up at the sample rate minus the tone's frequency. The step 4 cell samples a 900 Hz tone twice, at 5000 Hz and at 1000 Hz. Use the rule to predict the frequency that the 1000 Hz samples will seem to have, and record it in the answer cell above the step 4 cell.
 
@@ -162,7 +171,7 @@ How slowly can you sample a tone before it shows up at the wrong frequency, and 
 
    You should see a plot of the two sets of samples. The 5000 Hz points trace a recognizable 900 Hz wiggle, while the 1000 Hz points join into a slow wave, like the backwards-spinning wheel in [Sampling fast enough](../guide/sampling-fast-enough.md). The legend reads `fs = 5000 Hz: fast enough` and `fs = 1000 Hz: too slow, looks like 100 Hz`.
 
-5. On the plot, follow the 1000 Hz points, and measure the period of the slow wave they make, from one crest to the next. Record it in the step 5 answer cell. In the cell under it, write the frequency that period gives, and whether it matches your prediction and the legend.
+5. On the plot, follow the 1000 Hz points, and measure the period of the slow wave they make, from one crest to the next. Each crest is two points at the same height, so measure from the first point of one crest to the first point of the next. Record the period in the step 5 answer cell, and answer the question under it in the notebook: what frequency does that period give, and does it match your prediction and the legend?
 
 ## Part 5 (optional): Spectral leakage (F10)
 
@@ -229,7 +238,7 @@ When you've finished for the day, close VS Code: **File → Exit**, or **Code �
 1. Why is the E5 peak 6.6 dB below A4 and not 6.0 dB? (Answered in Part 1, step 3.)
 2. Why can't a 0.1 s recording place the hidden tone any closer than about 5 Hz? (Answered in Part 2, step 4.)
 3. Why does clipping with $\tanh$ add only odd harmonics? (Answered in Part 3, step 2.)
-4. How fast do you have to sample a 200 Hz tone so that it doesn't alias? (Answered in Part 4, steps 2 and 3.)
+4. Why isn't a sample rate of exactly 400 Hz fast enough for a 200 Hz tone? (Answered in Part 4, step 3.)
 
 ### Submit
 
