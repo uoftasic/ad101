@@ -27,6 +27,9 @@ LABS = [
 
 def load_export(lab_id: str):
     path = ROOT / "labs" / lab_id / "src" / "export_figures.py"
+    # Labs 03 and 04 each have an nb_explorers.py, so forget the last lab's
+    # before this lab's export imports its own.
+    sys.modules.pop("nb_explorers", None)
     spec = importlib.util.spec_from_file_location(f"{lab_id}.export", path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Cannot load {path}")

@@ -82,7 +82,7 @@ def _f6(path: Path) -> Path:
         axes[1, col].set_ylim(0, 1.05)
         if col == 0:
             axes[1, col].set_ylabel("Amplitude")
-    fig.suptitle("F6 — Duty cycle reshapes the spectrum (50% kills even harmonics)", fontsize=11)
+    fig.suptitle("F6 — A 100 Hz pulse train and its harmonics at three duty cycles", fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=140)
     plt.close(fig)

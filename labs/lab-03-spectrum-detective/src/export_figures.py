@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Export Lab 03 documentation figures (F7–F11)."""
+"""Export Lab 03 documentation figures (F7, F9, F10 and F11).
+
+F8 isn't exported: a picture of it would show where Part 2's hidden tone is.
+"""
 
 from __future__ import annotations
 
@@ -19,7 +22,6 @@ import _path  # noqa: E402, F401
 from common.adsig import (  # noqa: E402
     COLORS,
     house_style,
-    noise,
     soft_clip,
     spectrum,
     sine,
@@ -28,7 +30,7 @@ from common.adsig import (  # noqa: E402
     time_axis,
     to_db,
 )
-from nb_explorers import HIDDEN_SEED, HIDDEN_TONE_HZ, recipe  # noqa: E402
+from nb_explorers import recipe  # noqa: E402
 
 
 def _f7(path: Path) -> Path:
@@ -57,30 +59,6 @@ def _f7(path: Path) -> Path:
     return path
 
 
-def _f8(path: Path) -> Path:
-    t = time_axis(0.2, 10_000.0)
-    fs = 10_000.0
-    y = 0.15 * sine(t, 1.0, HIDDEN_TONE_HZ) + noise(t, amplitude=1.2, seed=HIDDEN_SEED)
-    fig, (ax_t, ax_f) = plt.subplots(2, 1, figsize=(9, 5.5))
-    house_style(ax_t)
-    house_style(ax_f)
-    ax_t.plot(t[:2000] * 1e3, y[:2000], color=COLORS["signal"], lw=0.7)
-    ax_t.set_title("F8 — Hidden tone buried in noise (time domain hides it)")
-    ax_t.set_ylabel("Voltage (V)")
-    freqs, mag = spectrum(y, fs)
-    ax_f.plot(freqs, to_db(mag), color=COLORS["spectrum"], lw=1.0)
-    # No marker at the tone: Lab 03 Part 2 asks students to find it, and the
-    # live explorer hides its marker too.
-    ax_f.set_xlim(0, 800)
-    ax_f.set_ylim(-80, 5)
-    ax_f.set_xlabel("Frequency (Hz)")
-    ax_f.set_ylabel("Magnitude (dB)")
-    fig.tight_layout()
-    fig.savefig(path, dpi=140)
-    plt.close(fig)
-    return path
-
-
 def _f9(path: Path) -> Path:
     t = time_axis(0.05, 10_000.0)
     fs = 10_000.0
@@ -101,10 +79,10 @@ def _f9(path: Path) -> Path:
         house_style(axes[1, col])
         axes[1, col].stem(ns, amps, linefmt=COLORS["spectrum"], markerfmt="o", basefmt=" ")
         axes[1, col].set_xlabel("Harmonic #")
-        axes[1, col].set_ylim(0, 1.2)
+        axes[1, col].set_ylim(0, 1.4)  # the fundamental reaches 1.26 at gain 6
     axes[0, 0].set_ylabel("Voltage (V)")
     axes[1, 0].set_ylabel("Amplitude")
-    fig.suptitle("F9 — Soft clipping spawns harmonics (THD rises with gain)", fontsize=11)
+    fig.suptitle("F9 — A 100 Hz sine clipped by tanh at three gains, with the harmonics of each", fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=140)
     plt.close(fig)
@@ -170,7 +148,6 @@ def export_all(out_dir: Path) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     return [
         _f7(out_dir / "f07-twin-panel.png"),
-        _f8(out_dir / "f08-hidden-tone.png"),
         _f9(out_dir / "f09-thd.png"),
         _f10(out_dir / "f10-leakage.png"),
         _f11(out_dir / "f11-aliasing.png"),

@@ -28,6 +28,7 @@ from common.adsig import (  # noqa: E402
     time_axis,
     to_db,
 )
+from nb_explorers import F14_FS  # noqa: E402
 
 
 def _f12(path: Path) -> Path:
@@ -93,7 +94,7 @@ def _f13(path: Path) -> Path:
         if col == 0:
             ax2.set_ylabel("Voltage (V)")
             ax2.legend(fontsize=7)
-    fig.suptitle("F13 — Gain & phase as a shrinking, lagging sine", fontsize=12)
+    fig.suptitle("F13 — Input and output sines at three points on the RC low-pass's Bode curve", fontsize=12)
     fig.tight_layout()
     fig.savefig(path, dpi=140)
     plt.close(fig)
@@ -101,7 +102,7 @@ def _f13(path: Path) -> Path:
 
 
 def _f14(path: Path) -> Path:
-    fs = 50_000.0
+    fs = F14_FS  # as in the notebook's F14, fast enough that the filtered square barely rings
     t = time_axis(0.03, fs)
     f0 = 200.0
     xin = square(t, frequency=f0)
@@ -113,7 +114,7 @@ def _f14(path: Path) -> Path:
         house_style(axes[0, col])
         axes[0, col].plot(t * 1e3, xin, color=COLORS["ref"], lw=0.8, alpha=0.4)
         axes[0, col].plot(t * 1e3, y, color=COLORS["signal"], lw=1.6)
-        axes[0, col].set_title(f"fc={fc:.0f} Hz")
+        axes[0, col].set_title(f"C = {C * 1e9:.0f} nF, fc = {fc:.0f} Hz")
         axes[0, col].set_ylim(-1.4, 1.4)
         freqs, mag_i = spectrum(xin, fs)
         _, mag_o = spectrum(y, fs)
@@ -127,7 +128,7 @@ def _f14(path: Path) -> Path:
         axes[1, col].set_ylim(0, 1.4)
     axes[0, 0].set_ylabel("Voltage (V)")
     axes[1, 0].set_ylabel("Amplitude")
-    fig.suptitle("F14 — Lower cutoff → rounder edges (high harmonics die)", fontsize=11)
+    fig.suptitle("F14 — A 200 Hz square wave through an RC low-pass with R = 1 kΩ, at three values of C", fontsize=11)
     fig.tight_layout()
     fig.savefig(path, dpi=140)
     plt.close(fig)

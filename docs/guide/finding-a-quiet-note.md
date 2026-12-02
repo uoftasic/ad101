@@ -4,9 +4,7 @@ Stand in a loud room and try to pick out one person humming a note under the noi
 
 ## A tone buried in noise
 
-A small sine wave under loud noise is invisible on a scope trace, but on a spectrum it shows up as an obvious spike.
-
-![F8 — Hidden tone](../assets/img/f08-hidden-tone.png)
+A small sine wave under loud noise is invisible on a scope trace, but on a spectrum it shows up as an obvious spike. The tone + noise row of F7, on the last page, [The FFT as an equalizer](../guide/the-fft-as-an-equalizer.md), has one: its time plot looks like noise, but its spectrum has a peak at 200 Hz that stands well above the noise floor.
 
 Whenever you're hunting for a small interferer on a node, you use exactly this skill: you stop staring at the time trace and look at the spectrum instead. Once the spike is there, you can read its frequency straight off the data rather than guessing it from a picture.
 
