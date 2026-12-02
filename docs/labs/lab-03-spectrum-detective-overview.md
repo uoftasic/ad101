@@ -8,7 +8,8 @@ Lab package: [`labs/lab-03-spectrum-detective/`](https://github.com/uoftasic/ad1
 
 - Finish [Lab 02](../labs/lab-02-harmonic-builder-overview.md).
 - Read Movement III: [The FFT as an equalizer](../guide/the-fft-as-an-equalizer.md), [Finding a quiet note](../guide/finding-a-quiet-note.md), [Distortion and THD](../guide/distortion-and-thd.md) and [Sampling fast enough](../guide/sampling-fast-enough.md).
-- Keep this page open in your browser beside VS Code while you work in the notebook. The notebook works the way Lab 01's does; [How the notebook works](../labs/lab-01-signal-explorer-overview.md#how-the-notebook-works) in Lab 01 explains cells, blanks, answer cells and the kernel. In this lab the checker is in Part 6, and it doesn't compare any of your predictions with a formula: any number counts for each of them. Keep [Reading plots](../reference/reading-plots.md) open too: Part 1 uses its dB table.
+- Keep this page open in your browser beside VS Code while you work in the notebook. Keep [Reading plots](../reference/reading-plots.md) open too: Part 1 uses its dB table.
+- The notebook works the way Lab 01's does. [How the notebook works](../labs/lab-01-signal-explorer-overview.md#how-the-notebook-works), in Lab 01, explains cells, blanks, answer cells and the kernel. Here too the checker is in Part 6, but unlike in Lab 01, any number counts for every prediction.
 
 Time: about 1.5 hours, not counting the optional Part 5, which takes about 10 minutes.
 
@@ -45,7 +46,7 @@ How does the same signal look in time and in frequency?
 
 4. Run the Part 1 cell `twin_panel()` to open the twin panel F7.
 
-   ![F7 in VS Code](../assets/img/vscode-lab-03-twin-panel.png){fig-alt="TO BE WRITTEN FROM THE SCREENSHOT"}
+   ![F7 in VS Code](../assets/img/vscode-lab-03-twin-panel.png){fig-alt="VS Code with lab-03.ipynb open. Under the twin_panel() cell is F7. On its left is a list of five signals, pure tone (selected), two tones, tone + noise, AM and square, with a ticked dB scale box and an unticked log freq box under them. To their right are a column of plot buttons and two plots: a 200 Hz sine against time from 0 to 100 ms, swinging between −1 V and 1 V, and under it its spectrum in dB from 0 to 2000 Hz, a single spike at 200 Hz that rises from −80 dB to 0 dB."}
 
    You should see a signal plotted against time, with its spectrum in dB under it. To the left of the plots are the five signals (pure tone, two tones, tone + noise, AM and square) and two boxes, dB scale and log freq. It starts on pure tone, with dB scale ticked.
 
@@ -65,7 +66,7 @@ How can you find a tone you can't see in the time plot?
 
 2. At the starting Noise amp of 1.2, the time plot is all noise, but the tallest peak in the spectrum is the tone. Drag Noise amp down to 0.1, then up to 3.0, and watch both plots.
 
-   You should see the noise drop away at 0.1 while the tone's peak stays about where it was, and at 3.0 the noise rise until it hides the tone.
+   You should see the noise drop away at 0.1 while the tone's peak stays about where it was. At 3.0, the noise should rise until it hides the tone.
 
    Set Noise amp low again, zoom in on the tip of the tone's peak, and read its frequency. Record it in the step 2 answer cell.
 
@@ -91,7 +92,7 @@ How can you find a tone you can't see in the time plot?
    <details>
    <summary>Answer</summary>
 
-   The longer the recording, the closer together the FFT's values are: one every 10 Hz for 0.1 s, and one every 1 Hz for 1 s, as the printout says. In general, the spacing is 1 Hz divided by the recording's length in seconds. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. That's why the checker accepts your F8 reading within 5 Hz. With 1 s, they're 1 Hz apart, so the peak moves to within half a hertz of the tone.
+   The longer the recording, the closer together the FFT's values are: one every 10 Hz for 0.1 s, and one every 1 Hz for 1 s, as the printout says. In general, the spacing in hertz is 1 divided by the recording's length in seconds. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. That's why the checker accepts your F8 reading within 5 Hz. With 1 s, they're 1 Hz apart, so the peak moves to within half a hertz of the tone.
 
    </details>
 
@@ -130,12 +131,12 @@ How big are the harmonics that clipping adds to a sine, compared with the sine i
    gain = 8.0   THD =  36.0%
    ```
 
-   Set F9's Gain to 8.0. F9 then reads a little more than the cell's THD at gain 8. Which of F9's stems make the difference?
+   Set F9's Gain to 8.0. F9 then reads a little more than the cell's THD at gain 8. Which of F9's stems makes the difference?
 
    <details>
    <summary>Answer</summary>
 
-   The 7th. F9 adds up harmonics 2 to 7, and the cell only 2 to 5, so F9 also counts the 6th and the 7th. The 6th is zero, but at gain 8 the 7th stem is well above zero, and more harmonics in the sum make a bigger THD: F9 reads 37.6%. At gain 1 the 7th is too small to matter, so both give 6.7%. F9's sine is at 100 Hz and the cell's at 200 Hz, but THD depends on the shape of the wave, not on its frequency.
+   The 7th. F9 adds up harmonics 2 to 7, and the cell only 2 to 5, so F9 also counts the 6th and the 7th. The 6th is zero, but at gain 8 the 7th stem is well above zero, so adding it makes the THD bigger: F9 reads 37.6%. At gain 1 the 7th is too small to matter, so both give 6.7%. F9's sine is at 100 Hz and the cell's at 200 Hz, but THD depends on the shape of the wave, not on its frequency.
 
    </details>
 
@@ -153,16 +154,20 @@ How slowly can you sample a tone before it shows up at the wrong frequency, and 
 
 3. Drag Sample rate (Hz) down slowly, watching the end of the line in the box, and stop when it changes from `OK (fs > 2f)` to `ALIASED`.
 
-   You should see it change when the sample rate gets down to 400 Hz. From there on, a green curve labelled `apparent` runs through the samples. It's the sine that the samples seem to trace, at the frequency the box gives, and it gets slower as you go down toward 250 Hz. The peak in the spectrum of the samples, on the right, moves to that frequency too.
+   You should see it change when the sample rate gets down to 400 Hz.
 
-   Set Sample rate to 250 Hz, and record the frequency that the box gives in the step 3 answer cell. Then answer the question under it in the notebook:
+   Then keep dragging Sample rate down to 250 Hz.
+
+   You should see a green curve labelled `apparent` run through the samples below 400 Hz. It's the sine that the samples seem to trace, at the frequency the box gives, and it gets slower as you go down. The peak in the spectrum of the samples, on the right, moves to that frequency too.
+
+   Record the frequency that the box gives at 250 Hz in the step 3 answer cell. Then answer the question under it in the notebook:
 
    At what sample rate did the box switch to `ALIASED`, and does that match your prediction? Set the sample rate back to that rate and look at the samples. Why isn't it fast enough?
 
    <details>
    <summary>Answer</summary>
 
-   At 400 Hz. That matches the Nyquist criterion, which says the sample rate has to be more than 2 × 200 = 400 Hz. 400 Hz is exactly two samples per cycle, and here every sample lands where the sine crosses zero, so all the samples are 0 V: they've lost the tone's swing completely.
+   At 400 Hz. That matches the Nyquist criterion, which says the sample rate has to be more than 2 × 200 = 400 Hz. At exactly 400 Hz there are two samples per cycle, and here each one lands where the sine crosses zero, so all the samples are 0 V. The green curve runs through them, but so would a flat line: from the samples alone, you can't tell the tone from silence.
 
    </details>
 
@@ -222,7 +227,7 @@ Do your code and your measurements give the results the lab's own code does?
 
    You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error in the checker's run, the report starts with an `ERROR` line that names the cell, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`.
 
-   ![The checker's output in VS Code](../assets/img/vscode-lab-03-checker.png){fig-alt="TO BE WRITTEN FROM THE SCREENSHOT"}
+   ![The checker's output in VS Code](../assets/img/vscode-lab-03-checker.png){fig-alt="The check cell, !python3 src/check.py, in VS Code after Restart and Run All, with its whole output under it: two lines about the run, a PASS line for each check from Part 1, step 1 to Part 4, step 5, and the last line, Result: PASS (16 passed, 0 failed, 0 still empty)."}
 
 3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer and run the check cell again.
 
