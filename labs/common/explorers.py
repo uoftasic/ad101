@@ -14,8 +14,9 @@ explorers from these parts:
 The figures are made without pyplot, so a later cell's plt.plot() can't draw
 on top of an explorer.
 
-A control that moves changes the line data and the readout text, and then
-calls fig.canvas.draw_idle(). ipympl renders one frame at a time and asks the
+An explorer's update function, which connect() calls when a control moves,
+should change the line data and the readout text and then call
+fig.canvas.draw_idle(). ipympl renders one frame at a time and asks the
 kernel for the next one only after the browser has shown the last, so a fast
 drag can't pile up redraws.
 """
@@ -85,7 +86,11 @@ def slider(description, lo, hi, value, step, fmt=".2f"):
 
 
 def connect(update, *controls):
-    """Call update() whenever one of the controls changes, and once now to draw the start."""
+    """Call update whenever one of the controls changes, and once now to draw the start.
+
+    A change calls update(change), with what changed, and the first call is
+    update() with nothing, so write it as def update(_=None).
+    """
     for control in controls:
         control.observe(update, names="value")
     update()

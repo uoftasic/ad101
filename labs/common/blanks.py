@@ -1,8 +1,10 @@
 """The ___ blank in the code cells of the AD101 lab notebooks.
 
-A cell with a blank left in it stops at the first line that uses ___ and
-prints which line that is, instead of a numpy traceback. IPython leaves a
-user-assigned ___ alone, so it doesn't get replaced by output history.
+A cell with a blank left in it stops at the first line that uses ___, and
+instead of a numpy traceback it prints which lines of the cell still have a
+___ in them, and the first of those lines. (IPython normally uses the name
+___ for an earlier cell's output. Once the setup cell has imported this ___,
+IPython leaves it alone.)
 
 Each lab's setup cell imports ___ from its src/blanks.py, which takes it
 from here.
@@ -54,7 +56,8 @@ class _Blank:
 
     __str__ = __repr__
 
-    # Arithmetic, comparisons, conversions, formatting and numpy all stop here.
+    # Arithmetic, <, <=, >, >=, conversions, formatting and numpy all stop here.
+    # == and != don't, and neither do print() and attribute lookups.
     __add__ = __radd__ = __sub__ = __rsub__ = __mul__ = __rmul__ = _stop
     __truediv__ = __rtruediv__ = __floordiv__ = __rfloordiv__ = _stop
     __mod__ = __rmod__ = __pow__ = __rpow__ = __neg__ = __pos__ = __abs__ = _stop

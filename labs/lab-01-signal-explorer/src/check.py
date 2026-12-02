@@ -8,11 +8,15 @@ The checker runs a copy of the saved notebook from the top in a fresh kernel,
 as Restart and then Run All in the notebook's toolbar do. It checks the code
 you filled in by what that code produces, and each measurement by comparing it
 with the value the lab's own code computes. Predictions only have to be filled
-in. Your notebook file isn't changed.
+in, except in Part 3, step 5, where your predictions for your own A and f
+are checked against the formulas. Your notebook file isn't changed.
 
 How many times each check has failed in a row is kept in
-results/check-attempts.json. From the second failure on, the message adds a
-hint.
+results/check-attempts.json. From the second failure in a row on, the message
+adds a hint.
+
+The checks themselves are listed at the end of this file. The code that runs
+them is in labs/common/checker.py and labs/common/notebook.py.
 """
 
 from __future__ import annotations

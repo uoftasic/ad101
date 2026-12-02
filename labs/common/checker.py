@@ -10,18 +10,22 @@ the list to main(). There are four kinds of check:
                                     a code cell, checked by what it makes
     Custom(where, check, answers)   anything else, written in the lab's check.py
 
-`where` is the step that the line belongs to, such as "Part 3, step 2".
+`where` is the step that the check belongs to, such as "Part 3, step 2".
 
-main() runs a copy of the notebook (see notebook.py) and prints one line for
-each check: PASS, FAIL, or EMPTY when an answer is still None. Its last line
-is the result, PASS only when every line is PASS and no cell stopped with an
-error:
+main() runs a copy of the notebook (see notebook.py) and prints its report:
+
+- an ERROR line for each cell that stopped with an error;
+- a line for each check (a Custom check can print several): PASS, FAIL, or
+  EMPTY when an answer hasn't been filled in yet;
+- how many written answers still say "Write your answer here.", if any;
+- the result, PASS only when every line is PASS and there are no ERROR
+  lines:
 
     Result: PASS (31 passed, 0 failed, 0 still empty)
 
 How many times each check has failed in a row is kept in the lab's
 results/check-attempts.json. From the second failure in a row on, a FAIL line
-adds the check's hint. A PASS resets the count.
+adds the check's hint. A PASS resets the count; an EMPTY leaves it as it is.
 """
 
 from __future__ import annotations
@@ -114,9 +118,11 @@ _MISSING = "isn't defined. Its answer cell may be deleted, or not run."
 
 @dataclass
 class Predict:
-    """A prediction in an answer cell. Any number passes; None is EMPTY.
+    """A prediction in an answer cell.
 
-    count is how many numbers it holds, for a list such as [None, None].
+    Any number passes. None, or anything else that isn't a number, is EMPTY,
+    and a name that isn't defined at all is a FAIL. count is how many numbers
+    it holds, for a list such as [None, None].
     """
 
     name: str
@@ -208,8 +214,11 @@ class Code:
 class Custom:
     """A check written in the lab's own check.py.
 
-    check(run) gets the NotebookRun and yields Rows. answers lists the names
-    from answer cells that it reads from run.answers.
+    check(run) gets the NotebookRun and yields a Row for each line of the
+    report. answers lists the answer names it reads from run.answers, so that
+    the checker records them. It can also read run.values[cell_id], which
+    holds the names that the Code check for that cell lists, and it should
+    look at run.failed first, in case that cell stopped with an error.
     """
 
     where: str

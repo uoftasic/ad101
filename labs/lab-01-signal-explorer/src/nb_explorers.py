@@ -1,9 +1,10 @@
 """Lab 01 explorers F1, F2 and F3 for the notebook, lab-01.ipynb.
 
-Each function shows an ipympl figure with ipywidgets sliders under it, built
-from the parts in labs/common/explorers.py. The signals and readouts come
-from common.adsig, as in explore.py (the Qt windows), with the same slider
-ranges, starting values and readout text.
+sine_explorer(), signal_zoo() and two_signal_comparator() each show a plot
+with controls next to it, built from the parts in labs/common/explorers.py.
+The signals and readouts come from common.adsig, as in explore.py (the same
+explorers in their own windows), with the same slider ranges, starting
+values and readout text.
 """
 
 from __future__ import annotations
@@ -31,7 +32,7 @@ T = time_axis(0.05, FS)  # 50 ms at 10,000 samples per second, as in explore.py
 
 
 # ---------------------------------------------------------------------------
-# Readouts (the checker uses these too)
+# Traces and readouts (check.py uses f1_values, f2_wave and f3_values too)
 # ---------------------------------------------------------------------------
 
 

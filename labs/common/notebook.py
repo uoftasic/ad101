@@ -2,19 +2,22 @@
 
 The checker never runs your notebook file itself. run_copy() reads the saved
 .ipynb, adds a few cells to a copy of it in memory, and runs that copy from
-the top in a fresh kernel, as Restart and then Run All do in VS Code. The
-added cells only record values: right after each code cell that gets checked,
-the names that cell made, and at the end, the numbers in the answer cells.
+the top in a fresh kernel, as Restart and then Run All do in VS Code. Unlike
+Run All, it carries on past a cell that stops with an error, so that it can
+check the rest. The added cells only record values: right after each code
+cell that gets checked, the variables its check names, and at the end, the
+numbers in the answer cells.
 
 What this file expects of a notebook:
 
 - A code cell that gets checked has a fixed cell id, and its first line is a
   comment that says where it is, such as `# Part 3, step 4: build a sine`.
   A copied or re-made cell gets a new id, so the checker also looks for a
-  code cell whose first line starts with that comment.
-- An answer cell is a code cell whose first line starts `# Your answer (`
-  and names the step, such as `# Your answer (Part 3, step 2: ...)`. It sets
-  names to numbers; a name still set to None hasn't been answered yet.
+  code cell whose first line starts with `# Part 3, step 4:`.
+- An answer cell is a code cell that sets names to numbers; a name still
+  set to None hasn't been answered yet. The checker reads them by name, once
+  the whole notebook has run. The cell's first line, such as
+  `# Your answer (Part 3, step 2: ...)`, names it in an ERROR line.
 - A written answer is a Markdown cell that holds only *Write your answer
   here.* until you replace it.
 """
@@ -99,9 +102,11 @@ def run_copy(path, record_after, answers, timeout=180) -> NotebookRun:
     """Run a copy of the notebook at path from the top in a fresh kernel.
 
     record_after lists (cell id, where, names) for each code cell to check:
-    the names to record just after that cell runs. answers lists the names to
-    record once the whole notebook has run. A cell that stops with an error
-    doesn't stop the run; the cells after it still run.
+    the names to record just after that cell runs, which can include names
+    that earlier cells set. answers lists the names to record once the whole
+    notebook has run. A cell that stops with an error doesn't stop the run;
+    the cells after it still run. A cell that runs for longer than timeout
+    seconds does stop it, with nbclient's CellTimeoutError.
     """
     import nbformat
     from nbclient import NotebookClient
