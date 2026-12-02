@@ -9,8 +9,8 @@ as Restart and then Run All in the notebook's toolbar do, except that it
 doesn't stop at a cell with an error. It checks the code you filled in by
 what that code produces, and each measurement by comparing it with the value
 the lab's own code computes. The prediction in Part 1, step 1 only has to be
-filled in. The ones in Part 2, step 5 (the amplitudes from 4/(nπ)) and Part 3,
-step 3 (the frequencies of the stems at 50% duty) are checked. Your notebook
+filled in. The amplitudes you work out from 4/(nπ) in Part 2, step 5 and the
+frequencies you predict in Part 3, step 3 are checked. Your notebook
 file isn't changed.
 
 How many times each check has failed since it last passed is kept in
@@ -71,7 +71,7 @@ def _stems_50_hz():
     t = np.arange(0, 0.05, 1 / 20_000)
     spectrum = _duty_sweep(t, 200.0, 0.5)[1]
     freqs = np.fft.rfftfreq(len(t), d=1 / 20_000)
-    return [float(f) for f, a in zip(freqs[:100], spectrum[:100]) if a > 0.01]
+    return [float(f) for f, a in zip(freqs[:101], spectrum[:101]) if a > 0.01]
 
 
 START_AMPS_HZ = [4.0 / (n * math.pi) for n in (1, 3, 5, 7, 9)]
@@ -115,13 +115,13 @@ def check_square(p):
     n_last, amp = number(p, "n"), number(p, "amplitude")
     if t is None or f0 is None or harmonics is None or harmonics.ndim != 1 or len(harmonics) == 0:
         return "the cell should still set t, f0 and the list harmonics, as it did at the start."
-    if amp is None or n_last is None or not math.isclose(amp, 4 / (n_last * math.pi), rel_tol=1e-6):
+    if amp is None or n_last is None or not math.isclose(amp, 4 / (n_last * math.pi), rel_tol=1e-4):
         return (f"amplitude is {p.get('amplitude')} for n = {fmt(n_last)}. It should be the square-wave recipe, "
-                "4/(nπ), for that n.")
+                "4/(nπ), for that n, with np.pi for π.")
     if built is None or built.shape != t.shape:
         return "built should be an array with one value for each time in t."
     recipe = [4 / (n * math.pi) for n in harmonics]
-    if np.allclose(built, _sines(t, harmonics * f0, recipe)):
+    if np.allclose(built, _sines(t, harmonics * f0, recipe), rtol=1e-4, atol=1e-6):
         return None
     if np.allclose(built, _sines(t, harmonics * f0)):
         return "built adds every harmonic at 1 V. Multiply each one by its amplitude."
@@ -139,6 +139,9 @@ def check_duty_sweep(p):
     want_pulse, _ = _duty_sweep(t, f0, duties[-1])
     if pulse is None or pulse.shape != t.shape:
         return "pulse should be an array with one value for every sample in t, like phase."
+    if np.array_equal(pulse, np.where((f0 * t) % 1.0 <= duties[-1], 1.0, 0.0)):
+        return ("pulse stays on at the samples where phase equals duty, one sample too long in each cycle. "
+                "It should be off from the moment phase reaches duty.")
     if not np.array_equal(pulse, want_pulse):
         return (f"pulse is high for {np.mean(pulse > 0.5):.0%} of the samples, but the last duty is {duties[-1]:g}. "
                 "It should be 1 while phase is below duty, and 0 for the rest of each cycle.")
@@ -229,8 +232,8 @@ def check_stems(run):
 CHECKS = [
     Predict("pred_chord_peak_V", "Part 1, step 1"),
     Code("chord", "Part 1, step 2", ["t", "notes_Hz", "chord"], check_chord,
-         hint="Write the note line as you wrote v in Lab 01, Part 2, with freq in place of 440. The chord line is "
-              "chord + note."),
+         hint="Write the note line like v = np.sin(2 * np.pi * 440 * t) in Lab 01, Part 2, with freq in place of 440. "
+              "The chord line is chord + note."),
     Measure("chord_repeat_ms", "Part 1, step 3", _chord_repeat_ms(), plot_time(_chord_repeat_ms()),
             look_again="Find the two tallest crests of the black chord, one near the start of the plot and one near "
                        "the end. Zoom in on each, read its time, and subtract.",

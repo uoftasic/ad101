@@ -1,6 +1,6 @@
 # Lab 02: Harmonic builder
 
-You'll add sines together into a chord, build a square wave out of odd harmonics while its spectrum updates beside it, and watch the duty cycle of a pulse train switch even harmonics on and off. In the Lab 02 notebook in VS Code, you'll write your first loops, which add signals up, and you'll work out harmonic amplitudes and frequencies before you run the code that prints and plots them.
+You'll add sines together into a chord, build a square wave out of odd harmonics while its spectrum updates beside it, and watch the duty cycle of a pulse train switch even harmonics on and off. In the Lab 02 notebook in VS Code, you'll write loops that add signals up, and you'll work out harmonic amplitudes and frequencies before you run the code that prints and plots them.
 
 Lab package: [`labs/lab-02-harmonic-builder/`](https://github.com/uoftasic/ad101/tree/main/labs/lab-02-harmonic-builder)
 
@@ -8,7 +8,7 @@ Lab package: [`labs/lab-02-harmonic-builder/`](https://github.com/uoftasic/ad101
 
 - Finish [Lab 01](../labs/lab-01-signal-explorer-overview.md).
 - Read Movement II: [Adding signals](../guide/adding-signals.md), [Timbre and harmonics](../guide/timbre-and-harmonics.md) and [Rhythm and duty cycle](../guide/rhythm-and-duty-cycle.md).
-- Keep this page open in your browser beside VS Code while you work in the notebook, as in Lab 01. The notebook works the way Lab 01's did; if you need a reminder about cells, blanks, answer cells or the kernel, see [How the notebook works](../labs/lab-01-signal-explorer-overview.md#how-the-notebook-works) in Lab 01.
+- Keep this page open in your browser beside VS Code while you work in the notebook, as in Lab 01. The notebook works the way Lab 01's did; if you need a reminder about cells, blanks, answer cells or the kernel, see [How the notebook works](../labs/lab-01-signal-explorer-overview.md#how-the-notebook-works) in Lab 01. In this lab the check is in Part 4, and Part 4, step 2 says which of your answers it marks.
 
 Time: about 1.25 hours.
 
@@ -28,13 +28,14 @@ What does the sum of three notes look like in time?
 
 1. Each note in this part is a sine with an amplitude of 1 V. In the Part 1, step 1 answer cell, predict the highest voltage that the sum of three of them could reach, and run the cell.
 
-2. The step 2 cell builds the C-major chord from [Adding signals](../guide/adding-signals.md): C4, E4 and G4, at 261.6, 329.6 and 392.0 Hz. This is the first cell where you write Python of your own, and three of its lines are new:
+2. The step 2 cell builds the C-major chord from [Adding signals](../guide/adding-signals.md): C4, E4 and G4, at 261.6, 329.6 and 392.0 Hz. The frequencies are in a list, `notes_Hz`, and a `for` loop goes through them, like the loop in Lab 01, Part 5, step 6. Before the loop, `chord = np.zeros_like(t)` makes an array with a 0 for each time in `t`. Each time round the loop, `freq` is the next frequency in the list (261.6, then 329.6, then 392.0), and the loop adds that note to `chord`, so that after the last one `chord` holds the sum of all three.
 
-   - `notes_Hz = [261.6, 329.6, 392.0]` makes a list: several values, in order, in square brackets.
-   - `chord = np.zeros_like(t)` makes an array with a 0 for each time in `t`, for the loop to add the notes to.
-   - `for freq in notes_Hz:` runs the indented lines under it once for each value in the list, with `freq` set to that value: 261.6 the first time round, then 329.6, then 392.0.
+   Fill in the two blanks inside the loop:
 
-   Fill in the two blanks inside the loop. `note` is a 1 V sine at the frequency `freq`, which you write as you wrote `v` in Lab 01, Part 2, with `freq` in place of 440. `chord` is what `chord` already holds plus `note`, added sample by sample. Then run the cell.
+   - `note` is a 1 V sine at the frequency `freq`. Write it like the line `v = np.sin(2 * np.pi * 440 * t)` in Lab 01, Part 2, with `freq` in place of 440.
+   - `chord` is what `chord` already holds plus `note`, added sample by sample.
+
+   Then run the cell.
 
    You should see three lines printed under the cell:
 
@@ -53,7 +54,7 @@ What does the sum of three notes look like in time?
    <details>
    <summary>Answer</summary>
 
-   Three 1 V sines add up to 3 V only at a moment when all three are at a crest. Each note has its crests at its own times, and in these 20 ms the three never line up exactly. They come closest twice, at about 0.7 ms and 16.0 ms, where the black trace has its two tallest crests, at 2.90 V.
+   Three 1 V sines add up to 3 V only at a moment when all three are at a crest. Each note has its crests at its own times, and in these 20 ms the three never line up exactly. They come closest twice, at about 0.7 ms and 16.0 ms, where the black trace has its two tallest crests, both about 2.9 V.
 
    </details>
 
@@ -86,13 +87,13 @@ Which sines, at which amplitudes, add up to a square wave?
 
    You should see a plain sine in F4 that peaks at 1.28 V, and a single stem in F5.
 
-3. Next you'll tick the harmonics back on. First, guess whether the overshoot at the square's edges will shrink away as you add harmonics, and write your guess in the cell under step 3.
+3. Next you'll tick the harmonics back on. Once you add harmonics, the sum rises above the square's 1 V next to each edge before it settles back: that's the overshoot. First, guess whether the overshoot will go away as you add more and more harmonics, and write your guess in the cell under step 3.
 
-   Then tick n=3, and measure the highest point of the blue sum: zoom in on one crest and read y under the plot. Tick n=5, n=7 and n=9 too, and measure the highest point again. Record both in the step 3 answer cell.
+   Then tick n=3, and measure the highest point of the blue sum, which is at the overshoot next to an edge: zoom in on it and read y under the plot. Tick n=5, n=7 and n=9 too, and measure the highest point again. Record both in the step 3 answer cell.
 
    You should see the sum move closer to the gray square with each harmonic you add, with an overshoot next to each edge. The F5 stems sit on the dashed $4/(n\pi)$ curve, the square-wave recipe from [Timbre and harmonics](../guide/timbre-and-harmonics.md).
 
-   In the cell under the answer cell, write whether the overshoot shrank.
+   In the cell under the answer cell, write how much the overshoot changed from two harmonics to five.
 
    Why doesn't the overshoot go away as you add harmonics?
 
@@ -107,9 +108,9 @@ Which sines, at which amplitudes, add up to a square wave?
 
    You should see the sum stop looking like a square as the F5 stems move off the dashed curve, and look like one again as they move back onto it.
 
-5. In the step 5 answer cell, work out $4/(n\pi)$ for n = 1, 3, 5, 7 and 9, to three decimal places. These are the amplitudes of the square wave's harmonics, before the F4 sliders round them.
+5. In the step 5 answer cell, work out $4/(n\pi)$ for n = 1, 3, 5, 7 and 9, to three decimal places. These are the amplitudes of the square wave's harmonics, before the F4 sliders round them. The checker compares your five numbers with $4/(n\pi)$.
 
-   The step 5 cell builds a 200 Hz square wave from the same five harmonics, with a loop like the one in Part 1. Fill in its two blanks, the amplitude of harmonic n from the recipe (`np.pi` is π) and harmonic n itself, a sine at n times `f0` with that amplitude. Then run the cell.
+   The step 5 cell builds a 100 Hz square wave, the same as F4's, from the same five harmonics, with a loop like the one in Part 1. Fill in its two blanks, the amplitude of harmonic n from the recipe (`np.pi` is π) and harmonic n itself, a sine at n times `f0` with that amplitude. Then run the cell.
 
    You should see:
 
@@ -125,7 +126,7 @@ Which sines, at which amplitudes, add up to a square wave?
 
 6. In the step 5 cell, change the list to `harmonics = [1]` and run the cell again. Then add `3`, then `5`, `7` and `9`, and run the cell after each.
 
-   You should see the sum start as a plain sine and move closer to the dashed square with each sine you add, with one more `amplitude` line printed each time. The overshoot next to the edges appears with n=3 and stays, as it did in F4. That's the Gibbs ringing from step 3, not a bug in your code.
+   You should see the sum start as a plain sine and move closer to the dashed square with each sine you add, with one more `amplitude` line printed each time. From n=3 on, the sum's highest points are at the overshoot next to each edge, and they stay at about 1.2 V as you add harmonics, as they did in F4. That's the Gibbs ringing from step 3, not a bug in your code.
 
 ## Part 3: Duty cycle and even harmonics (F6)
 
@@ -135,20 +136,20 @@ Which harmonics does a pulse train's duty cycle switch on and off?
 
    ![F6](../assets/img/f06-duty-spectrum.png)
 
-   You should see a pulse train on the left, its spectrum on the right with a stem for each harmonic from 0 to 10, and a Duty slider under them. Duty starts at 0.50, and the box in the top-left corner of the pulse train's plot reads `duty = 50%   →   even harmonics GONE (50% duty)`. The figure above shows the pulse train and its spectrum at three duty cycles side by side; in the notebook you see one duty cycle at a time.
+   You should see a pulse train on the left, its spectrum on the right, and a Duty slider under them. The spectrum has harmonics 0 to 10 along its bottom. At the start there are stems at 1, 3, 5, 7 and 9, and only a dot on the axis at the others. Harmonic 0 is the pulse train's DC level, its average, which F6 leaves out, so it's always a dot. Duty starts at 0.50, and the box in the top-left corner of the pulse train's plot reads `duty = 50%   →   even harmonics GONE (50% duty)`. The figure above shows the pulse train and its spectrum at three duty cycles side by side; in the notebook you see one duty cycle at a time.
 
 2. Sweep Duty from 0.25 to 0.50 to 0.75, and watch the even-numbered stems: 2, 4, 6, 8 and 10.
 
-   You should see the even stems drop to zero at exactly 0.50 and come back on either side of it (harmonic 2 is the easiest to spot), with the box switching to `even harmonics PRESENT`.
+   You should see every even stem drop to zero at 0.50, and some of them come back on either side of it (harmonic 2 is the easiest to spot), with the box switching to `even harmonics PRESENT`.
 
-   Then set Duty to 0.25, and in the step 2 answer cell record the harmonics from 1 to 10 that have no stem, as a list such as `[1, 2]`. A harmonic with no stem has only a dot on the axis. In the cell under the answer cell, write which duty cycle removes every even harmonic.
+   Then set Duty to 0.25, and in the step 2 answer cell record the harmonics from 1 to 10 that have no stem, as a list such as `[1, 2]`. A harmonic with no stem has only a dot on the axis. In the cell under the answer cell, write which duty cycle removes every even harmonic, and how the 0.75 pulse train on the left compares with the 0.25 one.
 
    Why do duty cycles of 0.25 and 0.75 give the same stems?
 
    <details>
    <summary>Answer</summary>
 
-   A 0.75 pulse train is a 0.25 pulse train turned upside down and moved along in time: it's 1 V minus a 0.25 pulse train that starts a quarter of a period later. Turning a signal upside down or moving it in time doesn't change how big any of its harmonics are, and the 1 V only changes the DC part, which F6 leaves out.
+   A 0.75 pulse train is a 0.25 pulse train turned upside down and moved along in time: it's 1 V minus a 0.25 pulse train that starts a quarter of a period earlier. Turning a signal upside down turns each of its harmonics upside down, and moving it in time moves each harmonic in time, as a phase difference does in Lab 01, Part 5. Neither changes how tall a harmonic's stem is. The 1 V is a constant, which only changes harmonic 0, the DC level, and F6 leaves that out.
 
    </details>
 
@@ -156,9 +157,9 @@ Which harmonics does a pulse train's duty cycle switch on and off?
 
    Before you run the cell, predict where the stems in its 0.50 panel will be, from what F6 showed at 0.50. In the step 3 answer cell, list every frequency from 0 to 2000 Hz that will have a stem. The checker marks this prediction, so work it out from F6 rather than guessing.
 
-   Then fill in the blank in the `pulse` line, so that the pulse is on for the first `duty` of each cycle, as in Lab 01, Part 4, step 3, and run the cell.
+   Then fill in the blank in the `pulse` line, so that the pulse is on for the first `duty` of each cycle and off from the moment `phase` reaches `duty`, as in Lab 01, Part 4, step 3. Run the cell.
 
-   You should see three spectra side by side. In the 0.50 panel the only stems are at odd multiples of 200 Hz: 200, 600, 1000, 1400 and 1800 Hz. The 0.25 and 0.75 panels also have stems at even multiples, 400 and 1200 Hz, and, as in F6 at 0.25, nothing at 800 or 1600 Hz, harmonics 4 and 8. In the cell under the plot, compare the 0.50 panel with your prediction.
+   You should see three spectra side by side. In the 0.50 panel the only stems are at odd multiples of 200 Hz: 200, 600, 1000, 1400 and 1800 Hz. The 0.25 and 0.75 panels also have stems at even multiples, 400, 1200 and 2000 Hz, and, as in F6 at 0.25, nothing at 800 or 1600 Hz, harmonics 4 and 8. In the cell under the plot, compare the 0.50 panel with your prediction.
 
 ## Part 4: Check your work
 
@@ -172,13 +173,13 @@ Do your code and your measurements give the results the lab's own code does?
 
    It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5%, or within 0.15 ms or 0.05 V if that's more, because that's about as close as you can read a plot by eye. The list of harmonics with no stem in Part 3, step 2 has to be exactly right.
 
-   Of the predictions, the one in Part 1, step 1 only has to be filled in, and any number counts. The other two are checked: the five amplitudes in Part 2, step 5 have to be within 1% of $4/(n\pi)$, and the frequencies in Part 3, step 3 have to be exactly the stems in the 0.50 panel.
+   The prediction in Part 1, step 1 only has to be filled in, and any number counts. Two of the numbers you work out before the code runs are checked: the five amplitudes in Part 2, step 5 have to be within 1% of $4/(n\pi)$, and the list in Part 3, step 3 has to hold the frequencies of the stems in the 0.50 panel, in any order.
 
-   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer still holds `None`. If a cell stopped with an error, the report starts with an `ERROR` line that names the cell, and then the result is `FAIL` whatever the other lines say. The result is `PASS` only when there are no `ERROR` lines and every check line is `PASS`.
+   You should see two lines about the run, then one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer still holds `None`. If a cell stopped with an error in the checker's run, an `ERROR` line that names the cell comes before the check lines, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`. If any of your written-answer cells still says *Write your answer here.*, a line just before the result says how many; they aren't marked, but write them before you finish.
 
    ![The checker's output in VS Code](../assets/img/vscode-lab-02-checker.png){fig-alt="The check cell, !python3 src/check.py, in VS Code after Restart and Run All, with its whole output under it: two lines about the run, a PASS line for each of the ten checks from Part 1, step 1 to Part 3, step 3, and the last line, Result: PASS (10 passed, 0 failed, 0 still empty)."}
 
-3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer and run the check cell again.
+3. For each `FAIL`, the message says where to look again. If the same check fails again on a later run, before it has passed, its message adds a hint. Fix the answer and run the check cell again.
 
 The worked answers are in the lab folder's `solutions` folder, in [`lab-02-solution.ipynb`](https://github.com/uoftasic/ad101/blob/main/labs/lab-02-harmonic-builder/solutions/lab-02-solution.ipynb), for after the lab.
 
