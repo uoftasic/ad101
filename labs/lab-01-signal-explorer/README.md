@@ -36,7 +36,7 @@ cd labs/lab-01-signal-explorer
 |---|---|
 | `lab-01.ipynb` | The lab: code cells with blanks marked `# TODO`, the explorers, and answer cells |
 | `src/nb_explorers.py` | F1, F2 and F3 for the notebook (ipympl figures with ipywidgets sliders) |
-| `src/blanks.py` | The `___` blank, which stops a cell with a message naming the line still to fill in |
+| `src/blanks.py` | Gives the setup cell the `___` blank from `labs/common/blanks.py`, which stops a cell with a message naming the line still to fill in |
 | `src/check.py` | Runs a copy of the notebook from the top and checks its code and answers |
 | `src/explore.py` | The same explorers in their own windows (Qt); `--headless` exports PNGs |
 | `src/export_figures.py` | Exports F1, F2 and F3 as PNGs; used by `--headless` and `scripts/build_figures.py` |
