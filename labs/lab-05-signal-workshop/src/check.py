@@ -224,8 +224,8 @@ def check_export_wav(p):
         return f"the file holds {len(samples)} samples, but filtered has {len(filtered)}."
     want = (filtered / np.max(np.abs(filtered)) * 32767).astype(np.int16)
     if np.max(np.abs(samples)) == 32768:
-        return ("the file's largest sample is -32768. Multiply by 32767, the largest positive number a 16-bit "
-                "sample holds: 32768 doesn't fit, so a sample at +1 would wrap round to -32768.")
+        return ("the file has a sample at -32768, the bottom of the 16-bit range. The number you multiply by is one "
+                "too big, so a sample at +1 goes past the top of the range and wraps round to the bottom.")
     if np.max(np.abs(samples - want)) <= 1:
         return None
     if np.max(np.abs(samples)) < 1000:
