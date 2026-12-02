@@ -241,7 +241,7 @@ CHECKS = [
     Measure("alias_period_ms", "Part 4, step 5", ALIAS_PERIOD_MS, plot_time(ALIAS_PERIOD_MS),
             look_again="On the step 4 plot, follow the fs = 1000 Hz points (the second colour in the legend). Each "
                        "crest of the slow wave they make is two points at the same height. Read x at the first point of "
-                       "one crest and at the first point of the next.",
+                       "one crest and at the first point of the next, and take the difference.",
             hint="Ignore the fast wave that the fs = 5000 Hz points trace. Measure the slow one, crest to crest, in ms."),
 ]
 
