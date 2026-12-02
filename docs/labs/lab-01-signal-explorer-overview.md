@@ -34,13 +34,24 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
 
    You should see **Dev Container: UofT ASIC Workbench** in the bottom-left corner of the window.
 
-2. In the Explorer on the left, open the `modules` folder. If it has an `ad101` folder, AD101 is already in your workspace, so go on to step 3. If it doesn't, choose **Terminal → New Terminal** and add AD101:
+2. In the Explorer on the left, open the `modules` folder, and choose **Terminal → New Terminal**.
+
+   If `modules` has no `ad101` folder, add AD101:
 
    ```bash
    mod add ad101
    ```
 
    This clones github.com/uoftasic/ad101 into `modules/ad101`. You should see `cwd: /foss/designs/modules/ad101` as the last line, and `ad101` under `modules` in the Explorer.
+
+   If `modules` already has an `ad101` folder, you added AD101 earlier, and your copy may be older than these labs. Bring it up to date:
+
+   ```bash
+   mod ad101
+   git pull
+   ```
+
+   You should see `Already up to date.`, or `Updating` and `Fast-forward` followed by a list of the files that changed. If `git pull` stops with `error: Your local changes to the following files would be overwritten by merge:`, the files it lists are ones you changed, such as `labs/lab-05-signal-workshop/src/workshop.py` from an earlier version of Lab 05. Copy each one somewhere else if you want to keep it, put the original back with `git checkout --` followed by the path that `git pull` printed, and run `git pull` again.
 
 3. Check the Python environment, including the numpy and matplotlib versions. In a VS Code terminal (**Terminal → New Terminal** if none is open), run:
 

@@ -24,7 +24,7 @@ $$
 
 ### Open the notebook
 
-1. With your `workspace` open in VS Code in its Dev Container, as in [Lab 01, Part 1](../labs/lab-01-signal-explorer-overview.md#part-1-load-the-course-and-open-the-notebook), open `modules` in the Explorer on the left, then `ad101`, `labs` and `lab-04-rc-bode`, and click `lab-04.ipynb`.
+1. With your `workspace` open in VS Code in its Dev Container, as in [Lab 01, Part 1](../labs/lab-01-signal-explorer-overview.md#part-1-load-the-course-and-open-the-notebook), open `modules` in the Explorer on the left, then `ad101`, `labs` and `lab-04-rc-bode`, and click `lab-04.ipynb`. If there's no `lab-04.ipynb`, your copy of AD101 is older than this lab: update it as in [Lab 01, Part 1, step 2](../labs/lab-01-signal-explorer-overview.md#part-1-load-the-course-and-open-the-notebook).
 
    You should see the notebook open in a tab, with a toolbar along its top that starts with **Code**, **Markdown** and **Run All**, and ends with **Python 3.12.3** at the right.
 
