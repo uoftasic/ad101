@@ -28,7 +28,7 @@ from common.adsig import (  # noqa: E402
     time_axis,
     to_db,
 )
-from explore import HIDDEN_SEED, HIDDEN_TONE_HZ, recipe  # noqa: E402
+from nb_explorers import HIDDEN_SEED, HIDDEN_TONE_HZ, recipe  # noqa: E402
 
 
 def _f7(path: Path) -> Path:

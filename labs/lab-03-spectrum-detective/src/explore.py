@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Lab 03 — Spectrum detective (F7–F11).
+"""Lab 03 — Spectrum detective (F7–F11), each in its own window.
 
     python3 src/explore.py
     python3 src/explore.py --figure f8
-    python3 src/check.py --guess <Hz>
+
+The lab itself runs these explorers in the notebook (nb_explorers.py), with
+the same control ranges, starting values and readout text. The test signals
+and F8's hidden tone come from nb_explorers.py.
 """
 
 from __future__ import annotations
@@ -24,31 +27,12 @@ from common.adsig import (  # noqa: E402
     sine,
     soft_clip,
     spectrum,
-    square,
     thd,
     time_axis,
     to_db,
 )
 
-# Secret tone for F8 — students find it from the spectrum, then confirm with check.py
-HIDDEN_TONE_HZ = 237.0
-HIDDEN_SEED = 7
-
-
-def recipe(name: str, t: np.ndarray, fs: float) -> np.ndarray:
-    if name == "pure tone":
-        return sine(t, amplitude=1.0, frequency=200.0)
-    if name == "two tones":
-        return sine(t, 1.0, 150.0) + 0.6 * sine(t, 1.0, 350.0)
-    if name == "tone + noise":
-        return sine(t, 0.5, 200.0) + noise(t, amplitude=1.5, seed=42)
-    if name == "AM":
-        carrier = sine(t, 1.0, 500.0)
-        envelope = 1.0 + 0.5 * sine(t, 1.0, 40.0)
-        return envelope * carrier
-    if name == "square":
-        return square(t, amplitude=1.0, frequency=100.0)
-    raise ValueError(name)
+from nb_explorers import HIDDEN_SEED, HIDDEN_TONE_HZ, recipe  # noqa: E402
 
 
 def _build_f7(fig, t, fs):
@@ -134,7 +118,7 @@ def _build_f8(fig, t, fs):
     note = fig.text(
         0.5,
         0.02,
-        "Tip: look for a narrow peak above the noise floor. Confirm with: python3 src/check.py --guess <Hz>",
+        "Tip: look for a narrow peak above the noise floor.",
         ha="center",
         fontsize=9,
     )
