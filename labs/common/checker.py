@@ -251,11 +251,14 @@ class Attempts:
     def failed_before(self, name):
         return self.counts.get(name, 0) >= 1
 
-    def record(self, status, name):
-        if status == "FAIL":
-            self.counts[name] = self.counts.get(name, 0) + 1
-        elif status == "PASS":
-            self.counts.pop(name, None)
+    def record(self, row):
+        # Only a FAIL that has a hint counts. The others, such as "stopped
+        # with an error", aren't a wrong answer, and counting them would show
+        # a hint with the first real wrong answer.
+        if row.status == "FAIL" and row.hint:
+            self.counts[row.name] = self.counts.get(row.name, 0) + 1
+        elif row.status == "PASS":
+            self.counts.pop(row.name, None)
 
     def save(self):
         try:
@@ -303,17 +306,20 @@ def main(checks, lab: Path, notebook: str, title: str, seconds=10, timeout=180, 
 
     attempts = Attempts(lab / "results" / "check-attempts.json")
     lines = []
+    rows = []
     for check in checks:
         for row in check.grade(run):
             message = row.message
             if row.status == "FAIL" and row.hint and attempts.failed_before(row.name):
                 message += f" Hint: {row.hint}"
             lines.append((row.status, check.where, row.name, message))
+            rows.append(row)
     where_width = max((len(w) for _, w, _, _ in lines), default=0)
     name_width = max((len(n) for _, _, n, _ in lines), default=0)
     for status, where, name, message in lines:
         print(f"{status:5}  {where:{where_width}}  {name:{name_width}}  {message}")
-        attempts.record(status, name)
+    for row in rows:
+        attempts.record(row)
     attempts.save()
 
     counts = {s: sum(1 for line in lines if line[0] == s) for s in ("PASS", "FAIL", "EMPTY")}
