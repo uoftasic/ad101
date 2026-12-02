@@ -285,8 +285,6 @@ def main(checks, lab: Path, notebook: str, title: str, seconds=10, argv=None) ->
     answers = [name for c in checks for name in c.answer_names()]
     run = run_copy(args.notebook, record_after, answers)
 
-    if run.note:
-        print(run.note + "\n")
     for e in run.errors:
         print(f"ERROR  {e}")
     if run.errors:

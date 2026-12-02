@@ -65,7 +65,6 @@ class NotebookRun:
     failed: set = field(default_factory=set)     # ids of the checked code cells that stopped with an error
     errors: list = field(default_factory=list)   # one line for every cell that stopped with an error
     unwritten: int = 0                           # written answers still saying "Write your answer here."
-    note: str | None = None                      # said when the saved notebook's cells ran out of order
 
 
 def unwritten_answers(nb) -> int:
@@ -96,18 +95,6 @@ def find_code_cell(nb, cell_id, where):
     return None
 
 
-def order_note(nb):
-    """Say so if the saved notebook's cells were run out of order."""
-    ran = [(i, c.execution_count) for i, c in enumerate(nb.cells)
-           if c.cell_type == "code" and c.get("execution_count")]
-    for (i, a), (j, b) in zip(ran, ran[1:]):
-        if b < a:
-            return (f"NOTE: in your saved notebook, {cell_label(nb, i)} was last run after {cell_label(nb, j)}, "
-                    "which is below it. The checker runs every cell from the top, so if a result here differs "
-                    "from what you see, click Restart, then Run All, in the notebook's toolbar and look again.")
-    return None
-
-
 def run_copy(path, record_after, answers, timeout=180) -> NotebookRun:
     """Run a copy of the notebook at path from the top in a fresh kernel.
 
@@ -121,7 +108,7 @@ def run_copy(path, record_after, answers, timeout=180) -> NotebookRun:
 
     saved = nbformat.read(path, as_version=4)
     nb = nbformat.read(path, as_version=4)
-    run = NotebookRun(unwritten=unwritten_answers(saved), note=order_note(saved))
+    run = NotebookRun(unwritten=unwritten_answers(saved))
 
     # Tag every cell with its place in the saved notebook, then add the
     # recording cells, so that error messages can name cells as you see them.
