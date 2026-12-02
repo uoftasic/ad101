@@ -42,5 +42,5 @@ cd labs/lab-01-signal-explorer
 | `src/export_figures.py` | Exports F1, F2 and F3 as PNGs; used by `--headless` and `scripts/build_figures.py` |
 | `src/_path.py` | Adds `labs/` to `sys.path` so `from common.adsig import ...` works |
 | `solutions/lab-01-solution.ipynb` | Worked answers, for after the lab |
-| `requirements.txt` | numpy, matplotlib, JupyterLab, ipywidgets and ipympl, already inside IIC-OSIC-TOOLS |
+| `requirements.txt` | numpy, matplotlib, JupyterLab, ipywidgets, ipympl and nbclient, already inside IIC-OSIC-TOOLS |
 | `results/` | Output folder for `--headless`, and `check-attempts.json`, where the checker counts failed attempts (ignored by git) |

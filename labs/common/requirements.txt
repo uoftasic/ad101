@@ -1,3 +1,9 @@
 # AD101 lab dependencies (also available inside IIC-OSIC-TOOLS)
 numpy>=1.24
 matplotlib>=3.7
+# For explorers.py, notebook.py and checker.py, which the lab notebooks use.
+# Tested with the versions in IIC-OSIC-TOOLS 2026.08:
+# ipywidgets 8.1.9, ipympl 0.10.0, nbclient 0.11.0
+ipywidgets
+ipympl
+nbclient
