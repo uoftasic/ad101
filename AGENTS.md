@@ -43,6 +43,8 @@ Site wiring: `docs/_quarto.yml` (site, sidebar, navbar, per-page PDFs), `docs/_q
 
 Lab IDs: `lab-NN-short-name` (e.g. `lab-02-counter-sv`).
 
+In AD101, every lab is a Jupyter notebook. Follow "Notebook labs" in `CONTRIBUTING.md` for its files, the notebook's cells, the checker, the solution notebook and the lab page, as well as the steps below.
+
 1. Create `labs/<lab-id>/` with at least:
    - `README.md` — points at the writeup on the site and how to run
    - `src/` — HDL / Python / entrypoints
