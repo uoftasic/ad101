@@ -1,8 +1,9 @@
 # Lab 05 — Signal workshop
 numpy>=1.24
 matplotlib>=3.7
-# Optional: real-time audio playback. If unavailable (e.g. no audio device
-# in the container), the script falls back to writing .wav files
-# into results/ that you can open from your host machine instead.
-sounddevice>=0.4
-soundfile>=0.12
+# The notebook. Tested with the versions in IIC-OSIC-TOOLS 2026.08:
+# jupyterlab 4.6.3, ipywidgets 8.1.9, ipympl 0.10.0, nbclient 0.11.0
+jupyterlab
+ipywidgets
+ipympl
+nbclient
