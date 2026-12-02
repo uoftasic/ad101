@@ -87,7 +87,7 @@ Which sines, at which amplitudes, add up to a square wave?
 
    You should see a plain sine in F4 that peaks at 1.28 V, and a single stem in F5.
 
-3. Next you'll tick the harmonics back on. As you do, the sum's highest crests rise above the square's 1 V and move toward its edges, and the part above 1 V is the overshoot. The plain sine you have now has no edges, so its 1.28 V peak doesn't count. First, guess whether the overshoot will shrink to nothing as you add more and more harmonics, and write your guess in the cell under step 3.
+3. Next you'll tick the harmonics back on. As you do, the sum's highest crests stand above the square's 1 V and move toward its edges: that's the overshoot. The plain sine you have now has no edges, so its 1.28 V peak doesn't count. First, guess whether the overshoot will shrink to nothing as you add more and more harmonics, and write your guess in the cell under step 3.
 
    Then tick n=3, and measure the highest point of the blue sum: zoom in on it and read y under the plot. Tick n=5, n=7 and n=9 too, and measure the highest point again, which is now the crest next to an edge. Record both in the step 3 answer cell.
 
@@ -173,7 +173,7 @@ Do your code and your measurements give the results the lab's own code does?
 
    It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5%, or within 0.15 ms or 0.05 V if that's more, because that's about as close as you can read a plot by eye. The list of harmonics with no stem in Part 3, step 2 has to be exactly right.
 
-   The prediction in Part 1, step 1 only has to be filled in, and any number counts. Two of the answers you work out before the code runs are checked: the five amplitudes in Part 2, step 5 have to be within 1% of $4/(n\pi)$, and the list in Part 3, step 3 has to hold the frequencies of the stems in the 0.50 panel, in any order.
+   The prediction in Part 1, step 1 only has to be filled in, and any number counts. Two of the answers you work out before the code runs are checked: the five amplitudes in Part 2, step 5 have to be within 1% of $4/(n\pi)$, and the list in Part 3, step 3 has to list exactly the frequencies of the stems in the 0.50 panel, in any order.
 
    You should see two lines about the run, then one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer still holds `None`. If a cell stopped with an error in the checker's run, an `ERROR` line that names the cell comes before the check lines, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`. If any of your written-answer cells still says *Write your answer here.*, a line just before the result says how many; they aren't marked, but write them before you finish.
 
