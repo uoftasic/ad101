@@ -135,6 +135,8 @@ Can you hear what the filter did?
 
 2. Turn your volume down: both files are as loud as a WAV file can be. Then run the step 2 cell. It uses IPython's `Audio` to put a player for each file under the cell.
 
+   ![The two players in VS Code](../assets/img/vscode-lab-05-audio.png){fig-alt="VS Code with lab-05.ipynb open, and the Explorer on the left open at modules, ad101, labs, lab-05-signal-workshop. At the top of the notebook is the end of the Part 4, step 1 cell and its printout, results/chord-filtered.wav: 50000 samples at 20000 samples per second, from -32767 to 32257. Under it is the line Step 2. Turn your volume down, run this cell, then play each chord with the ▷ button of its player, and the Part 4, step 2 cell, which prints Before the filter: and After the filter: and shows Audio(filename=before_wav) and Audio(filename=after_wav). Under the cell, each of the two printed lines has an audio player under it, with a play button, the time 0:00 / 0:02, a progress bar, a volume button and a menu button."}
+
    You should see two players, under `Before the filter:` and `After the filter:`. Click ▷ on each to play it. VS Code plays the sound on your laptop.
 
 3. Listen to both chords, more than once. `export_wav()` scaled each file to full scale on its own, so the two are about as loud as each other, and what differs is how they sound. Under step 3 in the notebook, write what the filter changed in the sound and what it left the same.
@@ -170,6 +172,8 @@ Do your functions and your measurements give the results the lab's own code does
    You should see two lines about the run, then one line for each check, starting `PASS`, `FAIL` or `EMPTY` and then its step, and a last line starting `Result:`. `EMPTY` means an answer is still `None`, and a line before `Result:` counts any written answers that still say *Write your answer here.* If a cell stopped with an error in the checker's run, an `ERROR` line that names the cell comes before the others, and the result is `FAIL`. Each part uses what the cells before it made, so one cell that stops can make later cells stop too. Fix the cell in the first `ERROR` line first, and run the checker again: a later line such as `needs the Part 1, step 1 cell to run without an error first` goes away with it. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`.
 
    If the notebook was already open when VS Code started, the output is in a box with its own scroll bar, scrolled to the end, so scroll up in the box to see the first lines.
+
+   ![The checker's output in VS Code](../assets/img/vscode-lab-05-checker.png){fig-alt="VS Code with lab-05.ipynb open after Restart and Run All, scrolled to the end of the notebook. At the top are the last lines of the written answer under Part 4, step 3, then the heading Part 5: Check your work and the text under it. Under them is the check cell, !python3 src/check.py, with its whole output: two lines about the run, a PASS line for each check from Part 1, step 1 to Part 4, step 1, and the last line, Result: PASS (15 passed, 0 failed, 0 still empty). The breadcrumbs above the notebook toolbar end in Part 5: Check your work."}
 
 3. For each `FAIL`, the message says what's wrong or where to look again. If the same check fails a second time, the message adds a hint. Fix the answer or the code, and run the check cell again.
 
