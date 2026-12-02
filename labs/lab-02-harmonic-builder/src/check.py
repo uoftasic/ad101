@@ -74,7 +74,7 @@ def _stems_50_hz():
     return [float(f) for f, a in zip(freqs[:101], spectrum[:101]) if a > 0.01]
 
 
-START_AMPS_HZ = [4.0 / (n * math.pi) for n in (1, 3, 5, 7, 9)]
+AMPS_4_OVER_N_PI = [4.0 / (n * math.pi) for n in (1, 3, 5, 7, 9)]
 OVERSHOOT_N3 = float(f4_values([1, 3])["y"].max())
 OVERSHOOT_ALL = float(f4_values()["y"].max())
 MISSING_25 = [int(n) for n, a in zip(f6_values(0.25)["n"], f6_values(0.25)["amps"]) if n >= 1 and a < 1e-6]
@@ -185,7 +185,7 @@ def check_amps(run):
     if len(got) != 5:
         yield Row("FAIL", name, f"has {len(got)} numbers. It needs five, for n = 1, 3, 5, 7 and 9, in that order.")
         return
-    off = [n for n, g, want in zip((1, 3, 5, 7, 9), got, START_AMPS_HZ) if abs(g - want) > max(0.01 * want, 0.001)]
+    off = [n for n, g, want in zip((1, 3, 5, 7, 9), got, AMPS_4_OVER_N_PI) if abs(g - want) > max(0.01 * want, 0.001)]
     if not off:
         yield Row("PASS", name, _shown(got))
     else:
@@ -248,8 +248,8 @@ CHECKS = [
             hint="If you moved an A slider, set it back: 1.28, 0.42, 0.26, 0.18 and 0.14, or run the Part 2 cell again."),
     Custom("Part 2, step 5", check_amps, answers=["amps_by_hand_V"]),
     Code("square", "Part 2, step 5", ["t", "f0", "harmonics", "n", "amplitude", "built"], check_square,
-         hint="np.pi is π, so the recipe is 4 divided by n times np.pi. Harmonic n is a sine like v in Lab 01, Part 2, "
-              "at the frequency n * f0, multiplied by amplitude."),
+         hint="np.pi is π, so the recipe is 4 / (n * np.pi), with the brackets. Harmonic n is a sine like v in Lab 01, "
+              "Part 2, at the frequency n * f0, multiplied by amplitude."),
     Custom("Part 3, step 2", check_missing, answers=["missing_at_25"]),
     Custom("Part 3, step 3", check_stems, answers=["stems_50_Hz"]),
     Code("duty-sweep", "Part 3, step 3", ["t", "f0", "duties", "pulse", "spectra"], check_duty_sweep,
