@@ -12,8 +12,8 @@ the lab's own code computes. Predictions only have to be filled in, except in
 Part 3, step 5, where your predictions for your own A and f are checked
 against the formulas. Your notebook file isn't changed.
 
-How many times each check has failed in a row is kept in
-results/check-attempts.json. From the second failure in a row on, the message
+How many times each check has failed since it last passed is kept in
+results/check-attempts.json. From the second such failure on, the message
 for a wrong measurement or wrong code adds a hint.
 
 The checks themselves are listed at the end of this file. The code that runs

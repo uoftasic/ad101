@@ -151,7 +151,7 @@ class Measure:
     """A number read off a plot or a readout, in an answer cell.
 
     It passes within tolerance of expected. look_again says where to look
-    when it fails; hint is added from the second failure in a row on.
+    when it fails; hint is added once it has failed since it last passed.
     """
 
     name: str
@@ -184,7 +184,7 @@ class Code:
 
     names are recorded just after the cell runs, and check(values) gets them
     as a dict. It returns None if they're right, or else what's wrong, which
-    the report shows with hint added from the second failure in a row on.
+    the report shows with hint added once it has failed since it last passed.
     """
 
     cell_id: str
@@ -239,7 +239,7 @@ class Custom:
 
 
 class Attempts:
-    """How many times in a row each check has failed, kept in a JSON file."""
+    """How many times each check has failed since it last passed, kept in a JSON file."""
 
     def __init__(self, path: Path):
         self.path = path
@@ -270,12 +270,13 @@ class Attempts:
 # ---------------------------------------------------------------------------
 
 
-def main(checks, lab: Path, notebook: str, title: str, seconds=10, argv=None) -> int:
+def main(checks, lab: Path, notebook: str, title: str, seconds=10, timeout=180, argv=None) -> int:
     """Check a notebook in the lab folder `lab` and print the report.
 
     notebook is the file checked when none is given on the command line, and
     title names the lab in --help. seconds is how long the run takes, roughly,
-    for the message at the start. Returns 0 when the result is PASS.
+    for the message at the start, and timeout is how many seconds a single
+    cell may run in the checker's copy. Returns 0 when the result is PASS.
     """
     parser = argparse.ArgumentParser(description=f"Check your {title} notebook")
     parser.add_argument("notebook", nargs="?", type=Path, default=lab / notebook,
@@ -293,7 +294,7 @@ def main(checks, lab: Path, notebook: str, title: str, seconds=10, argv=None) ->
     print(f"Your notebook isn't changed. This takes about {seconds} seconds.\n")
     record_after = [(c.cell_id, c.where, c.names) for c in checks if isinstance(c, Code)]
     answers = [name for c in checks for name in c.answer_names()]
-    run = run_copy(args.notebook, record_after, answers)
+    run = run_copy(args.notebook, record_after, answers, timeout)
 
     for e in run.errors:
         print(f"ERROR  {e}")
