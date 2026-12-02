@@ -54,10 +54,10 @@ LAB = Path(__file__).resolve().parents[1]
 # ---------------------------------------------------------------------------
 # F12's magnitude panel is 242 pixels high for 65 dB, about 0.27 dB a pixel,
 # and its phase panel 162 pixels for 100°, about 0.6° a pixel. Reading the
-# middle of a curve by eye, with the pointer, is good to about 2 pixels
-# either way, as Lab 01's floors are. A percentage of a value in dB or in
-# degrees means nothing (0 dB would get no tolerance at all), so these are
-# fixed amounts.
+# middle of a curve by eye, with the pointer, is good to 2 or 3 pixels either
+# way, as Lab 01's floors are: 0.5 dB is about 2 pixels, and 2° about 3. A
+# percentage of a value in dB or in degrees means nothing (0 dB would get no
+# tolerance at all), so these are fixed amounts.
 
 
 def plot_db(db):
@@ -73,7 +73,8 @@ def plot_deg(deg):
 # On a log axis, one pixel is the same fraction of the frequency anywhere:
 # F15 has 170 pixels a decade, so one pixel is 1.4 %. The band-pass meets the
 # dotted -3 dB line at 22 dB a decade, so one pixel of height (0.23 dB) moves
-# the crossing by 2.3 %. 5 % of the frequency is about 2 pixels either way.
+# the crossing by 2.3 %. So 5 % of the frequency is 3 to 4 pixels along the
+# axis, or about 2 pixels of height where the curve meets the line.
 
 
 def plot_log_hz(hz):
@@ -273,7 +274,8 @@ def check_own_rc(run):
     if g == "missing":
         yield Row("FAIL", "my_fc_Hz", "isn't defined. Its answer cell may be deleted, or not run.")
     elif g is None:
-        yield Row("EMPTY", "my_fc_Hz", "is still None. Predict it from the formula before you re-run the step 5 cell.")
+        yield Row("EMPTY", "my_fc_Hz", "is still None. Work out the cutoff for your R and C with fc = 1/(2πRC), and "
+                                       "put it in the Part 1, step 6 answer cell.")
     elif not is_number(g):
         yield Row("FAIL", "my_fc_Hz", f"is {g}, not a number.")
     elif abs(g - want) <= max(0.01 * want, 1.0):
