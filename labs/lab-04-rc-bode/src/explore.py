@@ -177,7 +177,7 @@ def _build_f14(fig, *_):
     house_style(ax_t)
     house_style(ax_s)
 
-    fs = 50_000.0
+    fs = 500_000.0  # as in nb_explorers.py: fast enough that the filtered square barely rings
     t = time_axis(0.04, fs)
     f0 = 200.0
     xin = square(t, amplitude=1.0, frequency=f0)

@@ -32,7 +32,7 @@ F = np.logspace(1, 5, 500)  # F12 and F15: 10 Hz to 100 kHz
 F13_F = np.logspace(1, 5, 400)
 R0, C0_NF = 1_000.0, 100.0  # F12, F13 and F15 start at 1 kΩ and 100 nF
 
-F14_FS = 50_000.0
+F14_FS = 500_000.0  # fast enough that the filtered square barely rings, even at C = 10 nF
 F14_T = time_axis(0.04, F14_FS)  # 40 ms, eight periods of the 200 Hz square
 F14_F0 = 200.0
 F14_R = 1_000.0
@@ -168,7 +168,7 @@ def build_f12():
     ax_p.set_ylim(-95, 5)
     ax_p.set_ylabel("Phase (°)")
     ax_p.set_xlabel("Frequency (Hz)")
-    fig.subplots_adjust(left=0.1, right=0.97, bottom=0.1, top=0.94)
+    fig.subplots_adjust(left=0.135, right=0.97, bottom=0.1, top=0.94)
     readout = _bottom_left(readout_box(ax_m))
 
     s_r, s_c = _r_and_c_sliders()
@@ -213,7 +213,7 @@ def build_f13():
     ax_t.set_ylabel("Voltage (V)")
     ax_t.set_title("The sines in and out at the marker")
     ax_t.legend(loc="upper right", fontsize=7, ncols=2)
-    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.15, top=0.9, wspace=0.28)
+    fig.subplots_adjust(left=0.12, right=0.98, bottom=0.15, top=0.9, wspace=0.3)
 
     s_f = slider("log10(f)", 1.5, 4.5, 3.2, 0.02)
 
@@ -247,7 +247,7 @@ def build_f14():
     ax_t.set_title("F14 — Square wave through RC")
     ax_t.legend(loc="upper right", fontsize=7, ncols=2)
     readout = readout_box(ax_t)
-    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.15, top=0.9)
+    fig.subplots_adjust(left=0.12, right=0.98, bottom=0.15, top=0.9)
 
     s_c = slider("C (nF)", 10.0, 800.0, 200.0, 10.0, ".0f")
 
@@ -291,7 +291,7 @@ def build_f15():
     ax.set_xlabel("Frequency (Hz)")
     ax.set_ylabel("Magnitude (dB)")
     ax.set_title("F15 — Filter-type comparison")
-    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.14, top=0.9)
+    fig.subplots_adjust(left=0.13, right=0.98, bottom=0.14, top=0.9)
 
     s_r, s_c = _r_and_c_sliders()
 
