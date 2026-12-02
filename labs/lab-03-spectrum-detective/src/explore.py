@@ -303,7 +303,7 @@ def _build_f11(fig, t_full, fs_full):
         aliased = abs(aliased)
         apparent = sine(t_true, 1.0, aliased if aliased > 1e-6 else f_tone)
         # Only draw "apparent" when undersampled
-        if fs < 2 * f_tone:
+        if fs <= 2 * f_tone:
             l_recon.set_data(t_true * 1e3, apparent)
             l_recon.set_alpha(1.0)
         else:
@@ -322,7 +322,7 @@ def _build_f11(fig, t_full, fs_full):
         ax_s.relim()
         ax_s.autoscale_view(scalex=False)
 
-        status = "OK (fs > 2f)" if fs >= 2 * f_tone else f"ALIASED → appears as {aliased:.0f} Hz"
+        status = "OK (fs > 2f)" if fs > 2 * f_tone else f"ALIASED → appears as {aliased:.0f} Hz"
         note.set_text(f"tone = {f_tone:.0f} Hz   fs = {fs:.0f} Hz   Nyquist = {nyquist:.0f} Hz   {status}")
         fig.canvas.draw_idle()
 

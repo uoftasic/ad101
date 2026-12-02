@@ -152,7 +152,7 @@ def _f11(path: Path) -> Path:
         ax.plot(t_s * 1e3, samples, "o-", color=COLORS["signal"], ms=3, lw=1.0)
         nyquist = fs / 2
         aliased = abs(((f_tone + nyquist) % fs) - nyquist)
-        status = "OK" if fs >= 2 * f_tone else f"alias→{aliased:.0f} Hz"
+        status = "OK" if fs > 2 * f_tone else f"alias→{aliased:.0f} Hz"
         ax.set_title(f"fs={fs:.0f} Hz  ({status})")
         ax.set_xlabel("Time (ms)")
         ax.set_xlim(0, 40)

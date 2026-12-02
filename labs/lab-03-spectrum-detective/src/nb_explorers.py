@@ -147,7 +147,7 @@ def f11_values(fs=1000.0):
         "samples": samples,
         "nyquist": nyquist,
         "aliased": aliased,
-        "ok": fs >= 2 * F11_TONE,
+        "ok": fs > 2 * F11_TONE,  # Nyquist: more than twice the tone, not equal to it
         "freqs": freqs,
         "mag": mag,
     }
