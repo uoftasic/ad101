@@ -1,6 +1,6 @@
 # Lab 03: Spectrum detective
 
-In this lab you'll compute your first FFT and match test signals to their spectra. Then you'll find a tone hidden under noise and confirm it with a checker, watch clipping create harmonics and read off the THD, and make a tone lie about its frequency by sampling it too slowly. Along the way you'll predict three numbers before a script prints them: a dB gap, a THD and an alias frequency.
+You'll work through the Lab 03 notebook in VS Code. You'll compute your first FFT and match test signals to their spectra, find a tone hidden under noise, watch clipping create harmonics and measure the THD, and make a tone lie about its frequency by sampling it too slowly. Before the code prints a number, you'll predict it, and at the end the lab's checker checks your code and your readings.
 
 Lab package: [`labs/lab-03-spectrum-detective/`](https://github.com/uoftasic/ad101/tree/main/labs/lab-03-spectrum-detective)
 
@@ -8,280 +8,228 @@ Lab package: [`labs/lab-03-spectrum-detective/`](https://github.com/uoftasic/ad1
 
 - Finish [Lab 02](../labs/lab-02-harmonic-builder-overview.md).
 - Read Movement III: [The FFT as an equalizer](../guide/the-fft-as-an-equalizer.md), [Finding a quiet note](../guide/finding-a-quiet-note.md), [Distortion and THD](../guide/distortion-and-thd.md) and [Sampling fast enough](../guide/sampling-fast-enough.md).
-- Know the dB table in [Reading plots](../reference/reading-plots.md).
-- With your `workspace` open in VS Code in its Dev Container, choose **Terminal → New Terminal** and go to the lab folder:
+- Keep this page open in your browser beside VS Code while you work in the notebook. Keep [Reading plots](../reference/reading-plots.md) open too: Part 1 uses its dB table.
+- The notebook works like Lab 01's. [How the notebook works](../labs/lab-01-signal-explorer-overview.md#how-the-notebook-works), in Lab 01, explains cells, blanks, answer cells and the kernel.
 
-  ```bash
-  mod ad101
-  cd labs/lab-03-spectrum-detective
-  ```
+Time: about 1.5 hours, not counting the optional Part 5, which takes about 10 minutes.
 
-- Open the EDA Desktop: open the Command Palette (**Ctrl+Shift+P**, or **Cmd+Shift+P** on a Mac) and choose **UofT ASIC: Open EDA Desktop**. The explorer windows in this lab open there.
+### Open the notebook
 
-Time: about 1.5 hours, not counting the optional Part 5.
+1. Open your `workspace` folder in VS Code in its Dev Container, as in [Lab 01, Part 1](../labs/lab-01-signal-explorer-overview.md#part-1-load-the-course-and-open-the-notebook). In the Explorer, open `modules`, then `ad101`, `labs` and `lab-03-spectrum-detective`, and click `lab-03.ipynb`.
 
-As before, most parts pair an explorer (`python3 src/explore.py --figure <id>`) with a short snippet that you save as a new `.py` file in this lab folder and run with `python3 <file>.py`. The folder is `/foss/designs/modules/ad101/labs/lab-03-spectrum-detective` in the container and `modules/ad101/labs/lab-03-spectrum-detective` in your `workspace` folder on your laptop, and you save a snippet there the same way you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord).
+   You should see the notebook open in a tab, with **Run All** and **Restart** in the toolbar along its top and **Python 3.12.3** at the right.
+
+2. Click in the code cell under Setup and press Shift+Enter.
+
+   You should see `[1]` at the bottom-left of the cell, next to a ✓, and no output under it.
 
 ## Part 1: Your first FFT (F7)
 
 How does the same signal look in time and in frequency?
 
-1. Save this as `first_fft.py` in the lab folder, as you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord), but don't run it yet. It builds a two-note chord, A4 and E5, and plots it in time and in frequency:
+1. The step 2 cell builds a two-note chord, A4 at 440 Hz and E5 at 659 Hz, and plots it in time and in frequency. E5 has half A4's amplitude. Before you run it, use the dB table in [Reading plots](../reference/reading-plots.md) to predict how many dB below the A4 peak the E5 peak will sit. Record your prediction in the Part 1, step 1 answer cell, and run that cell.
 
-   ```python
-   import numpy as np
-   import matplotlib.pyplot as plt
+2. Fill in the two blanks in the step 2 cell. In the `spectrum` line, take the FFT of `v - v.mean()` with `np.fft.rfft()`; `v.mean()` is the average of `v`, so subtracting it removes any DC offset first. In the `spectrum_db` line, convert `spectrum` to dB, which is 20 times its log10 (`np.log10()`). Then run the cell.
 
-   fs = 10_000
-   t = np.arange(0, 0.2, 1 / fs)          # a longer window gives a sharper spectrum
+   You should see two plots under the cell: a tangle of two overlapping wiggles in the time plot, and two clear peaks in the frequency plot, A4 at 440 Hz and E5 near 659 Hz. The dB values are raw FFT magnitudes, so the peaks sit far above 0 dB, and only the gap between them means anything.
 
-   # a two-note chord: A4 and E5
-   v = np.sin(2 * np.pi * 440 * t) + 0.5 * np.sin(2 * np.pi * 659 * t)
+3. Measure how high each peak reaches. Zoom in on the tip of the A4 peak with the square button, as in [Lab 01, Part 2, step 3](../labs/lab-01-signal-explorer-overview.md#part-2-plot-your-first-signal), then put the pointer on the tip and read y from the `(x, y) =` readout under the plot. Click the house button to go back to the whole plot, and do the same for the E5 peak. Record both heights in the step 3 answer cell, in dB, and answer the question under it in the notebook:
 
-   spectrum = np.abs(np.fft.rfft(v - v.mean()))
-   freqs = np.fft.rfftfreq(len(v), d=1 / fs)
-   spectrum_db = 20 * np.log10(np.maximum(spectrum, 1e-6))
-
-   fig, axes = plt.subplots(2, 1, figsize=(7, 6))
-   axes[0].plot(t * 1e3, v)
-   axes[0].set_xlabel("Time (ms)")
-   axes[0].set_ylabel("Voltage (V)")
-   axes[0].set_title("time domain")
-
-   axes[1].plot(freqs, spectrum_db)
-   axes[1].set_xlim(0, 1000)
-   axes[1].set_xlabel("Frequency (Hz)")
-   axes[1].set_ylabel("Magnitude (dB)")
-   axes[1].set_title("frequency domain")
-   plt.tight_layout()
-   plt.show()
-   ```
-
-   In the script, `v - v.mean()` removes any DC offset before the FFT, and `np.maximum(..., 1e-6)` makes sure `log10` is never handed a zero.
-
-   E5 has half A4's amplitude. Before you run it, use the dB table in [Reading plots](../reference/reading-plots.md) to predict how many dB below the A4 peak the E5 peak will sit, and write it down. Then run it.
-
-   You should see a tangle of two overlapping wiggles in the top plot and two clear peaks in the bottom one: A4 at 440 Hz and E5 near 659 Hz, which sit at 60.0 dB and 53.4 dB in the course image. The dB values are raw FFT magnitudes, so the peaks sit far above 0 dB, and only the gap between them means anything. Close the window.
-
-   How big is the gap, and why isn't it exactly the 6 dB the table gives?
+   How far below the A4 peak does the E5 peak sit, and why isn't it exactly the 6 dB that the table gives?
 
    <details>
    <summary>Answer</summary>
 
-   A ratio of ×0.5 is about −6 dB, so E5 should sit about 6 dB below A4. The plot shows 60.0 − 53.4 = 6.6 dB. The extra 0.6 dB comes from leakage, which [Finding a quiet note](../guide/finding-a-quiet-note.md) describes and the optional Part 5 shows you on F10. In the 0.2 s window, 440 Hz fits a whole number of cycles (88) but 659 Hz doesn't (131.8), so part of the E5 peak smears into the neighbouring bins and the peak itself comes out lower. If you change `659` to `660` in the script, the gap comes out at 6.0 dB.
+   A ratio of ×0.5 is about −6 dB, so the table puts E5 6.0 dB below A4. The plot shows a gap of 6.6 dB. The extra 0.6 dB comes from leakage, which [Finding a quiet note](../guide/finding-a-quiet-note.md) describes and the optional Part 5 shows you on F10. In the 0.2 s window, 440 Hz fits a whole number of cycles (88) but 659 Hz doesn't (131.8), so part of the E5 peak spreads into the frequencies next to it, and its tip comes out lower. If you change `659` to `660` in the cell, the gap comes out at 6.0 dB.
 
    </details>
 
-2. Open the twin-panel explorer:
+4. Run the Part 1 cell `twin_panel()` to open the twin panel F7.
 
-   ```bash
-   python3 src/explore.py --figure f7
-   ```
+   ![F7 in VS Code](../assets/img/vscode-lab-03-twin-panel.png){fig-alt="TO BE WRITTEN FROM THE SCREENSHOT"}
 
-   ![F7](../assets/img/f07-twin-panel.png)
+   You should see a signal plotted against time, with its spectrum in dB under it. To the left of the plots are the five signals, pure tone, two tones, tone + noise, AM and square, and two boxes, dB scale (ticked) and log freq. It starts on pure tone.
 
-3. Click through the signals on the left: pure tone, two tones, tone + noise, AM and square. AM (amplitude modulation) is a 500 Hz tone, called the carrier, whose loudness wobbles up and down at 40 Hz. Then switch the "dB scale" and "log freq" boxes on and off.
+5. Click through the five signals. AM (amplitude modulation) is a 500 Hz tone, called the carrier, whose loudness wobbles up and down at 40 Hz. Then switch the dB scale and log freq boxes on and off.
 
-   You should see one spike for the pure tone, two spikes for two tones, a carrier with a sideband on each side for AM, and a comb of odd harmonics for the square. With dB on, you can also see small peaks that the linear axis hides. Close the window.
+   You should see one spike for the pure tone, two spikes for two tones, a carrier with a smaller peak on each side for AM, and a comb of odd harmonics for the square. With dB on, you can also see small peaks that the linear scale hides.
+
+   Then pick AM, with dB scale ticked and log freq not, and measure the frequencies of the two smaller peaks either side of the carrier: zoom in around 500 Hz and read x at each tip. Record both in the step 5 answer cell. In the cell under it, write what the dB scale shows that the linear scale hides.
 
 ## Part 2: Find the hidden tone (F8)
 
 Can you find a tone you can't see in the time plot?
 
-1. Open the hidden-tone hunt:
-
-   ```bash
-   python3 src/explore.py --figure f8
-   ```
+1. Run the Part 2 cell `hidden_tone_hunt()` to open the hidden-tone hunt F8. Its signal holds a quiet tone under much louder noise.
 
    ![F8](../assets/img/f08-hidden-tone.png)
 
-2. Raise "Noise amp" until the time plot (top) is garbage. Then look for a narrow peak above the noise floor in the spectrum (bottom), and write down its frequency. To read it precisely, hover the mouse over the peak, and the window's toolbar will show the cursor's x and y coordinates. If you lower the noise again, both views become clearer.
+   You should see the noisy signal against time, its spectrum in dB under it, and a Noise amp slider, which starts at 1.2.
 
-3. Close the window and check your answer, putting your frequency in place of `<Hz>`:
+2. Drag Noise amp up to 3.0 and down to 0.1, and watch both plots. In the spectrum, the noise rises and falls with the slider, but one narrow peak stays at the same height: that's the tone. It's easiest to see with the noise low, where it stands well clear of the rest. Zoom in on its tip, read its frequency, and record it in the step 2 answer cell.
 
-   ```bash
-   python3 src/check.py --guess <Hz>
-   ```
+   Why can you find the tone in the spectrum when you can't see it in the time plot?
 
-   You should see a line starting `Correct! Hidden tone is`. If you see `Not quite` instead, the message tells you how far off you were. The checker accepts anything within 5 Hz of the answer, so if you're further off than that, read the spike again more carefully and try another guess.
+   <details>
+   <summary>Answer</summary>
 
-4. Save this as `hidden_tone.py` in the lab folder, as you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord), and run it. It hides a tone at the same frequency as F8's, but quieter and under different noise, and then reads the peak's frequency off the data with `np.argmax` instead of by eye. The code gives away the tone's frequency, so do steps 1–3 before you read it:
+   In the time plot, the noise is bigger than the tone almost all the time. At the starting Noise amp of 1.2, most of the noise lies within ±1.2 V, and the tone swings only ±0.15 V, so the tone is lost in it. The FFT sorts the signal by frequency. All of the tone's energy goes to one frequency, so it makes one tall peak, while the noise's energy is spread over all 500 or so frequencies that the FFT reports, so each of them gets only a little. The tone's peak stands above that noise floor.
 
-   ```python
-   import numpy as np
-   import matplotlib.pyplot as plt
+   </details>
 
-   fs = 10_000
-   t = np.arange(0, 0.5, 1 / fs)
+3. The step 3 cell takes F8's signal, with Noise amp at its starting value of 1.2, and finds the loudest frequency in it with code instead of by eye. Fill in its two blanks. `loudest` is the index of the biggest value in `spectrum`, which `np.argmax(spectrum)` gives you, and `peak_Hz` is the frequency at that index, from `freqs`. Then run the cell.
 
-   rng = np.random.default_rng(0)
-   hidden_freq = 237.0                          # you're not allowed to peek at this in real life —
-                                                 # here it's revealed so you can check your answer
-   noisy = 0.05 * np.sin(2 * np.pi * hidden_freq * t) + 0.3 * rng.standard_normal(len(t))
+   You should see a line starting `1000 samples, a value every 10 Hz: the loudest peak is at`, followed by the frequency of the peak you read in step 2.
 
-   spectrum = np.abs(np.fft.rfft(noisy - noisy.mean()))
-   freqs = np.fft.rfftfreq(len(noisy), d=1 / fs)
+4. In the step 3 cell, change `seconds` to `1.0`, and run it again.
 
-   plt.subplot(2, 1, 1)
-   plt.plot(t[:200] * 1e3, noisy[:200])
-   plt.title("time domain — can you see the tone?")
-   plt.xlabel("Time (ms)")
+   You should see a line starting `10000 samples, a value every 1 Hz`, and the loudest peak a few hertz from where it was.
 
-   plt.subplot(2, 1, 2)
-   plt.plot(freqs, spectrum)
-   plt.xlim(0, 500)
-   plt.title("frequency domain — now can you?")
-   plt.xlabel("Frequency (Hz)")
-   plt.tight_layout()
-   plt.show()
+   Why does the peak move when the recording is longer, and why can't the 0.1 s spectrum place the tone any closer than about 5 Hz?
 
-   guess = freqs[np.argmax(spectrum)]
-   print(f"Loudest peak sits at ≈ {guess:.0f} Hz")
-   ```
+   <details>
+   <summary>Answer</summary>
 
-You should see pure noise in the time plot and one obvious spike in the spectrum. After you close the window, the script prints `Loudest peak sits at ≈ 236 Hz`, within 5 Hz of the hidden 237 Hz.
+   The FFT of a recording T seconds long has a value every 1/T Hz: every 10 Hz for 0.1 s, and every 1 Hz for 1 s, as the printout says. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. With 1 s, they're 1 Hz apart, and the peak lands within half a hertz of it. That's why the checker accepts your F8 reading within 5 Hz.
+
+   </details>
 
 ## Part 3: Distortion and THD (F9)
 
 How much new energy does clipping put into the harmonics?
 
-1. Open the distortion explorer:
-
-   ```bash
-   python3 src/explore.py --figure f9
-   ```
+1. Run the Part 3 cell `distortion_meter()` to open the distortion meter F9.
 
    ![F9](../assets/img/f09-thd.png)
 
-2. Raise "Gain (into tanh)" and watch the waveform, the harmonic stems and the THD readout. $\tanh$ is the smooth clipping curve from [Distortion and THD](../guide/distortion-and-thd.md), and more gain drives the sine further into it.
+   You should see a sine clipped by $\tanh$ against time, over the unclipped input in gray, with the THD in a box in the top-left corner. To the right are stems for harmonics 1 to 8, and under the plot is a Gain (into tanh) slider, which starts at 1.5.
 
-   You should see the soft clipping flatten the peaks of the sine, the odd harmonics grow, and the THD climb from about 2% at the lowest gain (0.5) to about 35% at gain 6. Set the gain to 1 and write down the THD it reads. Close the window.
+2. Raise Gain (into tanh), and watch the waveform, the harmonic stems and the THD. $\tanh$ is the smooth clipping curve from [Distortion and THD](../guide/distortion-and-thd.md), and more gain drives the sine further into it.
 
-3. Save this as `clip_thd.py` in the lab folder, as you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord), but don't run it yet. It clips a sine at three gains, 1, 3 and 8, and measures the THD from the spectrum. It only prints its results, so no plot window opens:
+   You should see the clipping flatten the peaks of the sine, the odd harmonics grow, and the THD climb from about 2% at the lowest gain (0.5) to about 35% at gain 6.
 
-   ```python
-   import numpy as np
-   import matplotlib.pyplot as plt
+   Set Gain to 1.0, read the THD from the box, record it in the step 2 answer cell, and answer the question under it:
 
-   fs = 10_000
-   t = np.arange(0, 0.1, 1 / fs)
-   f0 = 200.0
-   clean = np.sin(2 * np.pi * f0 * t)
+   Which harmonics grow as you raise the gain, and why do the even ones stay at zero?
 
-   for gain in (1.0, 3.0, 8.0):
-       distorted = np.tanh(gain * clean)              # soft clip — bigger gain = harder clip
+   <details>
+   <summary>Answer</summary>
 
-       spectrum = np.abs(np.fft.rfft(distorted - distorted.mean()))
-       freqs = np.fft.rfftfreq(len(distorted), d=1 / fs)
+   The 3rd, 5th and 7th grow, and the 2nd, 4th, 6th and 8th stay at zero. $\tanh$ squashes the positive and the negative half of the sine in the same way, so each half-cycle of the output is the one before it turned upside down. A wave with that symmetry has only odd harmonics, like the square wave in [Timbre and harmonics](../guide/timbre-and-harmonics.md).
 
-       def amp_at(f_hz):
-           return spectrum[np.argmin(np.abs(freqs - f_hz))]
+   </details>
 
-       a1 = amp_at(f0)
-       harmonics_power = sum(amp_at(f0 * n) ** 2 for n in (2, 3, 4, 5))
-       thd = (harmonics_power ** 0.5) / a1
-
-       print(f"gain={gain:>4.1f}   THD = {thd*100:5.1f}%")
-   ```
-
-   Before you run it, use your F9 reading to predict the THD it will print at gain 1, and decide whether gain 3 and gain 8 will print more or less. Write your predictions down, then run it.
+3. The step 3 cell clips a 200 Hz sine at three gains, 1, 3 and 8, and works out the THD of each from its spectrum, using harmonics 2 to 5. Before you fill it in, predict the three THDs, using F9 if it helps, and record them in the answer cell above it. Then fill in its two blanks: `a1`, the amplitude of the fundamental, which `amp_at(spectrum, freqs, f0)` gives you, and `thd`, the THD as a fraction, from the formula in [Distortion and THD](../guide/distortion-and-thd.md). Run the cell.
 
    You should see:
 
    ```text
-   gain= 1.0   THD =   6.7%
-   gain= 3.0   THD =  24.9%
-   gain= 8.0   THD =  36.0%
+   gain = 1.0   THD =   6.7%
+   gain = 3.0   THD =  24.9%
+   gain = 8.0   THD =  36.0%
    ```
 
-   F9 at gain 1 reads `THD = 6.7%`, the same as the script. The two don't measure quite the same thing, though: the script sums harmonics 2 to 5 while F9 sums harmonics 2 to 7, so they can differ slightly at high gain.
+   Set F9's Gain to 8.0. It reads a little more than the cell's THD at gain 8. Why?
+
+   <details>
+   <summary>Answer</summary>
+
+   F9 adds up harmonics 2 to 7, and the cell only 2 to 5. At gain 8, F9's stems show that the 7th harmonic is well above zero, and more harmonics in the sum make a bigger THD: F9 reads 37.6%. At gain 1 the 7th is too small to matter, so both give 6.7%. F9's sine is at 100 Hz and the cell's at 200 Hz, but THD depends on the shape of the wave, not on its frequency.
+
+   </details>
 
 ## Part 4: Sampling and aliasing (F11)
 
 How slowly can you sample a tone before it shows up at the wrong frequency, and which frequency does it show up at?
 
-1. Open the aliasing explorer:
-
-   ```bash
-   python3 src/explore.py --figure f11
-   ```
+1. Run the Part 4 cell `aliasing_explorer()` to open the aliasing explorer F11.
 
    ![F11](../assets/img/f11-aliasing.png)
 
-   The tone is 200 Hz and the sample rate starts at 1000 Hz, so the box at the bottom ends in `OK (fs > 2f)`. The `Nyquist` value in that box is half the sample rate.
+   You should see a 200 Hz tone in gray, the samples taken of it in blue, and the spectrum of the samples to the right. Under the plots is a box of readouts, and under that a Sample rate (Hz) slider. The sample rate starts at 1000 Hz, so the box ends in `OK (fs > 2f)`. The `Nyquist` value in the box is half the sample rate.
 
-2. Before you move anything, work out the sample rate below which a 200 Hz tone aliases, and write it down.
+2. Before you move anything, work out the sample rate below which a 200 Hz tone aliases, and record it in the step 2 answer cell.
 
-3. Drag "Sample rate (Hz)" down slowly until the box changes, then set it to 250 Hz.
+3. Drag Sample rate (Hz) down slowly until the box changes, then set it to 250 Hz.
 
-   You should see the box switch to `ALIASED → appears as … Hz` once the sample rate drops below 400 Hz, a bogus slow sine appear over the samples, and the spectrum peak fold below Nyquist. At 250 Hz the box reads `ALIASED → appears as 50 Hz`. Close the window.
+   You should see the box switch to `ALIASED → appears as … Hz` once the sample rate drops below 400 Hz, a slow green sine labelled apparent appear over the samples, and the spectrum's peak fold below the Nyquist value.
 
-4. Save this as `aliasing.py` in the lab folder, as you saved `chord.py` in [Lab 02, Part 1](../labs/lab-02-harmonic-builder-overview.md#part-1-build-a-chord), but don't run it yet. It samples a 900 Hz tone twice, once above Nyquist and once below. In this script "Nyquist" means the Nyquist rate, $2f$ = 1800 Hz, rather than F11's `Nyquist` value of $f_s/2$, and [Sampling fast enough](../guide/sampling-fast-enough.md) explains the difference between the two:
+   Record the frequency that the box gives at 250 Hz in the step 3 answer cell. In the cell under it, write the sample rate below which the box switched, and whether it matches your prediction.
 
-   ```python
-   import numpy as np
-   import matplotlib.pyplot as plt
+4. At 250 Hz, F11 showed the 200 Hz tone as 50 Hz, which is 250 − 200. That's a general rule: a tone between half the sample rate and the sample rate shows up at the sample rate minus the tone's frequency. The step 4 cell samples a 900 Hz tone twice, at 5000 Hz and at 1000 Hz. Use the rule to predict the frequency that the 1000 Hz samples will seem to have, and record it in the answer cell above the step 4 cell.
 
-   true_freq = 900.0                 # Hz — the real tone
-   duration = 0.02
+   Then fill in the cell's blank, `seems_Hz`, with the same rule, written with `fs` and `true_freq`. Run the cell.
 
-   for fs in (5000.0, 1000.0):       # first well above Nyquist, then below it
-       t = np.arange(0, duration, 1 / fs)
-       v = np.sin(2 * np.pi * true_freq * t)
+   You should see a plot of the two sets of samples. The 5000 Hz points trace a recognizable 900 Hz wiggle, while the 1000 Hz points join into a slow wave, like the backwards-spinning wheel in [Sampling fast enough](../guide/sampling-fast-enough.md). The legend reads `fs = 5000 Hz: fast enough` and `fs = 1000 Hz: too slow, looks like 100 Hz`.
 
-       nyquist_ok = fs > 2 * true_freq
-       label = "OK — above Nyquist" if nyquist_ok else "ALIASED — below Nyquist"
-       plt.plot(t * 1e3, v, marker="o", label=f"fs={fs:.0f} Hz  ({label})")
-
-   plt.xlabel("Time (ms)")
-   plt.ylabel("Voltage (V)")
-   plt.legend(fontsize=8)
-   plt.title(f"true tone = {true_freq:.0f} Hz")
-   plt.show()
-   ```
-
-   In step 3, at 250 Hz, F11 showed the 200 Hz tone as 50 Hz, which is 250 − 200. That's a general rule: a tone that lies between half the sample rate and the sample rate shows up at the sample rate minus the tone's frequency. Use it to predict the frequency the `fs=1000` points will appear to have, and write it down. Then run the script.
-
-You should see the `fs=5000` points trace a recognizable 900 Hz wiggle, while the `fs=1000` points join into a slow, wrong-looking wave with a period of about 10 ms (100 Hz, which is 1000 − 900), like the backwards-spinning wheel in [Sampling fast enough](../guide/sampling-fast-enough.md).
+5. On the plot, follow the 1000 Hz points, and measure the period of the slow wave they make, from one crest to the next. Record it in the step 5 answer cell. In the cell under it, write the frequency that period gives, and whether it matches your prediction and the legend.
 
 ## Part 5 (optional): Spectral leakage (F10)
 
-What happens to a peak when the window doesn't hold a whole number of cycles, and what does a Hann window do about it? Nothing in Parts 1 to 4 depends on this part, and it isn't in the time estimate.
+What happens to a peak when the window doesn't hold a whole number of cycles, and what does a Hann window do about it? Nothing in this part is checked, nothing in Part 6 depends on it, and it isn't in the time estimate.
 
-1. Open the leakage explorer:
-
-   ```bash
-   python3 src/explore.py --figure f10
-   ```
+1. Run the Part 5 cell `leakage_explorer()` to open the leakage explorer F10.
 
    ![F10](../assets/img/f10-leakage.png)
 
-2. Set "Cycles in window" to 5.0, then to 5.3.
+   You should see the spectrum of a 200 Hz tone in dB, with a dashed line at 200 Hz, and under the plot a Cycles in window slider, which starts at 5.0, and a Hann window box.
 
-   You should see a clean spike at 5.0 (the label reads `clean spike (integer cycles)`) and a smeared peak at 5.3 (`smeared peak (leakage!)`).
+2. Set Cycles in window to 5.0, then to 5.3.
 
-3. Leave it at 5.3 and tick "Hann window".
+   You should see a clean spike at 5.0, with `clean spike (integer cycles)` in the top-right corner, and a smeared peak at 5.3, with `smeared peak (leakage!)`.
 
-   You should see the skirts (the smeared energy on either side of the peak) drop. Close the window.
+3. Leave it at 5.3, and tick Hann window.
 
-   Why do spectra measured on a real bench look soft instead of like textbook sticks?
+   You should see the skirts, the smeared energy on either side of the peak, drop.
+
+   Why do spectra measured on a real bench look soft instead of like textbook sticks? If you want to, write your answer in the notebook's optional answer cell.
 
    <details>
    <summary>Answer</summary>
 
-   It's leakage. A real measurement window doesn't hold a whole number of cycles of every tone in the signal, so the peaks smear sideways into their neighbouring frequency bins, just as they did at 5.3 cycles here. A window function such as Hann tapers the start and end of the recorded segment toward zero, which reduces the smear.
+   It's leakage. A real measurement window doesn't hold a whole number of cycles of every tone in the signal, so each peak spreads sideways into the frequencies next to it, as it did here at 5.3 cycles. A window function such as Hann tapers the start and the end of the recording toward zero, which reduces the spread.
 
    </details>
 
+## Part 6: Check your work
+
+Do your code and your measurements give the results the lab's own code does?
+
+1. Click **Restart** in the toolbar at the top of the notebook. When VS Code asks `Do you want to restart the Jupyter kernel? All variables will be lost.`, click **Restart**. Then click **Run All**. VS Code runs every cell from the top and stops at the first cell that raises an error; if none does, it ends with the check cell.
+
+   You should see a number in `[ ]` at the bottom-left of every code cell. If the run stopped at a `BlankError` or another error, fix that cell and do this step again.
+
+2. The last cell, `!python3 src/check.py`, runs the checker. To run it again on its own, click the ▷ button to the left of that cell. The checker reads the saved notebook, runs a copy of it from the top in a fresh kernel, and doesn't change your file.
+
+   It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's own code computes:
+
+   - A peak's height in dB (Part 1, step 3) passes within 0.3 dB, which is about as close as you can read it after zooming in.
+   - A frequency off F7 (Part 1, step 5) passes within 5%, and a time off a plot (Part 4, step 5) within 5% or 0.15 ms, whichever is more.
+   - The hidden tone (Part 2, step 2) passes within 5 Hz, half the spacing of the values in F8's spectrum.
+   - A number from a box (Part 3, step 2, and Part 4, step 3) has to match the box to within its last printed digit.
+   - Your predictions (Part 1, step 1, Part 3, step 3, and Part 4, steps 2 and 4) only have to be filled in: any number counts.
+   - Nothing in Part 5 is checked.
+
+   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error, the report starts with an `ERROR` line that names the cell, and any `ERROR` line makes the result `FAIL`. The result is `PASS` only when there are no `ERROR` lines and every other line is `PASS`.
+
+   ![The checker's output in VS Code](../assets/img/vscode-lab-03-checker.png){fig-alt="TO BE WRITTEN FROM THE SCREENSHOT"}
+
+3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer and run the check cell again.
+
+The worked answers are in the lab folder's `solutions` folder, in [`lab-03-solution.ipynb`](https://github.com/uoftasic/ad101/blob/main/labs/lab-03-spectrum-detective/solutions/lab-03-solution.ipynb), for after the lab.
+
 ## Finishing
 
-You're done when `python3 src/check.py --guess <Hz>`, with the frequency you read off F8 yourself, prints `Correct!` (Part 2, step 3), and your predictions from Parts 1, 3 and 4 are written down next to what the scripts printed.
+You're done when the check cell prints `Result: PASS` (Part 6, step 2), and none of your written-answer cells in Parts 1 to 4 still says *Write your answer here.*
+
+When you've finished for the day, close VS Code: **File → Exit**, or **Code → Quit Visual Studio Code** on a Mac. To carry on later, open `lab-03.ipynb` as in [Open the notebook](#open-the-notebook), step 1, and click **Run All**: the notebook keeps its outputs, but the kernel starts with nothing in memory.
 
 ### Questions
 
-1. Why is the E5 peak 6.6 dB below A4 and not 6.0 dB? (Answered in Part 1, step 1.)
-2. Below what sample rate does a 200 Hz tone alias? (Answered in Part 4, steps 2 and 3.)
+1. Why is the E5 peak 6.6 dB below A4 and not 6.0 dB? (Answered in Part 1, step 3.)
+2. Why can't a 0.1 s recording place the hidden tone any closer than about 5 Hz? (Answered in Part 2, step 4.)
+3. Why does clipping with $\tanh$ add only odd harmonics? (Answered in Part 3, step 2.)
+4. Below what sample rate does a 200 Hz tone alias? (Answered in Part 4, steps 2 and 3.)
 
 ### Submit
 

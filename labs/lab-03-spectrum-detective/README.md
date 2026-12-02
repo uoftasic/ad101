@@ -1,12 +1,14 @@
 # Lab 03: Spectrum detective
 
-In this lab you identify signals from their spectra, hunt for a hidden tone, measure THD and watch aliasing happen, using the five explorers F7 to F11.
+This package holds the Lab 03 notebook, `lab-03.ipynb`, and the code behind it: the explorers F7 to F11 for looking at signals in time and in frequency, and the checker for the notebook.
 
-Work through the lab writeup, [`docs/labs/lab-03-spectrum-detective-overview.md`](../../docs/labs/lab-03-spectrum-detective-overview.md), published at https://uoftasic.com/ad101/labs/lab-03-spectrum-detective-overview.html. That page has the steps and the explanations, and this file is a quick reference to the commands.
+You work through the lab from its writeup, [`docs/labs/lab-03-spectrum-detective-overview.md`](../../docs/labs/lab-03-spectrum-detective-overview.md), which is published at https://uoftasic.com/ad101/labs/lab-03-spectrum-detective-overview.html. This README only lists the commands and files, for when you need to look one up.
 
 ## How to run
 
-In a VS Code terminal in the workbench's Dev Container (the windows open on the EDA Desktop):
+With your `workspace` open in VS Code in its Dev Container, open `lab-03.ipynb` from the Explorer, under `modules/ad101/labs/lab-03-spectrum-detective`.
+
+For the commands below, open a VS Code terminal (Terminal → New Terminal) and start from the lab folder:
 
 ```bash
 mod ad101
@@ -15,28 +17,32 @@ cd labs/lab-03-spectrum-detective
 
 | Command | What it does |
 |---|---|
-| `python3 src/explore.py` | Opens F7 to F11 |
-| `python3 src/explore.py --figure f7` | Opens one explorer: `f7`, `f8`, `f9`, `f10` or `f11` |
+| `python3 src/check.py` | Checks `lab-03.ipynb` (the notebook's last cell runs the same command) |
+| `python3 src/check.py solutions/lab-03-solution.ipynb` | Checks another notebook, here the worked answers |
+| `python3 src/explore.py --figure f7` | Opens one explorer in its own window instead, on the EDA Desktop: `f7`, `f8`, `f9`, `f10` or `f11` |
 | `python3 src/explore.py --headless` | Writes the figures as PNGs into `results/` instead of opening windows (`--out DIR` to change the folder) |
-| `python3 src/check.py --guess <Hz>` | Checks your F8 hidden-tone frequency (accepts ±5 Hz; change with `--tol`) |
 
 ## Explorers
 
-| ID | Explorer |
-|----|----------|
-| F7 | Twin panel: time ↔ frequency for several test signals |
-| F8 | Hidden-tone hunt (confirm with `src/check.py`) |
-| F9 | Distortion and THD meter |
-| F10 | Spectral leakage (optional Part 5) |
-| F11 | Sampling and aliasing |
+| ID | Explorer | In the notebook |
+|----|----------|-----------------|
+| F7 | Twin panel: five test signals in time and in frequency | `twin_panel()` |
+| F8 | Hidden-tone hunt: a quiet tone under noise | `hidden_tone_hunt()` |
+| F9 | Distortion and THD | `distortion_meter()` |
+| F10 | Spectral leakage (optional Part 5) | `leakage_explorer()` |
+| F11 | Sampling and aliasing | `aliasing_explorer()` |
 
 ## Files
 
 | Path | Contents |
 |---|---|
-| `src/explore.py` | Interactive explorers; `--headless` exports PNGs |
+| `lab-03.ipynb` | The lab: code cells with blanks marked `# TODO`, the explorers, and answer cells |
+| `src/nb_explorers.py` | F7 to F11 for the notebook (ipympl figures with ipywidgets controls), built from the parts in `labs/common/explorers.py`; also F7's test signals, F8's hidden tone, and `hidden_signal()` for the Part 2, step 3 cell |
+| `src/blanks.py` | Gives the setup cell the `___` blank from `labs/common/blanks.py`, which stops a cell with a message naming the line still to fill in |
+| `src/check.py` | Lab 03's checks, with their values, tolerances and hints. `labs/common/checker.py` runs a copy of the notebook from the top and checks its code and answers against them |
+| `src/explore.py` | The same explorers in their own windows (Qt); `--headless` exports PNGs |
 | `src/export_figures.py` | Exports F7 to F11 as PNGs; used by `--headless` and `scripts/build_figures.py` |
-| `src/check.py` | Hidden-tone checker for F8 |
 | `src/_path.py` | Adds `labs/` to `sys.path` so `from common.adsig import ...` works |
-| `requirements.txt` | numpy and matplotlib, already inside IIC-OSIC-TOOLS |
-| `results/` | Output folder for `--headless` (ignored by git) |
+| `solutions/lab-03-solution.ipynb` | Worked answers, for after the lab |
+| `requirements.txt` | numpy, matplotlib, JupyterLab, ipywidgets, ipympl and nbclient, already inside IIC-OSIC-TOOLS |
+| `results/` | Output folder for `--headless`, and `check-attempts.json`, where the checker counts failed attempts (ignored by git) |
