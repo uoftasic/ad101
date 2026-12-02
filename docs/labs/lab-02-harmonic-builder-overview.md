@@ -14,13 +14,13 @@ Time: about 1.25 hours.
 
 ### Open the notebook
 
-1. Open your `workspace` folder in VS Code in its Dev Container, as in [Lab 01, Part 1](../labs/lab-01-signal-explorer-overview.md#part-1-load-the-course-and-open-the-notebook), step 1. In the Explorer, open `modules`, then `ad101`, `labs` and `lab-02-harmonic-builder`, and click `lab-02.ipynb`.
+1. With your `workspace` open in VS Code in its Dev Container, as in [Lab 01, Part 1](../labs/lab-01-signal-explorer-overview.md#part-1-load-the-course-and-open-the-notebook), open `modules` in the Explorer on the left, then `ad101`, `labs` and `lab-02-harmonic-builder`, and click `lab-02.ipynb`.
 
-   You should see the notebook open in a tab, with **Python 3.12.3** at the right end of its toolbar.
+   You should see the notebook open in a tab, with a toolbar along its top that starts with **Code**, **Markdown** and **Run All**, and ends with **Python 3.12.3** at the right.
 
 2. Click in the code cell under Setup and press Shift+Enter.
 
-   You should see `[1]` at the bottom-left of the cell, next to a ✓, and no output under it.
+   You should see `[1]` at the bottom-left of the cell, next to a ✓ and the time the cell took, and no output under it. If you ever click **Restart** on its own, run this cell again before any other.
 
 ## Part 1: Build a chord
 
