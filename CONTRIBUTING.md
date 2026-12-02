@@ -45,7 +45,7 @@ Do not put grades, solution keys, or PII under `docs/`. Prefer `labs/**/solution
 
 ## Notebook labs
 
-AD101's labs are moving to Jupyter notebooks, and a new or converted lab is written as one. Lab 01 is the one to copy: [`labs/lab-01-signal-explorer/`](labs/lab-01-signal-explorer/) and its page, [`docs/labs/lab-01-signal-explorer-overview.md`](docs/labs/lab-01-signal-explorer-overview.md). This section lists what a notebook lab has, and the conventions that the shared checker depends on.
+AD101's labs are Jupyter notebooks, and a new lab is written as one. Lab 01 is the one to copy: [`labs/lab-01-signal-explorer/`](labs/lab-01-signal-explorer/) and its page, [`docs/labs/lab-01-signal-explorer-overview.md`](docs/labs/lab-01-signal-explorer-overview.md). This section lists what a notebook lab has, and the conventions that the shared checker depends on.
 
 Students run the notebooks in the UofT ASIC workbench, which IC101's [The workbench in VS Code](https://uoftasic.com/ic101/guide/workbench.html) explains: VS Code attached to the Dev Container of their `workspace` folder. The container runs `hpretl/iic-osic-tools-devcontainer:2026.08`, the IIC-OSIC-TOOLS image `hpretl/iic-osic-tools:2026.08` with a user added, and both images have every package the notebooks need. The workspace folder is `/foss/designs` in the container, and `mod add ad101` clones this course into its `modules/ad101` folder. VS Code saves a notebook about a second after the student stops typing, and the checker reads that saved file.
 
@@ -194,14 +194,22 @@ The solution lives under `labs/`, never `docs/`, and the lab page links to it on
 
 ### The lab page
 
-`docs/labs/<id>-overview.md` takes the student through the notebook step by step, with the page open beside VS Code. Copy what Lab 01's page does:
+`docs/labs/<id>-overview.md` takes the student through the notebook step by step, with the page open beside VS Code. Copy what Lab 01's page does, except in how it opens the notebook:
 
 - "Before you start" tells the student to keep the page open beside VS Code. Lab 01's page also has "How the notebook works", on cells, blanks, answer cells and the kernel. Later labs link to it and explain only what's new.
-- The first steps open the notebook: where `lab-NN.ipynb` is in VS Code's Explorer, under `modules/ad101/labs/<id>/`, and running the setup cell, with what the student should see after each. Lab 01 does this in its Part 1, which also adds the course to the workspace with `mod add ad101`.
+- "Before you start" ends with an `### Open the notebook` subsection of two steps: open `lab-NN.ipynb` from VS Code's Explorer, under `modules/ad101/labs/<id>/`, and run the setup cell, each with what the student should see. Labs 02 to 05 do this, and so does a new lab, so that the page's parts are the notebook's parts, with the same numbers. Lab 01 is different: it opens the notebook in its Part 1, because that part also adds the course to the workspace with `mod add ad101`, and so the notebook has no Part 1 heading.
 - The page's parts have the same numbers and titles as the notebook's `## Part N:` headings, and the steps done in the notebook have the same numbers as its `**Step N.**` paragraphs. A step names the cell it uses ("the step 2 cell", "the Part 3, step 2 answer cell") and says what to fill in, measure or run. A step that makes something appear under a cell ends with a "You should see …" that describes it.
 - A "why" question is on the page with its answer in a `<details>` block, and in the notebook with a written-answer cell under it.
-- The last part, "Check your work", has the student click Restart, then Run All, and read the check cell's report. It says what the checker checks, how close a reading has to be, what the `PASS`, `FAIL` and `EMPTY` lines mean, and that a hint appears when the same check fails a second time. It should also say that an `ERROR` line at the top of the report makes the result `FAIL`, which Lab 01's page doesn't yet. It ends with a link to the solution notebook.
+- The last part, "Check your work", has the student click Restart, then Run All, and read the check cell's report. It says what the checker checks, how close a reading has to be, what the `PASS`, `FAIL` and `EMPTY` lines mean, and that a hint appears when the same check fails a second time. It also says that an `ERROR` line in the report makes the result `FAIL`. It ends with a link to the solution notebook.
 - Finishing starts with "You're done when the check cell prints `Result: PASS` (Part N, step M), and none of your written-answer cells still says *Write your answer here.*", where Part N, step M is the step that describes the report (Part 6, step 2 in Lab 01). Questions and Submit follow, as in AGENTS.md.
+
+### Optional parts
+
+A lab can have an optional part, as Lab 03 has its Part 5, Spectral leakage. AGENTS.md has the general rules: it comes after the last required part, which in a notebook lab means just before "Check your work", it's marked "(optional)" in its heading (`## Part 5 (optional): Spectral leakage (F10)` in both the notebook and the page), it's left out of the time estimate or given its own time, and no required part depends on it. In a notebook lab, also:
+
+- An optional part has no checks and no blanks.
+- Its written-answer cells hold `*Optional: write your answer here.*` in place of `*Write your answer here.*`. The checker counts only cells that still say *Write your answer here.*, so it doesn't count these.
+- Finishing names only the parts that aren't optional. Lab 03's says "none of your written-answer cells in Parts 1 to 4 still says *Write your answer here.*"
 
 ## Local docs preview
 
