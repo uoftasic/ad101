@@ -5,15 +5,16 @@
     python3 src/check.py my-copy.ipynb    # checks another notebook
 
 The checker runs a copy of the saved notebook from the top in a fresh kernel,
-as Restart and then Run All in the notebook's toolbar do. It checks the code
-you filled in by what that code produces, and each measurement by comparing it
-with the value the lab's own code computes. Predictions only have to be filled
-in, except in Part 3, step 5, where your predictions for your own A and f
-are checked against the formulas. Your notebook file isn't changed.
+as Restart and then Run All in the notebook's toolbar do, except that it
+doesn't stop at a cell with an error. It checks the code you filled in by
+what that code produces, and each measurement by comparing it with the value
+the lab's own code computes. Predictions only have to be filled in, except in
+Part 3, step 5, where your predictions for your own A and f are checked
+against the formulas. Your notebook file isn't changed.
 
 How many times each check has failed in a row is kept in
 results/check-attempts.json. From the second failure in a row on, the message
-adds a hint.
+for a wrong measurement or wrong code adds a hint.
 
 The checks themselves are listed at the end of this file. The code that runs
 them is in labs/common/checker.py and labs/common/notebook.py.

@@ -4,14 +4,16 @@ The checker never runs your notebook file itself. run_copy() reads the saved
 .ipynb, adds a few cells to a copy of it in memory, and runs that copy from
 the top in a fresh kernel, as Restart and then Run All do in VS Code. Unlike
 Run All, it carries on past a cell that stops with an error, so that it can
-check the rest. The added cells only record values: right after each code
-cell that gets checked, the variables its check names, and at the end, the
+check the rest. The added cells only record values. The first defines the
+function that records them. One after each code cell that gets checked
+records the variables listed in that cell's check, and the last records the
 numbers in the answer cells.
 
 What this file expects of a notebook:
 
-- A code cell that gets checked has a fixed cell id, and its first line is a
-  comment that says where it is, such as `# Part 3, step 4: build a sine`.
+- A code cell that gets checked has a fixed cell id (saved in the .ipynb
+  file; VS Code doesn't show it), and its first line is a comment that says
+  where it is, such as `# Part 3, step 4: build a sine`.
   A copied or re-made cell gets a new id, so the checker also looks for a
   code cell whose first line starts with `# Part 3, step 4:`.
 - An answer cell is a code cell that sets names to numbers; a name still

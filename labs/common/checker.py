@@ -23,9 +23,10 @@ main() runs a copy of the notebook (see notebook.py) and prints its report:
 
     Result: PASS (31 passed, 0 failed, 0 still empty)
 
-How many times each check has failed in a row is kept in the lab's
-results/check-attempts.json. From the second failure in a row on, a FAIL line
-adds the check's hint. A PASS resets the count; an EMPTY leaves it as it is.
+How many times each check has failed since it last passed is kept in the
+lab's results/check-attempts.json. From the second such failure on, a FAIL
+line that has a hint adds it. A PASS resets the count; an EMPTY leaves it as
+it is.
 """
 
 from __future__ import annotations
@@ -52,8 +53,8 @@ from common.notebook import GUARD, NotebookRun, run_copy
 class Row:
     """One line of the report: PASS, FAIL or EMPTY, what it's about, and a message.
 
-    A FAIL with a hint gets the hint added once the same check has failed
-    before.
+    A FAIL with a hint gets the hint added if the same check has failed
+    since it last passed.
     """
 
     status: str

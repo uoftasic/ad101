@@ -1,7 +1,7 @@
 """Parts for the explorers in the AD101 lab notebooks.
 
-An explorer is a plot with sliders (or other controls) under it, in the
-output of a notebook cell. Each lab's src/nb_explorers.py builds its own
+An explorer is a plot with sliders (or other controls) under or beside it,
+in the output of a notebook cell. Each lab's src/nb_explorers.py builds its own
 explorers from these parts:
 
     new_figure()     an empty matplotlib figure that ipympl draws in the notebook
