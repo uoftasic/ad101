@@ -31,6 +31,6 @@ At $f = f_c$ the magnitude is $\lvert H\rvert = 1/\sqrt{2}$ (−3 dB) and the ph
 
 Only the product $RC$ matters, so if you double $R$ and halve $C$, $f_c$ stays where it is, like two different amp settings that happen to land on the same tone.
 
-In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 1, you'll move R and C on the F12 explorer, and then draw this Bode plot from the two formulas in a script of your own.
+In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 1, you'll move R and C on the F12 explorer, and then write the two formulas into a code cell that draws this Bode plot.
 
 Next: [Reading a Bode plot](../guide/reading-a-bode-plot.md)

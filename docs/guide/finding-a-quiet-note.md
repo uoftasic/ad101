@@ -10,7 +10,7 @@ A small sine wave under loud noise is invisible on a scope trace, but on a spect
 
 Whenever you're hunting for a small interferer on a node, you use exactly this skill: you stop staring at the time trace and look at the spectrum instead. Once the spike is there, you can read its frequency straight off the data rather than guessing it from a picture.
 
-In [Lab 03](../labs/lab-03-spectrum-detective-overview.md), Part 2 you'll hunt for a hidden tone on the F8 explorer, confirm your answer with a checker script, and then repeat the hunt in a script of your own.
+In [Lab 03](../labs/lab-03-spectrum-detective-overview.md), Part 2 you'll hunt for a hidden tone on the F8 explorer, and then find it with code, in a cell that picks out the loudest frequency in the spectrum.
 
 ## Spectral leakage (stretch)
 

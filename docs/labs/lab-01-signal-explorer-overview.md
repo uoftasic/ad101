@@ -235,6 +235,6 @@ When you've finished for the day, close VS Code: **File â†’ Exit**, or **Code â†
 
 Nothing to submit.
 
-Keep your notebook anyway, because Lab 05 asks you to write the same kinds of pieces again and assemble them into one script.
+Keep your notebook anyway, because Lab 05 asks you to write the same kinds of pieces again and put them together into one program.
 
 Next on the [Course path](../index.md#course-path): read Movement II, [Adding signals](../guide/adding-signals.md), [Timbre and harmonics](../guide/timbre-and-harmonics.md) and [Rhythm and duty cycle](../guide/rhythm-and-duty-cycle.md), then do [Lab 02: Harmonic builder](../labs/lab-02-harmonic-builder-overview.md).

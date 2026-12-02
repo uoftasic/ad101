@@ -19,8 +19,6 @@ cd labs/lab-04-rc-bode
 |---|---|
 | `python3 src/check.py` | Checks `lab-04.ipynb` (the notebook's last cell runs the same command) |
 | `python3 src/check.py solutions/lab-04-solution.ipynb` | Checks another notebook, here the worked answers |
-| `python3 src/explore.py --figure f12` | Opens one explorer in its own window instead, on the EDA Desktop: `f12`, `f13`, `f14` or `f15` |
-| `python3 src/explore.py --headless` | Writes the figures as PNGs into `results/` instead of opening windows (`--out DIR` to change the folder) |
 
 ## Explorers
 
@@ -40,9 +38,9 @@ cd labs/lab-04-rc-bode
 | `src/blanks.py` | Gives the setup cell the `___` blank from `labs/common/blanks.py`, which stops a cell with a message naming the line still to fill in |
 | `src/kernel_fix.py` | Imported by the Setup cell: applies `labs/common/kernel_fix.py`, which works around a bug in ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0) that can leave a cell running while the kernel sits idle. It does nothing with ipykernel 7.4 or later |
 | `src/check.py` | Lab 04's checks, with their values, tolerances and hints. `labs/common/checker.py` runs a copy of the notebook from the top and checks its code and answers against them |
-| `src/explore.py` | The same explorers in their own windows (Qt); `--headless` exports PNGs |
-| `src/export_figures.py` | Exports F12 to F15 as PNGs; used by `--headless` and `scripts/build_figures.py` |
+| `src/explore.py` | An older, script version of the explorers, which the lab doesn't use |
+| `src/export_figures.py` | Draws F12 to F15 as the PNGs on the course site; `scripts/build_figures.py` runs it |
 | `src/_path.py` | Adds `labs/` to `sys.path` so `from common.adsig import ...` works |
 | `solutions/lab-04-solution.ipynb` | Worked answers, for after the lab |
-| `requirements.txt` | numpy, matplotlib, JupyterLab, ipywidgets, ipympl and nbclient, already inside IIC-OSIC-TOOLS |
-| `results/` | Output folder for `--headless`, and `check-attempts.json`, where the checker counts failed attempts (ignored by git) |
+| `requirements.txt` | The Python packages that the notebook and the checker use, all already in IIC-OSIC-TOOLS |
+| `results/` | `check-attempts.json`, where the checker counts failed attempts (ignored by git) |

@@ -25,7 +25,7 @@ Since any (nice) signal can be written as a sum of sines, the list of those sine
 
 The natural way to draw the recipe is a **stem plot**, which has a stick at each harmonic whose height is that harmonic's amplitude. It's the same idea as the bar display on an equalizer, applied to a single note instead of a whole song. In the figure above, F5 (right) is the stem plot of the waveform in F4 (left).
 
-In [Lab 02](../labs/lab-02-harmonic-builder-overview.md), Part 2 you'll switch harmonics on and off in the F4/F5 explorer, and then add them up yourself in a script.
+In [Lab 02](../labs/lab-02-harmonic-builder-overview.md), Part 2 you'll switch harmonics on and off in the F4/F5 explorer, and then add them up yourself with a loop in the notebook.
 
 ## Why an engineer cares
 

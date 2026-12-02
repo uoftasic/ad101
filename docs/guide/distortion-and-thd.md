@@ -14,7 +14,7 @@ $$
 
 ![F9 — THD](../assets/img/f09-thd.png)
 
-THD turns the question "how distorted does it sound?" into a single number you can read off, so you don't need a listening test to answer it. In [Lab 03](../labs/lab-03-spectrum-detective-overview.md), Part 3, you'll raise the gain on the F9 explorer and watch THD climb, and then clip a sine in your own script and measure its THD.
+THD turns the question "how distorted does it sound?" into a single number you can read off, so you don't need a listening test to answer it. In [Lab 03](../labs/lab-03-spectrum-detective-overview.md), Part 3, you'll raise the gain on the F9 explorer and watch THD climb, and then work out the THD of a clipped sine in a code cell.
 
 ## Why an engineer cares
 

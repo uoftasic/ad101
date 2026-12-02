@@ -30,5 +30,5 @@ cd labs/lab-05-signal-workshop
 | `src/kernel_fix.py` | Imported by the Setup cell: applies `labs/common/kernel_fix.py`, which works around a bug in ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0) that can leave a cell running while the kernel sits idle. It does nothing with ipykernel 7.4 or later |
 | `src/_path.py` | Adds `labs/` to `sys.path` so `from common.adsig import ...` works |
 | `solutions/lab-05-solution.ipynb` | Worked answers, for after the lab. Its WAV files go into `solutions/results/` |
-| `requirements.txt` | numpy, matplotlib, JupyterLab, ipywidgets, ipympl and nbclient, already inside IIC-OSIC-TOOLS |
+| `requirements.txt` | The Python packages that the notebook and the checker use, all already in IIC-OSIC-TOOLS |
 | `results/` | `chord-unfiltered.wav` and `chord-filtered.wav`, which the notebook writes in Part 4, and `check-attempts.json`, where the checker counts failed attempts (ignored by git) |

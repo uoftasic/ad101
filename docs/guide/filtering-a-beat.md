@@ -10,7 +10,7 @@ You saw in Movement II that a square wave is a pile of odd harmonics. The high h
 
 The knob that does this is the same one as on [Filters are tone knobs](../guide/filters-are-tone-knobs.md): raise $C$ and $f_c$ drops, so the edges soften more with each step, and the high odd harmonics are the first to shrink.
 
-In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 3, you'll raise C on the F14 explorer and compare the harmonics going in with the ones coming out, and then filter a square wave in your own script.
+In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 3, you'll raise C on the F14 explorer and compare the harmonics going in with the ones coming out, and then finish a function in the notebook that filters a square wave.
 
 ## Parasitic RC
 

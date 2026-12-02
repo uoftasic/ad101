@@ -23,6 +23,6 @@ Take three points on the RC low-pass curve:
 - At $f_c$, the output shrinks to about 0.707× the input and lags it by about an eighth of a cycle (45°). Every Bode plot is anchored to this point, the −3 dB cutoff.
 - A decade above $f_c$, the output is tiny and lags the input by nearly 90°.
 
-In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 2 you'll park the F13 marker at these three points, and then draw the input and output sines for each one in your own script.
+In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 2 you'll park the F13 marker at these three points, and then fill in the gain and phase in a code cell that draws the input and output sines at each one.
 
 Next: [Filtering a beat](../guide/filtering-a-beat.md)
