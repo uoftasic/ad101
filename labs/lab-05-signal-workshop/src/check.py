@@ -103,7 +103,7 @@ def check_plot_wave(p):
     t, chord, fs = array(p, "t"), array(p, "chord"), number(p, "fs")
     n, x, y = number(p, "n_20ms"), array(p, "x"), array(p, "y")
     if t is None or chord is None or fs is None or chord.shape != t.shape:
-        return "t, fs and chord aren't set as the step 3 cell sets them. Run that cell first."
+        return "t, fs and chord aren't set as the step 1 cell sets them. Run that cell first."
     want_n = int(round(0.02 * fs))
     if n is None or n != want_n:
         return (f"n_20ms is {fmt(p.get('n_20ms'))}. At fs = {fmt(fs)} samples per second, how many samples does 20 ms "
@@ -223,6 +223,9 @@ def check_export_wav(p):
     if len(samples) != len(filtered):
         return f"the file holds {len(samples)} samples, but filtered has {len(filtered)}."
     want = (filtered / np.max(np.abs(filtered)) * 32767).astype(np.int16)
+    if np.max(np.abs(samples)) == 32768:
+        return ("the file's largest sample is -32768. Multiply by 32767, the largest positive number a 16-bit "
+                "sample holds: 32768 doesn't fit, so a sample at +1 would wrap round to -32768.")
     if np.max(np.abs(samples - want)) <= 1:
         return None
     if np.max(np.abs(samples)) < 1000:
@@ -278,10 +281,10 @@ def _gain_item(name, f):
 # later cells need it.
 
 CHECKS = [
-    Code("synth", "Part 1, step 3", ["fs", "t", "notes_hz", "chord", "synthesize_chord"], check_synth,
+    Code("synth", "Part 1, step 1", ["fs", "t", "notes_hz", "chord", "synthesize_chord"], check_synth,
          hint="A sine at n·f Hz is np.sin(2 * np.pi * n * f * t), and 4 / (n * np.pi) is its amplitude. "
               "len(notes_hz) is the number of notes."),
-    Code("plot-wave", "Part 1, step 4", ["t", "fs", "chord", "n_20ms", "x", "y", "plot_waveform"], check_plot_wave,
+    Code("plot-wave", "Part 1, step 2", ["t", "fs", "chord", "n_20ms", "x", "y", "plot_waveform"], check_plot_wave,
          hint="There are 1000 ms in a second, so t * 1000 is t in milliseconds. 20 ms is 0.02 s, and int() turns "
               "0.02 * fs into a whole number."),
     Predict("pred_peaks", "Part 2, step 1"),
