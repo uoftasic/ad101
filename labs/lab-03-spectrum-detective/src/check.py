@@ -29,7 +29,7 @@ import _path  # noqa: F401  (adds labs/ to sys.path)
 
 import numpy as np
 
-from common.checker import Code, Measure, Predict, array, fmt, main, number, plot_reading, plot_time
+from common.checker import Code, Custom, Measure, Predict, Row, array, fmt, is_number, main, number, plot_reading, plot_time
 from nb_explorers import HIDDEN_TONE_HZ, f7_values, f9_values, f11_values
 
 LAB = Path(__file__).resolve().parents[1]
@@ -158,6 +158,35 @@ def check_aliasing(p):
 
 
 # ---------------------------------------------------------------------------
+# Part 2, step 2: the hidden tone
+# ---------------------------------------------------------------------------
+
+HIDDEN_LOOK_AGAIN = ("Set Noise amp in F8 to 0.1, where the tone's peak stands well clear of the noise. Zoom in on its "
+                     "tip and read x.")
+HIDDEN_HINT = ("The answer is a frequency in Hz, the x of the peak's tip, not its height in dB. At high Noise amp, peaks "
+               "of noise can be as tall as the tone, so read it with the noise low.")
+
+
+def check_hidden_tone(run):
+    """The F8 reading, within 5 Hz, as a Measure would check it.
+
+    A Measure's PASS line repeats the number, and the lab page shows a
+    screenshot of a PASS report, so this one says only that it's close.
+    """
+    name, got = "hidden_tone_Hz", run.answers.get("hidden_tone_Hz", "missing")
+    if got == "missing":
+        yield Row("FAIL", name, "isn't defined. Its answer cell may be deleted, or not run.")
+    elif got is None:
+        yield Row("EMPTY", name, "is still None. Measure it and put the number in the Part 2, step 2 answer cell.")
+    elif not is_number(got):
+        yield Row("FAIL", name, f"is {got}, not a number. Write just the number, without the unit.")
+    elif abs(got - HIDDEN_TONE_HZ) <= 5.0 + 1e-9:
+        yield Row("PASS", name, "within 5 Hz of the tone")
+    else:
+        yield Row("FAIL", name, f"is {fmt(got)}. {HIDDEN_LOOK_AGAIN}", HIDDEN_HINT)
+
+
+# ---------------------------------------------------------------------------
 # What gets checked, in the notebook's order
 # ---------------------------------------------------------------------------
 
@@ -187,11 +216,7 @@ CHECKS = [
     Measure("am_high_Hz", "Part 1, step 5", AM_HIGH, plot_reading(AM_HIGH, 5.0),
             look_again="In F7, pick AM and read the x of the smaller peak just above the 500 Hz carrier.",
             hint="The two sidebands sit the same distance from the carrier, one on each side."),
-    Measure("hidden_tone_Hz", "Part 2, step 2", HIDDEN_TONE_HZ, 5.0,
-            look_again="Set Noise amp in F8 to 0.1, where the tone's peak stands well clear of the noise. Zoom in on "
-                       "its tip and read x.",
-            hint="The answer is a frequency in Hz, the x of the peak's tip, not its height in dB. At high Noise amp, "
-                 "peaks of noise can be as tall as the tone, so read it with the noise low."),
+    Custom("Part 2, step 2", check_hidden_tone, answers=["hidden_tone_Hz"]),
     Code("find-peak", "Part 2, step 3", ["seconds", "v", "spectrum", "freqs", "loudest", "peak_Hz"], check_find_peak,
          hint="np.argmax(spectrum) gives the index of the biggest value. freqs[...] at that index gives its "
               "frequency."),
