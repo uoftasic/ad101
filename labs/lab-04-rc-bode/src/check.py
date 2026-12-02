@@ -71,7 +71,7 @@ def plot_deg(deg):
 
 
 # On a log axis, one pixel is the same fraction of the frequency anywhere:
-# F15 has 178 pixels a decade, so one pixel is 1.3 %. The band-pass meets the
+# F15 has 170 pixels a decade, so one pixel is 1.4 %. The band-pass meets the
 # dotted -3 dB line at 22 dB a decade, so one pixel of height (0.23 dB) moves
 # the crossing by 2.3 %. 5 % of the frequency is about 2 pixels either way.
 
@@ -130,13 +130,15 @@ def check_bode_plot(p):
         return "the cell should still set R and C and build f, as it did at the start."
     want_fc = rc_cutoff(r, c)
     if fc is None or not math.isclose(fc, want_fc, rel_tol=1e-6):
-        got = f"fc is {fmt(fc)} Hz" if fc is not None else f"fc is {p.get('fc')}"
+        got = f"fc is {fc:.7g} Hz" if fc is not None else f"fc is {p.get('fc')}"
         extra = ""
-        if fc is not None and math.isclose(fc, 1 / (r * c), rel_tol=1e-6):
+        if fc is not None and math.isclose(fc, want_fc, rel_tol=1e-3):
+            extra = " That's close, but not exact: write π as np.pi, not 3.14 or 3.1416."
+        elif fc is not None and math.isclose(fc, 1 / (r * c), rel_tol=1e-6):
             extra = " That's 1/(RC): the formula has 2π in it as well."
         elif fc is not None and math.isclose(fc, 2 * np.pi * r * c, rel_tol=1e-6):
             extra = " That's 2πRC: the cutoff is 1 divided by it."
-        return f"{got}, but 1/(2πRC) for R = {fmt(r)} Ω and C = {fmt(c)} F is {want_fc:.0f} Hz.{extra}"
+        return f"{got}, but 1/(2πRC) for R = {fmt(r)} Ω and C = {c * 1e9:g} nF is {want_fc:.7g} Hz.{extra}"
     want_mag, want_rad = _lowpass(f, fc)
     mag, mag_db, phase = array(p, "mag"), array(p, "mag_db"), array(p, "phase_deg")
     msgs = []
@@ -169,7 +171,7 @@ def check_bode_point(p):
     msgs = []
     if not np.allclose(gains, want_gain):
         shown = ", ".join(f"{g:.3f}" for g in gains)
-        msgs.append(f"the gains are {shown}, but |H| = 1/√(1 + (f/fc)²) at these three frequencies is "
+        msgs.append(f"gains are {shown}, but |H| = 1/√(1 + (f/fc)²) at these three frequencies is "
                     + ", ".join(f"{g:.3f}" for g in want_gain) + ".")
     if not np.allclose(phases, np.rad2deg(want_rad)):
         if np.allclose(phases, np.rad2deg(np.rad2deg(want_rad))):
@@ -179,7 +181,7 @@ def check_bode_point(p):
             msgs.append("phase_rad has the wrong sign: a low-pass's output lags, so its phase is negative.")
         else:
             shown = ", ".join(f"{x:.1f}°" for x in phases)
-            msgs.append(f"the phases come out as {shown}, but −arctan(f/fc) at these three frequencies is "
+            msgs.append(f"phases_deg are {shown}, but −arctan(f/fc) at these three frequencies is "
                         + ", ".join(f"{x:.1f}°" for x in np.rad2deg(want_rad)) + ".")
     if not msgs and (output is None or output.shape != t.shape
                      or not np.allclose(output, gains[-1] * np.sin(2 * np.pi * freqs[-1] * t + np.deg2rad(phases[-1])))):
@@ -213,7 +215,7 @@ def check_filter_square(p):
         (lp_mag, lambda u: -np.rad2deg(np.arctan(u)),
          "phase is in degrees. np.exp(1j * phase) needs radians, which np.arctan gives."),
         (lp_mag, lambda u: 0 * u,
-         "the output has the right sizes but no lag: phase should be −arctan(f/fc), not 0."),
+         "phase is 0, so the output doesn't lag. It should be −arctan(f/fc), in radians."),
     ]
     for k, c in enumerate(caps):
         if np.allclose(outputs[k], apply_rc_lowpass(square, fs, r, c), atol=1e-9):
@@ -221,7 +223,7 @@ def check_filter_square(p):
         for mag_of, phase_of, msg in variants:
             if np.allclose(outputs[k], _filtered(square, fs, r, c, mag_of, phase_of), atol=1e-9):
                 return msg
-        return (f"the output for C = {c * 1e9:g} nF isn't the square through an RC low-pass. In rc_lowpass_filter, "
+        return (f"outputs[{k}], for C = {c * 1e9:g} nF, isn't the square through an RC low-pass. In rc_lowpass_filter, "
                 "mag should be 1/√(1 + (f/fc)²) and phase −arctan(f/fc), in radians, at each of freqs.")
     return None
 
@@ -364,12 +366,12 @@ CHECKS = [
     Measure("bp_low_Hz", "Part 4, step 3", bp_low, plot_log_hz(bp_low),
             look_again="With R at 1000 and C at 100, zoom in where the green curve meets the dotted −3 dB line left "
                        "of the dashed fc line, put the pointer on the crossing, and read x under the plot.",
-            hint="Zoom in on a small box around the crossing, so that the green curve looks steep there. Read the "
+            hint="Zoom in on a small rectangle around the crossing, so that the green curve looks steep there. Read the "
                  "green band-pass curve, not the red high-pass, which crosses −3 dB at fc."),
     Measure("bp_high_Hz", "Part 4, step 3", bp_high, plot_log_hz(bp_high),
             look_again="With R at 1000 and C at 100, zoom in where the green curve meets the dotted −3 dB line right "
                        "of the dashed fc line, put the pointer on the crossing, and read x under the plot.",
-            hint="Zoom in on a small box around the crossing, so that the green curve looks steep there. Read the "
+            hint="Zoom in on a small rectangle around the crossing, so that the green curve looks steep there. Read the "
                  "green band-pass curve, not the blue low-pass, which crosses −3 dB at fc."),
     Predict("pred_lp_fc_dB", "Part 4, step 4"),
     Predict("pred_hp_fc_dB", "Part 4, step 4"),
