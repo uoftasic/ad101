@@ -224,16 +224,17 @@ def check_export_wav(p):
         return f"the file holds {len(samples)} samples, but filtered has {len(filtered)}."
     want = (filtered / np.max(np.abs(filtered)) * 32767).astype(np.int16)
     if np.max(np.abs(samples)) == 32768:
-        return ("the file has a sample at -32768, the bottom of the 16-bit range. The number you multiply by is one "
-                "too big, so a sample at +1 goes past the top of the range and wraps round to the bottom.")
+        return ("the file has a sample at -32768, the very bottom of the 16-bit range, so the number you multiply "
+                "by is one too big. A sample at +1, which the unfiltered chord has, would go past the top of the "
+                "range and wrap round to the bottom.")
     if np.max(np.abs(samples - want)) <= 1:
         return None
     if np.max(np.abs(samples)) < 1000:
         return (f"the samples in the file only run from {samples.min():g} to {samples.max():g}, far from full scale. "
                 "Multiply the scaled signal by the largest number a 16-bit sample can hold. (In Python, a power is "
                 "written **, not ^.)")
-    return ("the samples in the file aren't filtered scaled so that its largest absolute value becomes 32767. Divide v "
-            "by its largest absolute value, then multiply by 32767.")
+    return ("the samples in the file aren't filtered scaled to full scale. Divide v by its largest absolute value, "
+            "then multiply by the largest positive number a 16-bit sample holds.")
 
 
 # ---------------------------------------------------------------------------

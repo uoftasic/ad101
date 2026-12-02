@@ -38,7 +38,7 @@ How do you turn three notes into one harmonic-rich chord, and plot it?
    Fill in the two blanks in `synthesize_chord()`:
 
    - Each note has the odd harmonics 1, 3, 5, 7 and 9. Harmonic $n$ of a note at $f$ Hz is a sine at $n f$ Hz with an amplitude of $4/(n\pi)$, the recipe of the square wave you built from sines in Lab 02. Write π as `np.pi`.
-   - The chord is the sum of the notes divided by the number of notes, which keeps it within about ±1 V. `len(notes_hz)` is the number of notes.
+   - The chord is the sum of the notes divided by the number of notes, which keeps it near ±1 V rather than ±3 V. `len(notes_hz)` is the number of notes.
 
    The lines under the function set `fs` to 20,000 samples per second, make `t`, 2.5 s of times, and build the chord of C4, E4 and G4, at 261.6, 329.6 and 392.0 Hz. It's the chord from Lab 02, Part 1, except that each note now has harmonics, and those give the filter in Part 3 something to change. Run the cell.
 
@@ -135,9 +135,9 @@ Can you hear what the filter did?
 
 2. Turn your volume down: both files are as loud as a WAV file can be. Then run the step 2 cell. It uses IPython's `Audio` to put a player for each file under the cell.
 
-   ![The two players in VS Code](../assets/img/vscode-lab-05-audio.png){fig-alt="VS Code with lab-05.ipynb open, and the Explorer on the left open at modules, ad101, labs, lab-05-signal-workshop. At the top of the notebook is the end of the Part 4, step 1 cell and its printout, results/chord-filtered.wav: 50000 samples at 20000 samples per second, from -32767 to 32257. Under it is the line Step 2. Turn your volume down, run this cell, then play each chord with the ▷ button of its player, and the Part 4, step 2 cell, which prints Before the filter: and After the filter: and shows Audio(filename=before_wav) and Audio(filename=after_wav). Under the cell, each of the two printed lines has an audio player under it, with a play button, the time 0:00 / 0:02, a progress bar, a volume button and a menu button."}
+   ![The two players in VS Code](../assets/img/vscode-lab-05-audio.png){fig-alt="VS Code with lab-05.ipynb open, and the Explorer on the left open at modules, ad101, labs, lab-05-signal-workshop. At the top of the view is the end of the Part 4, step 1 cell and its printout, results/chord-filtered.wav: 50000 samples at 20000 samples per second, from -32767 to 32257. Under it is the line Step 2. Turn your volume down, run this cell, then play each chord with the ▶ button on its player, and the Part 4, step 2 cell, which prints Before the filter: and After the filter: and shows Audio(filename=before_wav) and Audio(filename=after_wav). Under the cell, each of the two printed lines has an audio player under it, with a play button, the time 0:00 / 0:02, a progress bar, a volume button and a menu button."}
 
-   You should see two players, under `Before the filter:` and `After the filter:`. Click ▷ on each to play it. VS Code plays the sound on your laptop.
+   You should see two players, under `Before the filter:` and `After the filter:`. Each shows `0:00 / 0:02`, because it rounds the 2.5 s down. Click the ▶ button on each player to play it. VS Code plays the sound on your laptop.
 
 3. Listen to both chords, more than once. `export_wav()` scaled each file to full scale on its own, so the two are about as loud as each other, and what differs is how they sound. Under step 3 in the notebook, write what the filter changed in the sound and what it left the same.
 
@@ -173,7 +173,7 @@ Do your functions and your measurements give the results the lab's own code does
 
    If the notebook was already open when VS Code started, the output is in a box with its own scroll bar, scrolled to the end, so scroll up in the box to see the first lines.
 
-   ![The checker's output in VS Code](../assets/img/vscode-lab-05-checker.png){fig-alt="VS Code with lab-05.ipynb open after Restart and Run All, scrolled to the end of the notebook. At the top are the last lines of the written answer under Part 4, step 3, then the heading Part 5: Check your work and the text under it. Under them is the check cell, !python3 src/check.py, with its whole output: two lines about the run, a PASS line for each check from Part 1, step 1 to Part 4, step 1, and the last line, Result: PASS (15 passed, 0 failed, 0 still empty). The breadcrumbs above the notebook toolbar end in Part 5: Check your work."}
+   ![The checker's output in VS Code](../assets/img/vscode-lab-05-checker.png){fig-alt="VS Code with lab-05.ipynb open after Restart and Run All, scrolled to the end of the notebook. At the top are the last lines of the written answer under Part 4, step 3, then the heading Part 5: Check your work and the text under it. Under them is the check cell, !python3 src/check.py, with its whole output: two lines about the run, a PASS line for each check from Part 1, step 1 to Part 4, step 1, and the last line, Result: PASS (15 passed, 0 failed, 0 still empty). The breadcrumbs above the notebook toolbar end in Part 5: Check your work and the check cell, !python3 src/check.py, cut off."}
 
 3. For each `FAIL`, the message says what's wrong or where to look again. If the same check fails a second time, the message adds a hint. Fix the answer or the code, and run the check cell again.
 
