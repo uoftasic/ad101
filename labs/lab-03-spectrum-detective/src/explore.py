@@ -183,7 +183,7 @@ def _build_f9(fig, t, fs):
         ax_f.stem(ns, amps, linefmt=COLORS["spectrum"], markerfmt="o", basefmt=" ")
         ax_f.set_xlabel("Harmonic #")
         ax_f.set_title("Spectrum")
-        ax_f.set_ylim(0, 1.2)
+        ax_f.set_ylim(0, 1.4)
         val = thd(y, fs, f0, n_harmonics=7)
         readout.set_text(f"THD = {100.0 * val:.1f}%   (gain = {s_g.val:.1f})")
         fig.canvas.draw_idle()
@@ -299,9 +299,11 @@ def _build_f11(fig, t_full, fs_full):
         # alias = |f - k*fs| closest to 0..fs/2
         nyquist = fs / 2.0
         # fold into [-fs/2, fs/2]
-        aliased = ((f_tone + nyquist) % fs) - nyquist
-        aliased = abs(aliased)
-        apparent = sine(t_true, 1.0, aliased if aliased > 1e-6 else f_tone)
+        signed = ((f_tone + nyquist) % fs) - nyquist
+        aliased = abs(signed)
+        # A negative folded frequency is the same sine upside down, which is
+        # what puts the apparent curve through the samples.
+        apparent = sine(t_true, 1.0, signed)
         # Only draw "apparent" when undersampled
         if fs <= 2 * f_tone:
             l_recon.set_data(t_true * 1e3, apparent)

@@ -140,13 +140,14 @@ def f11_values(fs=1000.0):
     t_s = np.arange(n) / fs
     samples = sine(t_s, 1.0, F11_TONE)
     nyquist = fs / 2.0
-    aliased = abs(((F11_TONE + nyquist) % fs) - nyquist)  # folded into 0 to fs/2
+    signed = ((F11_TONE + nyquist) % fs) - nyquist  # folded into -fs/2 to fs/2
     freqs, mag = spectrum(samples, fs)
     return {
         "t_s": t_s,
         "samples": samples,
         "nyquist": nyquist,
-        "aliased": aliased,
+        "aliased": abs(signed),
+        "signed": signed,
         "ok": fs > 2 * F11_TONE,  # Nyquist: more than twice the tone, not equal to it
         "freqs": freqs,
         "mag": mag,
@@ -265,7 +266,7 @@ def build_f9():
     ax_t.set_ylim(-1.5, 1.5)
     ax_f.set_title("Spectrum")
     ax_f.set_xlabel("Harmonic #")
-    ax_f.set_ylim(0, 1.2)
+    ax_f.set_ylim(0, 1.4)
     v = f9_values()
     (lt,) = ax_t.plot(T * 1e3, v["y"], color=COLORS["signal"], lw=1.4)
     ax_t.plot(T * 1e3, v["clean"], color=COLORS["ref"], lw=0.8, alpha=0.5, label="input")
@@ -352,7 +353,9 @@ def build_f11():
         if v["ok"]:
             l_recon.set_data([], [])
         else:
-            l_recon.set_data(t_true * 1e3, sine(t_true, 1.0, v["aliased"] if v["aliased"] > 1e-6 else F11_TONE))
+            # A negative folded frequency is the same sine upside down, which
+            # is what puts the apparent curve through the samples.
+            l_recon.set_data(t_true * 1e3, sine(t_true, 1.0, v["signed"]))
         # Every few bins as stems, so that a fast sample rate doesn't draw hundreds.
         step = max(1, len(v["freqs"]) // 40)
         f_st, m_st = v["freqs"][::step], v["mag"][::step]
