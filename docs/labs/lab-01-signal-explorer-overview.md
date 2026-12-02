@@ -19,7 +19,7 @@ A notebook is a column of cells. Text cells explain a step, and code cells hold 
 
 - To run a code cell, click in it and press **Shift+Enter**, or click the ▷ button to its left. Its output (a plot, a printed line, or an explorer: a plot with sliders) appears under it, and Shift+Enter also moves you on to the next cell. When the cell has run, a number in square brackets, such as `[1]`, appears at its bottom-left. The numbers show the order the cells ran in.
 - A `___` in a code cell, with a `# TODO:` comment on the same line saying what goes there, is a blank for you to fill in. A cell with a blank left in it stops with a `BlankError` that names the line, for example `BlankError: Line 5 of this cell has a blank (___) to fill in:`.
-- A cell that starts with `# Your answer` is where you record a number. Replace each `None` with the number, in the unit the comment gives, and run the cell. Predictions aren't graded, but the checker in Part 6 needs a number in every one, so fill them in before you measure.
+- A cell that starts with `# Your answer` is where you record a number. Replace each `None` with the number, in the unit the comment gives, and run the cell. The checker in Part 6 needs a number in every answer cell, predictions included, so fill each prediction in before you measure. Any number counts for a prediction, except in Part 3, step 5, where the checker compares your predictions with the formulas.
 - A cell that says *Write your answer here.* is for a sentence or two. Double-click it, replace that line with your answer, and press Shift+Enter.
 
 The **kernel** is the Python process that runs your cells. It remembers everything from the cells you've run, in the order you ran them. If you've edited a cell above, or run cells out of order, click **Restart** and then **Run All** in the toolbar at the top of the notebook before you read your results, as in Part 6, step 1.
@@ -208,9 +208,9 @@ Do your code and your measurements give the results the lab's own code does?
 
 2. The last cell, `!python3 src/check.py`, runs the checker; the `!` runs the line as a terminal command. To run the checker again on its own, click the ▷ button to the left of that cell. The checker reads the saved notebook, runs a copy of it from the top in a fresh kernel, and doesn't change your file.
 
-   It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5%, or within 0.15 ms or 0.05 V if that's more, because that's about as close as you can read a plot by eye. A number read off the box has to match it to within its last printed digit. Predictions only have to be filled in.
+   It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5%, or within 0.15 ms or 0.05 V if that's more, because that's about as close as you can read a plot by eye. A number read off the box has to match it to within its last printed digit. Predictions only have to be filled in, except the Part 3, step 5 ones, which have to match the formulas to within about 1%.
 
-   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. The result is `PASS` only when every line is `PASS`.
+   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error in the checker's run, the report starts with an `ERROR` line that names the cell, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`.
 
    If the notebook was already open when VS Code started, the output is in a box with its own scroll bar, scrolled to the end, so scroll up in the box to see the first lines.
 
