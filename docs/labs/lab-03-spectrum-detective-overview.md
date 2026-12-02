@@ -8,20 +8,19 @@ Lab package: [`labs/lab-03-spectrum-detective/`](https://github.com/uoftasic/ad1
 
 - Finish [Lab 02](../labs/lab-02-harmonic-builder-overview.md).
 - Read Movement III: [The FFT as an equalizer](../guide/the-fft-as-an-equalizer.md), [Finding a quiet note](../guide/finding-a-quiet-note.md), [Distortion and THD](../guide/distortion-and-thd.md) and [Sampling fast enough](../guide/sampling-fast-enough.md).
-- Keep this page open in your browser beside VS Code while you work in the notebook. Keep [Reading plots](../reference/reading-plots.md) open too: Part 1 uses its dB table.
-- The notebook works like Lab 01's. [How the notebook works](../labs/lab-01-signal-explorer-overview.md#how-the-notebook-works), in Lab 01, explains cells, blanks, answer cells and the kernel.
+- Keep this page open in your browser beside VS Code while you work in the notebook. The notebook works the way Lab 01's does; [How the notebook works](../labs/lab-01-signal-explorer-overview.md#how-the-notebook-works) in Lab 01 explains cells, blanks, answer cells and the kernel. In this lab the checker is in Part 6, and it doesn't compare any of your predictions with a formula: any number counts for each of them. Keep [Reading plots](../reference/reading-plots.md) open too: Part 1 uses its dB table.
 
 Time: about 1.5 hours, not counting the optional Part 5, which takes about 10 minutes.
 
 ### Open the notebook
 
-1. Open your `workspace` folder in VS Code in its Dev Container, as in [Lab 01, Part 1](../labs/lab-01-signal-explorer-overview.md#part-1-load-the-course-and-open-the-notebook). In the Explorer, open `modules`, then `ad101`, `labs` and `lab-03-spectrum-detective`, and click `lab-03.ipynb`.
+1. With your `workspace` open in VS Code in its Dev Container, as in [Lab 01, Part 1](../labs/lab-01-signal-explorer-overview.md#part-1-load-the-course-and-open-the-notebook), open `modules` in the Explorer on the left, then `ad101`, `labs` and `lab-03-spectrum-detective`, and click `lab-03.ipynb`.
 
-   You should see the notebook open in a tab, with **Run All** and **Restart** in the toolbar along its top and **Python 3.12.3** at the right.
+   You should see the notebook open in a tab, with a toolbar along its top that starts with **Code**, **Markdown** and **Run All**, and ends with **Python 3.12.3** at the right.
 
 2. Click in the code cell under Setup and press Shift+Enter.
 
-   You should see `[1]` at the bottom-left of the cell, next to a ✓, and no output under it.
+   You should see `[1]` at the bottom-left of the cell, next to a ✓ and the time the cell took, and no output under it. If you ever click **Restart** on its own, run this cell again before any other.
 
 ## Part 1: Your first FFT (F7)
 
@@ -64,7 +63,9 @@ How can you find a tone you can't see in the time plot?
 
    You should see the noisy signal against time, its spectrum in dB under it, and a Noise amp slider, which starts at 1.2.
 
-2. At the starting Noise amp of 1.2, the time plot is all noise, but the tallest peak in the spectrum is the tone. Drag Noise amp down to 0.1 and watch both plots: the noise drops away, and the tone's peak stays about where it is. Then drag it up to 3.0: the noise rises until it hides the tone.
+2. At the starting Noise amp of 1.2, the time plot is all noise, but the tallest peak in the spectrum is the tone. Drag Noise amp down to 0.1, then up to 3.0, and watch both plots.
+
+   You should see the noise drop away at 0.1 while the tone's peak stays about where it was, and at 3.0 the noise rise until it hides the tone.
 
    Set Noise amp low again, zoom in on the tip of the tone's peak, and read its frequency. Record it in the step 2 answer cell.
 
@@ -90,7 +91,7 @@ How can you find a tone you can't see in the time plot?
    <details>
    <summary>Answer</summary>
 
-   The FFT of a recording has a value every 1 ÷ (the recording's length in seconds) Hz: every 10 Hz for 0.1 s, and every 1 Hz for 1 s, as the printout says. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. That's why the checker accepts your F8 reading within 5 Hz. With 1 s, they're 1 Hz apart, so the peak moves to within half a hertz of the tone.
+   The longer the recording, the closer together the FFT's values are: one every 10 Hz for 0.1 s, and one every 1 Hz for 1 s, as the printout says. In general, the spacing is 1 Hz divided by the recording's length in seconds. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. That's why the checker accepts your F8 reading within 5 Hz. With 1 s, they're 1 Hz apart, so the peak moves to within half a hertz of the tone.
 
    </details>
 
@@ -129,12 +130,12 @@ How big are the harmonics that clipping adds to a sine, compared with the sine i
    gain = 8.0   THD =  36.0%
    ```
 
-   Set F9's Gain to 8.0. F9 then reads a little more than the cell's THD at gain 8. Why?
+   Set F9's Gain to 8.0. F9 then reads a little more than the cell's THD at gain 8. Which of F9's stems make the difference?
 
    <details>
    <summary>Answer</summary>
 
-   F9 adds up harmonics 2 to 7, and the cell only 2 to 5. At gain 8, F9's stems show that the 7th harmonic is well above zero, and more harmonics in the sum make a bigger THD: F9 reads 37.6%. At gain 1 the 7th is too small to matter, so both give 6.7%. F9's sine is at 100 Hz and the cell's at 200 Hz, but THD depends on the shape of the wave, not on its frequency.
+   The 7th. F9 adds up harmonics 2 to 7, and the cell only 2 to 5, so F9 also counts the 6th and the 7th. The 6th is zero, but at gain 8 the 7th stem is well above zero, and more harmonics in the sum make a bigger THD: F9 reads 37.6%. At gain 1 the 7th is too small to matter, so both give 6.7%. F9's sine is at 100 Hz and the cell's at 200 Hz, but THD depends on the shape of the wave, not on its frequency.
 
    </details>
 
@@ -150,18 +151,18 @@ How slowly can you sample a tone before it shows up at the wrong frequency, and 
 
 2. Before you move anything, work out how fast you have to sample a 200 Hz tone so that it doesn't alias: the sample rate you have to be above. Record it in the step 2 answer cell.
 
-3. Drag Sample rate (Hz) down slowly, and watch the end of the line in the box: stop when it changes from `OK (fs > 2f)` to `ALIASED`.
+3. Drag Sample rate (Hz) down slowly, watching the end of the line in the box, and stop when it changes from `OK (fs > 2f)` to `ALIASED`.
 
-   You should see it change when the sample rate gets down to 400 Hz. Below that, a slow green sine labelled `apparent` runs through the samples, and in the spectrum of the samples the peak moves left, away from the dashed line, to the frequency that the box gives.
+   You should see it change when the sample rate gets down to 400 Hz. From there on, a green curve labelled `apparent` runs through the samples. It's the sine that the samples seem to trace, at the frequency the box gives, and it gets slower as you go down toward 250 Hz. The peak in the spectrum of the samples, on the right, moves to that frequency too.
 
    Set Sample rate to 250 Hz, and record the frequency that the box gives in the step 3 answer cell. Then answer the question under it in the notebook:
 
-   At what sample rate did the box switch to `ALIASED`, and does that match your prediction? Look at the samples at that rate: why isn't it fast enough?
+   At what sample rate did the box switch to `ALIASED`, and does that match your prediction? Set the sample rate back to that rate and look at the samples. Why isn't it fast enough?
 
    <details>
    <summary>Answer</summary>
 
-   At 400 Hz, which matches the Nyquist criterion: the sample rate has to be more than 2 × 200 = 400 Hz. 400 Hz is two samples per cycle, and here every sample lands where the sine crosses zero, so all the samples are 0 V and the tone disappears.
+   At 400 Hz. That matches the Nyquist criterion, which says the sample rate has to be more than 2 × 200 = 400 Hz. 400 Hz is exactly two samples per cycle, and here every sample lands where the sine crosses zero, so all the samples are 0 V: they've lost the tone's swing completely.
 
    </details>
 
@@ -231,7 +232,7 @@ The worked answers are in the lab folder's `solutions` folder, in [`lab-03-solut
 
 You're done when the check cell prints `Result: PASS` (Part 6, step 2), and none of your written-answer cells in Parts 1 to 4 still says *Write your answer here.*
 
-When you've finished for the day, close VS Code: **File → Exit**, or **Code → Quit Visual Studio Code** on a Mac. To carry on later, open `lab-03.ipynb` as in [Open the notebook](#open-the-notebook), step 1, and click **Run All**: the notebook keeps its outputs, but the kernel starts with nothing in memory.
+When you've finished for the day, close VS Code: **File → Exit**, or **Code → Quit Visual Studio Code** on a Mac. To carry on later, open your workspace in its Dev Container again, open `lab-03.ipynb` as in [Open the notebook](#open-the-notebook), and click **Run All**: the notebook keeps its outputs, but the kernel starts with nothing in memory.
 
 ### Questions
 
