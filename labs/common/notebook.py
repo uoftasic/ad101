@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -137,6 +138,11 @@ def run_copy(path, record_after, answers, timeout=180) -> NotebookRun:
                             resources={"metadata": {"path": str(Path(path).resolve().parent)}})
     client.execute(stderr=subprocess.DEVNULL)
 
+    # A name that a checked cell lists, once that cell has stopped with an
+    # error, maps to its step: a later cell that stops because the name isn't
+    # defined gets an ERROR line that points at that step instead.
+    steps = {cell_id: (where, names) for cell_id, where, names in record_after}
+    unset = {}
     for cell in nb.cells[1:-1]:
         if "ad101_index" not in cell.metadata:
             continue  # a recording cell
@@ -150,11 +156,18 @@ def run_copy(path, record_after, answers, timeout=180) -> NotebookRun:
                 run.failed.add(checked)
             label = cell_label(saved, cell.metadata["ad101_index"])
             label = label[0].upper() + label[1:]
-            if out.ename == "BlankError":
+            missing = re.fullmatch(r"name '(\w+)' is not defined", out.evalue) if out.ename == "NameError" else None
+            if missing and missing.group(1) in unset:
+                run.errors.append(f"{label}: needs the {unset[missing.group(1)]} cell to run without an error first")
+            elif out.ename == "BlankError":
                 # The cell's own output already said what to do about a blank.
                 run.errors.append(f"{label}: {out.evalue.split('  Replace each')[0]}")
             else:
                 run.errors.append(f"{label}: {out.ename}: {out.evalue}")
+        if checked in run.failed:
+            where, names = steps[checked]
+            for name in names:
+                unset.setdefault(name, where)
 
     for out in nb.cells[-1].get("outputs", []):
         text = out.get("text", "")
