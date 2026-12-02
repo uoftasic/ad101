@@ -37,6 +37,13 @@ def _stop(*_args, **_kwargs):
         frame = frame.f_back
     if frame is None:
         raise BlankError("This cell has a blank (___) to fill in.")
+    # A function defined in an earlier cell runs that cell's code, so its
+    # blank is in that cell, not in the cell that called the function.
+    cell, outer = "this cell", frame.f_back
+    while outer is not None:
+        if outer.f_globals is frame.f_globals and outer.f_code.co_filename != frame.f_code.co_filename:
+            cell = f"the cell that defines {frame.f_code.co_name}()"
+        outer = outer.f_back
     # The line that used the blank may not be the blank itself (period_s = ___
     # only fails at the print below it), so name every line that still has one.
     lines = linecache.getlines(frame.f_code.co_filename)
@@ -45,10 +52,10 @@ def _stop(*_args, **_kwargs):
         blanks = [(frame.f_lineno, lines[frame.f_lineno - 1].strip() if lines else "")]
     numbers = [str(n) for n, _ in blanks]
     if len(blanks) == 1:
-        where = f"Line {numbers[0]} of this cell has a blank (___) to fill in:"
+        where = f"Line {numbers[0]} of {cell} has a blank (___) to fill in:"
     else:
         listed = ", ".join(numbers[:-1]) + " and " + numbers[-1]
-        where = f"Lines {listed} of this cell have blanks (___) to fill in. The first is:"
+        where = f"Lines {listed} of {cell} have blanks (___) to fill in. The first is:"
     raise BlankError(where, blanks[0][1])
 
 

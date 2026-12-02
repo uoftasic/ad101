@@ -37,6 +37,7 @@ cd labs/lab-01-signal-explorer
 | `lab-01.ipynb` | The lab: code cells with blanks marked `# TODO`, the explorers, and answer cells |
 | `src/nb_explorers.py` | F1, F2 and F3 for the notebook (ipympl figures with ipywidgets sliders), built from the parts in `labs/common/explorers.py` |
 | `src/blanks.py` | Gives the setup cell the `___` blank from `labs/common/blanks.py`, which stops a cell with a message naming the line still to fill in |
+| `src/kernel_fix.py` | Imported by the Setup cell: applies `labs/common/kernel_fix.py`, which works around a bug in ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0) that can leave a cell running while the kernel sits idle. It does nothing with ipykernel 7.4 or later |
 | `src/check.py` | Lab 01's checks, with their values, tolerances and hints. `labs/common/checker.py` runs a copy of the notebook from the top and checks its code and answers against them |
 | `src/explore.py` | The same explorers in their own windows (Qt); `--headless` exports PNGs |
 | `src/export_figures.py` | Exports F1, F2 and F3 as PNGs; used by `--headless` and `scripts/build_figures.py` |
