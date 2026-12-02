@@ -47,6 +47,8 @@ def _build_f12(fig, *_):
     fc_line_m = ax_mag.axvline(rc_cutoff(R0, C0), color=COLORS["marker"], ls="--", lw=1.2)
     fc_line_p = ax_ph.axvline(rc_cutoff(R0, C0), color=COLORS["marker"], ls="--", lw=1.2)
     ax_mag.axhline(-3, color=COLORS["ref"], ls=":", lw=1.0, alpha=0.8)
+    ax_ph.axhline(-45, color=COLORS["ref"], ls=":", lw=1.0, alpha=0.8)
+    ax_mag.set_xlim(f[0], f[-1])
     # asymptote guide: 0 dB then -20 dB/decade past fc
     ax_mag.set_ylabel("Magnitude (dB)")
     ax_mag.set_title("F12 — Bode explorer (RC low-pass)")
@@ -85,10 +87,7 @@ def _build_f12(fig, *_):
             (update.asym,) = ax_mag.semilogx([], [], color=COLORS["ref"], ls="--", lw=1.0, alpha=0.7)
         f_asym = np.array([fc, f[-1]])
         update.asym.set_data(f_asym, [0.0, -20.0 * np.log10(f_asym[1] / fc)])
-        readout.set_text(
-            f"fc = {fc:.0f} Hz   (= 1/(2πRC))   "
-            f"at fc: |H|=−3 dB, phase=−45°   slope → −20 dB/decade"
-        )
+        readout.set_text(f"fc = {fc:.0f} Hz   (= 1/(2πRC))")
         fig.canvas.draw_idle()
 
     s_r.on_changed(update)
@@ -114,10 +113,10 @@ def _build_f13(fig, *_):
     mag, phase = rc_response(f, R, C, "lowpass")
     ax_bode.semilogx(f, to_db(mag), color=COLORS["signal"], lw=2.0)
     ax_bode.axhline(-3, color=COLORS["ref"], ls=":", alpha=0.7)
-    marker = ax_bode.axvline(fc, color=COLORS["marker"], lw=1.5)
+    marker = ax_bode.axvline(10.0**3.2, color=COLORS["marker"], lw=1.5)
     ax_bode.set_ylabel("Magnitude (dB)")
     ax_bode.set_xlabel("Frequency (Hz)")
-    ax_bode.set_title("F13 — Drag the marker")
+    ax_bode.set_title("F13 — Bode magnitude, with the marker")
     ax_bode.set_ylim(-60, 5)
 
     # Time panel
@@ -126,9 +125,9 @@ def _build_f13(fig, *_):
     (lout,) = ax_t.plot(t * 1e3, sine(t, 0.707, fc, phase_deg=-45), color=COLORS["signal"], lw=1.8, label="output")
     ax_t.set_xlabel("Time (ms)")
     ax_t.set_ylabel("Voltage (V)")
-    ax_t.set_title("Time domain at marker")
+    ax_t.set_title("The sines in and out at the marker")
     ax_t.set_ylim(-1.4, 1.4)
-    ax_t.legend(fontsize=7)
+    ax_t.legend(loc="upper right", fontsize=7, ncols=2)
 
     readout = fig.text(
         0.5,
@@ -142,7 +141,7 @@ def _build_f13(fig, *_):
 
     ax_f = fig.add_axes([0.15, 0.28, 0.70, 0.04])
     # log-valued slider via exponent
-    s_f = Slider(ax_f, "log10(f)", 1.5, 4.5, valinit=np.log10(fc), valstep=0.02)
+    s_f = Slider(ax_f, "log10(f)", 1.5, 4.5, valinit=3.2, valstep=0.02)
 
     def update(_=None):
         f_mark = 10.0 ** s_f.val
@@ -151,15 +150,15 @@ def _build_f13(fig, *_):
         gain, ph = float(m[0]), float(p[0])
         # Show a few periods
         duration = min(0.02, 8.0 / f_mark)
-        tt = time_axis(duration, max(20 * f_mark, 5_000.0))
+        tt = time_axis(duration, max(50 * f_mark, 5_000.0))
         xin = sine(tt, 1.0, f_mark)
         xout = sine(tt, gain, f_mark, phase_deg=ph)
         lin.set_data(tt * 1e3, xin)
         lout.set_data(tt * 1e3, xout)
         ax_t.set_xlim(0, duration * 1e3)
         readout.set_text(
-            f"f = {f_mark:.0f} Hz   |H| = {gain:.3f} ({to_db(np.array([gain]))[0]:.1f} dB)   "
-            f"phase = {ph:.0f}°"
+            f"f = {f_mark:.0f} Hz\n"
+            f"|H| = {gain:.3f} ({to_db(np.array([gain]))[0]:.1f} dB)   phase = {ph:.0f}°"
         )
         fig.canvas.draw_idle()
 
@@ -178,7 +177,7 @@ def _build_f14(fig, *_):
     house_style(ax_t)
     house_style(ax_s)
 
-    fs = 50_000.0
+    fs = 500_000.0  # as in nb_explorers.py: fast enough that the filtered square barely rings
     t = time_axis(0.04, fs)
     f0 = 200.0
     xin = square(t, amplitude=1.0, frequency=f0)
@@ -190,9 +189,9 @@ def _build_f14(fig, *_):
     (lout,) = ax_t.plot(t * 1e3, y0, color=COLORS["signal"], lw=1.8, label="filtered")
     ax_t.set_xlabel("Time (ms)")
     ax_t.set_ylabel("Voltage (V)")
-    ax_t.set_title("F14 — Square wave through RC (edges round off)")
+    ax_t.set_title("F14 — Square wave through RC")
     ax_t.set_ylim(-1.4, 1.4)
-    ax_t.legend(fontsize=7)
+    ax_t.legend(loc="upper right", fontsize=7, ncols=2)
 
     ax_c = fig.add_axes([0.15, 0.28, 0.70, 0.04])
     s_c = Slider(ax_c, "C (nF)", 10.0, 800.0, valinit=C0 * 1e9, valstep=10.0)
@@ -214,11 +213,13 @@ def _build_f14(fig, *_):
         house_style(ax_s)
         ax_s.stem(ns - 0.15, ai, linefmt=COLORS["ref"], markerfmt="o", basefmt=" ", label="in")
         ax_s.stem(ns + 0.15, ao, linefmt=COLORS["signal"], markerfmt="s", basefmt=" ", label="out")
-        ax_s.set_xlabel("Harmonic #")
+        ax_s.set_xticks(ns)
+        ax_s.set_xlabel("Harmonic number")
+        ax_s.set_ylabel("Amplitude (V)")
         ax_s.set_title("Harmonics")
         ax_s.set_ylim(0, 1.4)
         ax_s.legend(fontsize=7)
-        readout.set_text(f"fc = {fc:.0f} Hz   (high harmonics attenuated → rounded edges)")
+        readout.set_text(f"fc = {fc:.0f} Hz")
         fig.canvas.draw_idle()
 
     s_c.on_changed(update)
@@ -249,11 +250,12 @@ def _build_f15(fig, *_):
         fc = rc_cutoff(R, C)
         ax.axvline(fc, color=COLORS["marker"], ls="--", lw=1.2, label=f"fc={fc:.0f} Hz")
         ax.axhline(-3, color=COLORS["ref"], ls=":", alpha=0.7)
+        ax.set_xlim(f[0], f[-1])
         ax.set_ylim(-60, 5)
         ax.set_xlabel("Frequency (Hz)")
         ax.set_ylabel("Magnitude (dB)")
         ax.set_title("F15 — Filter-type comparison")
-        ax.legend(fontsize=8, loc="lower left")
+        ax.legend(fontsize=8, loc="lower center")
         fig.canvas.draw_idle()
 
     ax_r = fig.add_axes([0.15, 0.18, 0.70, 0.03])
