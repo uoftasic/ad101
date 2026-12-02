@@ -98,7 +98,7 @@ Start from a copy of Lab 01's notebook and replace its content. In order, it has
 
    import sys
    sys.path.insert(0, "src")       # the lab's explorer code is in src/
-   import kernel_fix               # keeps Run All from stopping on a cell (src/kernel_fix.py)
+   import kernel_fix               # works around a kernel bug that can hang a cell (src/kernel_fix.py)
    from nb_explorers import sine_explorer, signal_zoo, two_signal_comparator
    from blanks import ___          # lets a cell with an unfilled blank stop with a clear message
    ```
