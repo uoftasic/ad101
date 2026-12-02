@@ -34,9 +34,9 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
 
    You should see **Dev Container: UofT ASIC Workbench** in the bottom-left corner of the window.
 
-2. In the Explorer on the left, open the `modules` folder, and choose **Terminal → New Terminal**.
+2. In the Explorer on the left, open the `modules` folder.
 
-   If `modules` has no `ad101` folder, add AD101:
+   If it has no `ad101` folder, choose **Terminal → New Terminal** and add AD101:
 
    ```bash
    mod add ad101
@@ -44,16 +44,16 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
 
    This clones github.com/uoftasic/ad101 into `modules/ad101`. You should see `cwd: /foss/designs/modules/ad101` as the last line, and `ad101` under `modules` in the Explorer.
 
-   If `modules` already has an `ad101` folder, you added AD101 earlier, and your copy may be older than these labs. Bring it up to date:
+   If it already has an `ad101` folder, you added AD101 earlier, and your copy may be older than these labs. Bring it up to date in a terminal (**Terminal → New Terminal**):
 
    ```bash
    mod ad101
    git pull
    ```
 
-   You should see `Already up to date.`, or `Updating` and `Fast-forward` followed by a list of the files that changed. If `git pull` stops with `error: Your local changes to the following files would be overwritten by merge:`, the files it lists are ones you changed, such as `labs/lab-05-signal-workshop/src/workshop.py` from an earlier version of Lab 05. Copy each one somewhere else if you want to keep it, put the original back with `git checkout --` followed by the path that `git pull` printed, and run `git pull` again.
+   `mod ad101` takes the terminal to the course's folder, `modules/ad101`, and `git pull` brings in the newest version of the course. You should see `Already up to date.`, or `Updating` and `Fast-forward` followed by a list of the files that changed. If `git pull` stops with `error: Your local changes to the following files would be overwritten by merge:`, the files it lists are ones you changed, such as `labs/lab-05-signal-workshop/src/workshop.py` from an earlier version of Lab 05. Copy each one somewhere else if you want to keep it, put the original back with `git checkout --` followed by the path that `git pull` printed, and run `git pull` again.
 
-3. Check the Python environment, including the numpy and matplotlib versions. In a VS Code terminal (**Terminal → New Terminal** if none is open), run:
+3. Check the Python environment, including the numpy and matplotlib versions. In a VS Code terminal (**Terminal → New Terminal** if none is open), go to the course's folder with `mod ad101`, and run `check_env.py`:
 
    ```bash
    mod ad101
@@ -94,7 +94,7 @@ What does the pair of arrays from [What is a signal?](../guide/what-is-a-signal.
 
 2. The step 2 cell is the pair of arrays from [What is a signal?](../guide/what-is-a-signal.md), plus four lines that plot them. Fill in the blank in the `t` line: the time from one sample to the next, in seconds, at 10,000 samples per second. Then run the cell.
 
-   You should see a plot under the cell, with "Figure 1" above it. If you run the cell before you fill in the blank, it stops with a `BlankError` instead; fill in the blank and run it again.
+   You should see a plot under the cell. If you run the cell before you fill in the blank, it stops with a `BlankError` instead; fill in the blank and run it again.
 
 3. Measure the signal on the plot. Every plot in the notebook has the same tools:
 
@@ -164,6 +164,8 @@ How do square, triangle, pulse and noise differ from a sine, and what does the d
 
    ![F2](../assets/img/f02-signal-zoo.png)
 
+   The figure above shows all five shapes at once. The explorer shows one shape at a time, with the list of shapes and the sliders.
+
    You should see the five shapes (sine, square, triangle, pulse and noise) listed to the left of the plot, and two sliders under it: Duty, which starts at 0.25, and Amplitude.
 
 2. Click through the five shapes. Then pick pulse, leave Duty at 0.25, and measure one pulse on the plot: how long it stays high, and the time from the start of one pulse to the start of the next. Record both in the answer cell, and sweep the Duty slider to compare 0.25 with 0.5. In the cell below, write which shape never repeats, what fraction of each period the pulse is on, and how that fraction compares with the Duty slider.
@@ -182,6 +184,8 @@ How long is a phase difference in milliseconds, and what does it do to the sum o
 
    ![F3](../assets/img/f03-two-signal.png)
 
+   The figure above shows F3 at 90°, without its box of readouts or its sliders.
+
    You should see three traces, signal A in blue, signal B in red and their sum A+B in green, with a legend in the top-right corner and a box of readouts in the top-left. Under the plot are two sliders, Phase Δ (°) and Freq (Hz).
 
    The explorer starts at Phase Δ = 60° and 100 Hz. The Phase Δ slider sets the phase difference $\phi$ between the two signals, which the readout labels Δφ. Signal A is $\sin(2\pi f t)$ and signal B is $\sin(2\pi f t + \phi)$, so B is offset from A in time by $t_{\mathrm{delay}} = \frac{\phi}{360^\circ}\,T$. With a positive $\phi$, B runs ahead of A by $t_{\mathrm{delay}}$, and the box shows that time as `delay`.
@@ -192,7 +196,7 @@ How long is a phase difference in milliseconds, and what does it do to the sum o
 
 4. Sweep Phase Δ from 0° to 180° and watch the green sum A+B. Record how high the sum reaches at 0° and at 180°, and write down what happens to the sum in between.
 
-5. In the step 5 cell you plot the two signals and their sum yourself, as two voices. Fill in its two blanks: the phase in radians, because `np.sin` works in radians, and the delay from the formula in step 2. Then run it.
+5. In the step 5 cell you plot the two signals and their sum yourself, as two voices. Fill in its two blanks: the phase in radians, because `np.sin` works in radians, and the delay, from the formula you used in step 2. Then run it.
 
    You should see a line starting `delay =` printed under the cell, and a plot of voice A, voice B and A + B.
 
@@ -221,7 +225,7 @@ Do your code and your measurements give the results the lab's own code does?
 
    It checks each code cell you filled in by what that code produces, so any code that gives the right result passes, and it compares each measurement with what the lab's code computes. A reading off a plot passes if it's within 5%, or within 0.15 ms or 0.05 V if that's more, because that's about as close as you can read a plot by eye. A number read off the box has to match it to within its last printed digit. Predictions only have to be filled in, except the Part 3, step 5 ones, which have to match the formulas to within about 1%.
 
-   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error in the checker's run, the report starts with an `ERROR` line that names the cell, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`.
+   You should see two lines about the run, then one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error in the checker's run, an `ERROR` line that names the cell comes before the check lines, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`. If any of your written-answer cells still says *Write your answer here.*, a line just before the result says how many.
 
    If the notebook was already open when VS Code started, the output is in a box with its own scroll bar, scrolled to the end, so scroll up in the box to see the first lines.
 

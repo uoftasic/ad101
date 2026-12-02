@@ -17,7 +17,7 @@ Only the **odd harmonics** ($n = 1, 3, 5, \ldots$) appear, and their amplitudes 
 
 The more terms you add, the closer the sum gets to a perfect square, but near each edge it overshoots and wiggles. This overshoot is called **Gibbs ringing**, and adding more harmonics won't make it go away, because it's a mathematical consequence of approximating a sharp edge with a finite number of sines. You'll see the same shape on an oscilloscope trace of a real digital clock.
 
-![F4 / F5 — Harmonic builder](../assets/img/f04-f05-harmonic-builder.png)
+![F4 / F5 — Fourier assembler](../assets/img/f04-f05-harmonic-builder.png)
 
 ## The frequency domain
 
@@ -25,7 +25,7 @@ Since any (nice) signal can be written as a sum of sines, the list of those sine
 
 The natural way to draw the recipe is a **stem plot**, which has a stick at each harmonic whose height is that harmonic's amplitude. It's the same idea as the bar display on an equalizer, applied to a single note instead of a whole song. In the figure above, F5 (right) is the stem plot of the waveform in F4 (left).
 
-In [Lab 02](../labs/lab-02-harmonic-builder-overview.md), Part 2 you'll switch harmonics on and off in the F4/F5 explorer, and then add them up yourself with a loop in the notebook.
+In [Lab 02](../labs/lab-02-harmonic-builder-overview.md), Part 2 you'll switch harmonics on and off in the F4/F5 explorer, and then finish a loop in the notebook that adds them up.
 
 ## Why an engineer cares
 

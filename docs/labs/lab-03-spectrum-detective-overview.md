@@ -29,7 +29,7 @@ How does the same signal look in time and in frequency?
 
 1. The step 2 cell builds a two-note chord, A4 at 440 Hz and E5 at 659 Hz, and plots it in time and in frequency. E5 has half A4's amplitude. Before you run it, use the dB table in [Reading plots](../reference/reading-plots.md) to predict how many dB below the A4 peak the E5 peak will sit. Record your prediction in the Part 1, step 1 answer cell, and run that cell.
 
-2. Fill in the two blanks in the step 2 cell. In the `spectrum` line, take the FFT of `v - v.mean()` with `np.fft.rfft()`; `v.mean()` is the average of `v`, so subtracting it removes any DC offset first. In the `spectrum_db` line, convert `spectrum` to dB, which is 20 times its log10 (`np.log10()`). Then run the cell.
+2. Fill in the two blanks in the step 2 cell. In the `spectrum` line, take the FFT of `v - v.mean()` with `np.fft.rfft()`, inside the `np.abs()` that's already there; `v.mean()` is the average of `v`, so subtracting it removes any DC offset first. In the `spectrum_db` line, convert `spectrum` to dB, which is 20 times its log10 (`np.log10()`). Then run the cell.
 
    You should see two plots under the cell: a dense wiggle in the time plot, in which you can't pick out the two notes, and two clear peaks in the frequency plot, A4 at 440 Hz and E5 near 659 Hz. The dB values come from raw FFT magnitudes, so the peaks sit far above 0 dB, and their heights only mean something compared with each other.
 
@@ -104,6 +104,8 @@ How big are the harmonics that clipping adds to a sine, compared with the sine i
 
    ![F9](../assets/img/f09-thd.png)
 
+   The figure above shows F9 at three gains at once, 1, 3 and 6, with the harmonics under each. The notebook shows one gain at a time, with the harmonics to the right.
+
    You should see a sine clipped by $\tanh$ against time, over the unclipped input in gray, with the THD in a box in the top-left corner. To the right are stems for harmonics 1 to 8, and under the plot is a Gain (into tanh) slider, which starts at 1.5. F9 clips a 100 Hz sine, and works out the THD from harmonics 2 to 7.
 
 2. Drag Gain (into tanh) down to 0.5, then up to 8.0, and watch the waveform, the harmonic stems and the THD. $\tanh$ is the smooth clipping curve from [Distortion and THD](../guide/distortion-and-thd.md), and more gain drives the sine further into it.
@@ -148,6 +150,8 @@ How slowly can you sample a tone before it shows up at the wrong frequency, and 
 
    ![F11](../assets/img/f11-aliasing.png)
 
+   The figure above shows the samples at three rates at once, 1000, 500 and 250 Hz. The notebook shows one rate at a time, with the spectrum of the samples beside it.
+
    You should see a 200 Hz tone in gray, the samples taken of it in blue, and the spectrum of the samples to the right. Under the plots is a box of readouts, and under that a Sample rate (Hz) slider. The sample rate starts at 1000 Hz, so the box ends in `OK (fs > 2f)`. The `Nyquist` value in the box is half the sample rate.
 
 2. Before you move anything, work out how fast you have to sample a 200 Hz tone so that it doesn't alias: the sample rate you have to be above. Record it in the step 2 answer cell.
@@ -173,7 +177,7 @@ How slowly can you sample a tone before it shows up at the wrong frequency, and 
 
 4. At 250 Hz, F11 showed the 200 Hz tone as 50 Hz, which is 250 − 200. That's a general rule: a tone between half the sample rate and the sample rate shows up at the sample rate minus the tone's frequency. The step 4 cell samples a 900 Hz tone twice, at 5000 Hz and at 1000 Hz. Use the rule to predict the frequency that the 1000 Hz samples will seem to have, and record it in the answer cell above the step 4 cell.
 
-   Then fill in the cell's blank, `seems_Hz`, with the same rule, written with `fs` and `true_freq`. Run the cell.
+   Then fill in the cell's blank, `seems_Hz`, with the same rule, written with `fs` and `true_freq`. The cell works it out only for the 1000 Hz samples, the ones that are too slow. Run the cell.
 
    You should see a plot of the two sets of samples. The 5000 Hz points trace a recognizable 900 Hz wiggle, while the 1000 Hz points join into a slow wave, like the backwards-spinning wheel in [Sampling fast enough](../guide/sampling-fast-enough.md). The legend reads `fs = 5000 Hz: fast enough` and `fs = 1000 Hz: too slow, looks like 100 Hz`.
 
@@ -186,6 +190,8 @@ What happens to a peak when the window doesn't hold a whole number of cycles, an
 1. Run the Part 5 cell `leakage_explorer()` to open the leakage explorer F10.
 
    ![F10](../assets/img/f10-leakage.png)
+
+   The figure above shows 5.0 and 5.3 cycles side by side, without a Hann window. The notebook shows one setting at a time.
 
    You should see the spectrum of a 200 Hz tone in dB, with a dashed line at 200 Hz, and under the plot a Cycles in window slider, which starts at 5.0, and a Hann window box.
 
@@ -225,7 +231,7 @@ Do your code and your measurements give the results the lab's own code does?
    - Your predictions (Part 1, step 1; Part 3, step 3; Part 4, steps 2 and 4) only have to be filled in: any number counts.
    - Nothing in Part 5 is checked.
 
-   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error in the checker's run, the report starts with an `ERROR` line that names the cell, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`.
+   You should see two lines about the run, then one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error in the checker's run, an `ERROR` line that names the cell comes before the check lines, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`. If any of your written-answer cells in Parts 1 to 4 still says *Write your answer here.*, a line just before the result says how many.
 
    ![The checker's output in VS Code](../assets/img/vscode-lab-03-checker.png){fig-alt="The check cell, !python3 src/check.py, in VS Code after Restart and Run All, with its whole output under it: two lines about the run, a PASS line for each check from Part 1, step 1 to Part 4, step 5, and the last line, Result: PASS (16 passed, 0 failed, 0 still empty)."}
 

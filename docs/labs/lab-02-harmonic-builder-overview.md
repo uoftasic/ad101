@@ -45,7 +45,7 @@ What does the sum of three notes look like in time?
    added 392.0 Hz: the sum now reaches 2.90 V
    ```
 
-   Under them is a plot of the three notes in color and their sum, the chord, in black. From the black trace alone you couldn't tell by eye that it's made of three sines, and Movement III gives you a tool that can. If every line printed says about 1.00 V, `chord` holds only the latest note: add `note` to what `chord` already holds.
+   Under them is a plot of the three notes in color and their sum, the chord, in black, over 20 ms. From the black trace alone you couldn't tell by eye that it's made of three sines, and Movement III gives you a tool that can. If every line printed says about 1.00 V, `chord` holds only the latest note: add `note` to what `chord` already holds.
 
    In the cell under the plot, write whether the sum reached your prediction.
 
@@ -187,7 +187,7 @@ The worked answers are in the lab folder's `solutions` folder, in [`lab-02-solut
 
 You're done when the check cell prints `Result: PASS` (Part 4, step 2), and none of your written-answer cells still says *Write your answer here.*
 
-When you've finished for the day, close VS Code. To carry on later, open your workspace in its Dev Container again, open `lab-02.ipynb` as in step 1 of Open the notebook, and click **Run All**: the notebook keeps its outputs, but the kernel starts with nothing in memory.
+When you've finished for the day, close VS Code: **File → Exit**, or **Code → Quit Visual Studio Code** on a Mac. To carry on later, open your workspace in its Dev Container again, open `lab-02.ipynb` as in [Open the notebook](#open-the-notebook), and click **Run All**: the notebook keeps its outputs, but the kernel starts with nothing in memory.
 
 ### Questions
 

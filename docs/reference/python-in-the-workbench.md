@@ -38,7 +38,6 @@ The last cell of every notebook, `!python3 src/check.py`, runs the lab's checker
 | `BlankError: Line 5 of this cell has a blank (___) to fill in:` | Fill in the blank on the line that the message names, and run the cell again |
 | `NameError: name '…' is not defined` | A cell that this one needs hasn't run since the kernel started. Click **Restart**, then **Run All**, or run the setup cell and then the cells above this one |
 | The checker's report has `ERROR` lines | Fix the cell named in the first one, and run the check cell again. A later line such as `needs the Part 1, step 1 cell to run without an error first` goes away with it |
-| The check cell's output is in a box with its own scroll bar | The box is scrolled to the end. Scroll up in it to see the first lines |
 
 For anything else about VS Code, Docker or `mod`, see IC101's [Troubleshooting](https://uoftasic.com/ic101/reference/troubleshooting.html) page.
 

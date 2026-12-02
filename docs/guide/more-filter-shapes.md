@@ -14,7 +14,7 @@ All three curves in F15 are built around the same $f_c$, and which side of $f_c$
 
 The band-pass curves in this course come from the textbook second-order formula, which has a quality factor $Q$ that sets how narrow the peak is: the higher the $Q$, the narrower the peak. F15 uses $Q = 1$, and the Part 4, step 4 cell of the Lab 04 notebook uses $Q = 2$. You can build a band-pass from R and C alone by following an RC high-pass with an RC low-pass, but with equal parts in both sections its $Q$ is only 1/3 and its peak sits 9.5 dB down, and no choice of R and C gets $Q$ up to 0.5. A band-pass with $Q = 1$ needs an inductor or an amplifier as well.
 
-In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 4, you'll overlay the three shapes on the F15 explorer, and then write their formulas in a code cell that plots them.
+In [Lab 04](../labs/lab-04-rc-bode-overview.md), Part 4, you'll overlay the three shapes on the F15 explorer, and then finish a code cell that plots them from their formulas.
 
 ## The three plots
 

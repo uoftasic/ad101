@@ -44,7 +44,7 @@ How do you turn three notes into one harmonic-rich chord, and plot it?
 
    You should see `chord has 50000 samples, from -1.17 V to 1.17 V` under the cell.
 
-2. Fill in the two blanks in the step 2 cell: in `plot_waveform()`, the times in `t` in milliseconds, and under it, how many samples 20 ms holds at `fs` samples per second. A slice such as `t[:n_20ms]` needs a whole number of the type `int`, and multiplying by a decimal such as 0.02 gives a `float` even when it comes out whole, so wrap your expression in `int()`. Then run the cell.
+2. Fill in the two blanks in the step 2 cell: in `plot_waveform()`, the times in `t` in milliseconds, and under it, how many samples 20 ms holds at `fs` samples per second. A slice such as `t[:n_20ms]`, which is the first `n_20ms` values of `t`, needs a whole number of the type `int`, and multiplying by a decimal such as 0.02 gives a `float` even when it comes out whole, so wrap your expression in `int()`. Then run the cell.
 
    You should see a plot of the first 20 ms of the chord, a wiggle that never settles into a clean sine, because each note brings five harmonics. Under it, the cell prints `The line runs from x = 0.00 to 19.95, and from y = -1.10 to 1.16`. The cell's last lines read the data back from the plot, so x is the times your function plotted, in ms.
 

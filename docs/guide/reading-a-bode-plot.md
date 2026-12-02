@@ -15,7 +15,7 @@ A Bode plot shows what a filter does to every frequency, so it works as the filt
 
 A Bode plot is a summary of many tests, each done at one frequency. Pick a frequency on the curve and drive the filter with a sine at that frequency. What comes out is still a sine at the same frequency, but it's **smaller**, which is the gain, and **later**, which is the phase. A network analyzer draws the two curves by doing exactly this, one sweep point at a time.
 
-![F13 — Bode linked to time](../assets/img/f13-bode-time.png)
+![F13 — Marker explorer](../assets/img/f13-bode-time.png)
 
 Take three points on the RC low-pass curve:
 

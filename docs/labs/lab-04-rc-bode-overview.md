@@ -109,11 +109,11 @@ What does a low-pass do to a square wave, and which harmonics go first?
 
    You should see a 200 Hz square wave (gray) on the left, going through an RC low-pass with R = 1 kΩ, and the filtered output (blue). The box in the top-left corner of the left-hand plot reads `fc = 796 Hz`. The stem plot on the right compares harmonics 1, 3, 5, 7 and 9 of the input (gray, round markers) and of the output (blue, square markers). Under the plots is one slider, C (nF), at 200.
 
-2. Set C to 50 first, where every blue stem is nearly as tall as its gray one. Then raise C, which lowers $f_c$, and compare the input and the output on both plots.
+2. Set C to 50 first, where every blue stem is nearly as tall as its gray one. C moves in steps of 10 nF. Then raise C, which lowers $f_c$, and compare the input and the output on both plots.
 
    You should see the edges of the output round off, and the blue stems for the high harmonics, 5, 7 and 9, lose a bigger share of their height than the stems for 1 and 3.
 
-3. Next you'll set C to 800 nF, the right-hand end of the slider, which puts $f_c$ at 199 Hz, almost on the square's 200 Hz fundamental (harmonic 1). Use $\lvert H(f)\rvert$ to predict what fraction of harmonic 1 (200 Hz) and of harmonic 3 (600 Hz) gets through, and record both in the step 3 answer cell. Then set C to 800, and record the heights of the gray and the blue stems for harmonics 1 and 3 in the next answer cell. C moves in steps of 10 nF.
+3. Next you'll set C to 800 nF, the right-hand end of the slider, which puts $f_c$ at 199 Hz, almost on the square's 200 Hz fundamental (harmonic 1). Use $\lvert H(f)\rvert$ to predict what fraction of harmonic 1 (200 Hz) and of harmonic 3 (600 Hz) gets through, and record both in the step 3 answer cell. Then set C to 800, and record the heights of the gray and the blue stems for harmonics 1 and 3 in the next answer cell.
 
    In the written-answer cell under the question, work out the ratio out / in for each harmonic from your readings, and compare them with your predictions.
 
@@ -180,7 +180,7 @@ Do your code and your measurements give the results the lab's own code does?
 
    Predictions only have to be filled in, except the one in Part 1, step 6, which has to be within 1% of the cutoff that the formula gives for your R and C, or within 1 Hz if that's more.
 
-   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`, or that `R` and `C` in the Part 1, step 5 cell are still 1 kΩ and 100 nF. If a cell stopped with an error in the checker's run, the report starts with an `ERROR` line that names the cell, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`. If any written-answer cell still says *Write your answer here.*, a line just above `Result:` says how many.
+   You should see two lines about the run, then one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`, or that `R` and `C` in the Part 1, step 5 cell are still 1 kΩ and 100 nF. If a cell stopped with an error in the checker's run, an `ERROR` line that names the cell comes before the check lines, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`. If any written-answer cell still says *Write your answer here.*, a line just above `Result:` says how many.
 
    If the notebook was already open when VS Code started, the output is in a box with its own scroll bar, scrolled to the end, so scroll up in the box to see the first lines.
 
