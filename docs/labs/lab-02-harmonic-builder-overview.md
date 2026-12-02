@@ -1,6 +1,6 @@
 # Lab 02: Harmonic builder
 
-You'll add sines together into a chord, build a square wave out of odd harmonics while its spectrum updates beside it, and watch the duty cycle of a pulse train switch even harmonics on and off. You'll work in the Lab 02 notebook in VS Code, where you'll write your first loops that add signals up, and work out harmonic amplitudes and frequencies before the code shows them.
+You'll add sines together into a chord, build a square wave out of odd harmonics while its spectrum updates beside it, and watch the duty cycle of a pulse train switch even harmonics on and off. In the Lab 02 notebook in VS Code, you'll write your first loops, which add signals up, and you'll work out harmonic amplitudes and frequencies before you run the code that prints and plots them.
 
 Lab package: [`labs/lab-02-harmonic-builder/`](https://github.com/uoftasic/ad101/tree/main/labs/lab-02-harmonic-builder)
 
@@ -28,7 +28,7 @@ What does the sum of three notes look like in time?
 
 1. Each note in this part is a sine with an amplitude of 1 V. In the Part 1, step 1 answer cell, predict the highest voltage that the sum of three of them could reach, and run the cell.
 
-2. The step 2 cell builds the C-major chord from [Adding signals](../guide/adding-signals.md): C4, E4 and G4, at 261.6, 329.6 and 392.0 Hz. In this cell you write Python of your own for the first time, so here is what its new lines do:
+2. The step 2 cell builds the C-major chord from [Adding signals](../guide/adding-signals.md): C4, E4 and G4, at 261.6, 329.6 and 392.0 Hz. This is the first cell where you write Python of your own, and three of its lines are new:
 
    - `notes_Hz = [261.6, 329.6, 392.0]` makes a list: several values, in order, in square brackets.
    - `chord = np.zeros_like(t)` makes an array with a 0 for each time in `t`, for the loop to add the notes to.
@@ -78,7 +78,7 @@ Which sines, at which amplitudes, add up to a square wave?
 
 1. Run the Part 2 cell, `fourier_assembler()`, to open the Fourier assembler. F4, on the left, plots the sum of the harmonics you tick over a gray ideal square wave, and F5, on the right, is the spectrum of that sum.
 
-   ![F4/F5 in VS Code](../assets/img/vscode-lab-02-fourier-assembler.png){fig-alt="PENDING"}
+   ![F4/F5 in VS Code](../assets/img/vscode-lab-02-fourier-assembler.png){fig-alt="VS Code with lab-02.ipynb open. Under the fourier_assembler() cell is a plot with two panels. On the left, F4 — Fourier assembler: a blue sum against time from 0 to 50 ms that follows a gray ideal square wave between −1 and 1 V, with ringing next to each edge, and a column of plot buttons on its left. On the right, F5 — Spectrum: five purple stems at harmonics 1, 3, 5, 7 and 9, falling from 1.28 to 0.14, with their tips on a dashed orange 4/(nπ) curve. Under the plot are five rows, each with a ticked box and a slider: n=1 and A1 at 1.28, n=3 and A3 at 0.42, n=5 and A5 at 0.26, n=7 and A7 at 0.18, and n=9 and A9 at 0.14."}
 
    You should see five rows under the plot, one for each odd harmonic from n=1 to n=9, each with a tick box and an amplitude slider, A1 to A9. All five start ticked, with each A set to $4/(n\pi)$ rounded to the slider's steps of 0.02, which is why A1 reads 1.28. F5 has a stem for each ticked harmonic, as tall as its A slider, and a dashed orange curve of $4/(n\pi)$.
 
@@ -176,7 +176,7 @@ Do your code and your measurements give the results the lab's own code does?
 
    You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer still holds `None`. If a cell stopped with an error, the report starts with an `ERROR` line that names the cell, and then the result is `FAIL` whatever the other lines say. The result is `PASS` only when there are no `ERROR` lines and every check line is `PASS`.
 
-   ![The checker's output in VS Code](../assets/img/vscode-lab-02-checker.png){fig-alt="PENDING"}
+   ![The checker's output in VS Code](../assets/img/vscode-lab-02-checker.png){fig-alt="The check cell, !python3 src/check.py, in VS Code after Restart and Run All, with its whole output under it: two lines about the run, a PASS line for each of the ten checks from Part 1, step 1 to Part 3, step 3, and the last line, Result: PASS (10 passed, 0 failed, 0 still empty)."}
 
 3. For each `FAIL`, the message says where to look again. If the same answer fails a second time, the message adds a hint. Fix the answer and run the check cell again.
 

@@ -256,4 +256,4 @@ CHECKS = [
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(CHECKS, LAB, "lab-02.ipynb", title="Lab 02", seconds=15))
+    raise SystemExit(main(CHECKS, LAB, "lab-02.ipynb", title="Lab 02", seconds=10))
