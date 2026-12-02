@@ -1,6 +1,6 @@
 # Lab 03: Spectrum detective
 
-You'll work through the Lab 03 notebook in VS Code. You'll compute your first FFT and match test signals to their spectra, find a tone hidden under noise, watch clipping create harmonics and measure the THD, and make a tone lie about its frequency by sampling it too slowly. Before the code prints a number, you'll predict it, and at the end the lab's checker checks your code and your readings.
+You'll work through the Lab 03 notebook in VS Code. In it you'll compute your first FFT and match test signals to their spectra, find a tone hidden under noise, watch clipping create harmonics and measure the THD, and sample a tone too slowly, so that it shows up at the wrong frequency. Along the way you'll predict numbers before the code prints them, and at the end you'll check your code and your readings with the lab's checker.
 
 Lab package: [`labs/lab-03-spectrum-detective/`](https://github.com/uoftasic/ad101/tree/main/labs/lab-03-spectrum-detective)
 
@@ -31,7 +31,7 @@ How does the same signal look in time and in frequency?
 
 2. Fill in the two blanks in the step 2 cell. In the `spectrum` line, take the FFT of `v - v.mean()` with `np.fft.rfft()`; `v.mean()` is the average of `v`, so subtracting it removes any DC offset first. In the `spectrum_db` line, convert `spectrum` to dB, which is 20 times its log10 (`np.log10()`). Then run the cell.
 
-   You should see two plots under the cell: a tangle of two overlapping wiggles in the time plot, and two clear peaks in the frequency plot, A4 at 440 Hz and E5 near 659 Hz. The dB values are raw FFT magnitudes, so the peaks sit far above 0 dB, and only the gap between them means anything.
+   You should see two plots under the cell: a dense wiggle in the time plot, in which you can't pick out the two notes, and two clear peaks in the frequency plot, A4 at 440 Hz and E5 near 659 Hz. The dB values come from raw FFT magnitudes, so the peaks sit far above 0 dB, and their heights only mean something compared with each other.
 
 3. Measure how high each peak reaches. Zoom in on the tip of the A4 peak with the square button, as in [Lab 01, Part 2, step 3](../labs/lab-01-signal-explorer-overview.md#part-2-plot-your-first-signal), then put the pointer on the tip and read y from the `(x, y) =` readout under the plot. Click the house button to go back to the whole plot, and do the same for the E5 peak. Record both heights in the step 3 answer cell, in dB, and answer the question under it in the notebook:
 
@@ -48,17 +48,17 @@ How does the same signal look in time and in frequency?
 
    ![F7 in VS Code](../assets/img/vscode-lab-03-twin-panel.png){fig-alt="TO BE WRITTEN FROM THE SCREENSHOT"}
 
-   You should see a signal plotted against time, with its spectrum in dB under it. To the left of the plots are the five signals, pure tone, two tones, tone + noise, AM and square, and two boxes, dB scale (ticked) and log freq. It starts on pure tone.
+   You should see a signal plotted against time, with its spectrum in dB under it. To the left of the plots are the five signals (pure tone, two tones, tone + noise, AM and square) and two boxes, dB scale and log freq. It starts on pure tone, with dB scale ticked.
 
 5. Click through the five signals. AM (amplitude modulation) is a 500 Hz tone, called the carrier, whose loudness wobbles up and down at 40 Hz. Then switch the dB scale and log freq boxes on and off.
 
-   You should see one spike for the pure tone, two spikes for two tones, a carrier with a smaller peak on each side for AM, and a comb of odd harmonics for the square. With dB on, you can also see small peaks that the linear scale hides.
+   You should see one spike for the pure tone, two spikes for two tones, a spike standing above a noise floor for tone + noise, a carrier with a smaller peak on each side for AM, and a comb of odd harmonics for the square.
 
    Then pick AM, with dB scale ticked and log freq not, and measure the frequencies of the two smaller peaks either side of the carrier: zoom in around 500 Hz and read x at each tip. Record both in the step 5 answer cell. In the cell under it, write what the dB scale shows that the linear scale hides.
 
 ## Part 2: Find the hidden tone (F8)
 
-Can you find a tone you can't see in the time plot?
+How can you find a tone you can't see in the time plot?
 
 1. Run the Part 2 cell `hidden_tone_hunt()` to open the hidden-tone hunt F8. Its signal holds a quiet tone under much louder noise.
 
@@ -73,7 +73,7 @@ Can you find a tone you can't see in the time plot?
    <details>
    <summary>Answer</summary>
 
-   In the time plot, the noise is bigger than the tone almost all the time. At the starting Noise amp of 1.2, most of the noise lies within ±1.2 V, and the tone swings only ±0.15 V, so the tone is lost in it. The FFT sorts the signal by frequency. All of the tone's energy goes to one frequency, so it makes one tall peak, while the noise's energy is spread over all 500 or so frequencies that the FFT reports, so each of them gets only a little. The tone's peak stands above that noise floor.
+   In the time plot, the noise is bigger than the tone most of the time. At the starting Noise amp of 1.2, most of the noise lies within ±1.2 V, and the tone swings only ±0.15 V, so the tone is lost in it. The FFT sorts the signal by frequency. The tone's energy goes to the few frequencies around its own, so it makes one narrow peak, while the noise's energy is spread over all 500 or so frequencies that the FFT reports, so each of them gets only a little. The tone's peak stands above that noise floor.
 
    </details>
 
@@ -90,13 +90,13 @@ Can you find a tone you can't see in the time plot?
    <details>
    <summary>Answer</summary>
 
-   The FFT of a recording T seconds long has a value every 1/T Hz: every 10 Hz for 0.1 s, and every 1 Hz for 1 s, as the printout says. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. With 1 s, they're 1 Hz apart, and the peak lands within half a hertz of it. That's why the checker accepts your F8 reading within 5 Hz.
+   The FFT of a recording T seconds long has a value every 1/T Hz: every 10 Hz for 0.1 s, and every 1 Hz for 1 s, as the printout says. A tone shows up at the value nearest its frequency. With 0.1 s, the values are 10 Hz apart, so the nearest one can be up to 5 Hz from the tone. That's why the checker accepts your F8 reading within 5 Hz. With 1 s, they're 1 Hz apart, so the peak moves to within half a hertz of the tone.
 
    </details>
 
 ## Part 3: Distortion and THD (F9)
 
-How much new energy does clipping put into the harmonics?
+How big are the harmonics that clipping adds to a sine, compared with the sine itself?
 
 1. Run the Part 3 cell `distortion_meter()` to open the distortion meter F9.
 
@@ -104,9 +104,9 @@ How much new energy does clipping put into the harmonics?
 
    You should see a sine clipped by $\tanh$ against time, over the unclipped input in gray, with the THD in a box in the top-left corner. To the right are stems for harmonics 1 to 8, and under the plot is a Gain (into tanh) slider, which starts at 1.5.
 
-2. Raise Gain (into tanh), and watch the waveform, the harmonic stems and the THD. $\tanh$ is the smooth clipping curve from [Distortion and THD](../guide/distortion-and-thd.md), and more gain drives the sine further into it.
+2. Drag Gain (into tanh) down to 0.5, then up to 8.0, and watch the waveform, the harmonic stems and the THD. $\tanh$ is the smooth clipping curve from [Distortion and THD](../guide/distortion-and-thd.md), and more gain drives the sine further into it.
 
-   You should see the clipping flatten the peaks of the sine, the odd harmonics grow, and the THD climb from about 2% at the lowest gain (0.5) to about 35% at gain 6.
+   You should see the clipping flatten the peaks of the sine, the odd harmonics grow, and the THD climb from about 2% at 0.5 to more than 35% at 8.0.
 
    Set Gain to 1.0, read the THD from the box, record it in the step 2 answer cell, and answer the question under it:
 
@@ -129,7 +129,7 @@ How much new energy does clipping put into the harmonics?
    gain = 8.0   THD =  36.0%
    ```
 
-   Set F9's Gain to 8.0. It reads a little more than the cell's THD at gain 8. Why?
+   Set F9's Gain to 8.0. F9 then reads a little more than the cell's THD at gain 8. Why?
 
    <details>
    <summary>Answer</summary>
@@ -148,13 +148,13 @@ How slowly can you sample a tone before it shows up at the wrong frequency, and 
 
    You should see a 200 Hz tone in gray, the samples taken of it in blue, and the spectrum of the samples to the right. Under the plots is a box of readouts, and under that a Sample rate (Hz) slider. The sample rate starts at 1000 Hz, so the box ends in `OK (fs > 2f)`. The `Nyquist` value in the box is half the sample rate.
 
-2. Before you move anything, work out the sample rate below which a 200 Hz tone aliases, and record it in the step 2 answer cell.
+2. Before you move anything, work out how fast you have to sample a 200 Hz tone so that it doesn't alias: the sample rate you have to be above. Record it in the step 2 answer cell.
 
 3. Drag Sample rate (Hz) down slowly until the box changes, then set it to 250 Hz.
 
-   You should see the box switch to `ALIASED → appears as … Hz` once the sample rate drops below 400 Hz, a slow green sine labelled apparent appear over the samples, and the spectrum's peak fold below the Nyquist value.
+   You should see the box switch to `ALIASED → appears as … Hz` once the sample rate is down to 400 Hz. A slow green sine labelled `apparent` appears over the samples, and the spectrum's peak folds below the Nyquist value.
 
-   Record the frequency that the box gives at 250 Hz in the step 3 answer cell. In the cell under it, write the sample rate below which the box switched, and whether it matches your prediction.
+   Record the frequency that the box gives at 250 Hz in the step 3 answer cell. In the cell under it, write the sample rate at which the box switched, and whether it matches your prediction.
 
 4. At 250 Hz, F11 showed the 200 Hz tone as 50 Hz, which is 250 − 200. That's a general rule: a tone between half the sample rate and the sample rate shows up at the sample rate minus the tone's frequency. The step 4 cell samples a 900 Hz tone twice, at 5000 Hz and at 1000 Hz. Use the rule to predict the frequency that the 1000 Hz samples will seem to have, and record it in the answer cell above the step 4 cell.
 
@@ -180,7 +180,7 @@ What happens to a peak when the window doesn't hold a whole number of cycles, an
 
 3. Leave it at 5.3, and tick Hann window.
 
-   You should see the skirts, the smeared energy on either side of the peak, drop.
+   You should see the smeared energy on either side of the peak go down.
 
    Why do spectra measured on a real bench look soft instead of like textbook sticks? If you want to, write your answer in the notebook's optional answer cell.
 
@@ -205,12 +205,12 @@ Do your code and your measurements give the results the lab's own code does?
 
    - A peak's height in dB (Part 1, step 3) passes within 0.3 dB, which is about as close as you can read it after zooming in.
    - A frequency off F7 (Part 1, step 5) passes within 5%, and a time off a plot (Part 4, step 5) within 5% or 0.15 ms, whichever is more.
-   - The hidden tone (Part 2, step 2) passes within 5 Hz, half the spacing of the values in F8's spectrum.
-   - A number from a box (Part 3, step 2, and Part 4, step 3) has to match the box to within its last printed digit.
-   - Your predictions (Part 1, step 1, Part 3, step 3, and Part 4, steps 2 and 4) only have to be filled in: any number counts.
+   - Your reading of the hidden tone (Part 2, step 2) passes within 5 Hz, half the spacing of the values in F8's spectrum.
+   - A number from a box (Part 3, step 2; Part 4, step 3) has to match the box to within its last printed digit.
+   - Your predictions (Part 1, step 1; Part 3, step 3; Part 4, steps 2 and 4) only have to be filled in: any number counts.
    - Nothing in Part 5 is checked.
 
-   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error, the report starts with an `ERROR` line that names the cell, and any `ERROR` line makes the result `FAIL`. The result is `PASS` only when there are no `ERROR` lines and every other line is `PASS`.
+   You should see one line for each check, starting `PASS`, `FAIL` or `EMPTY`, and a last line starting `Result:`. `EMPTY` means an answer is still `None`. If a cell stopped with an error in the checker's run, the report starts with an `ERROR` line that names the cell, and the result is `FAIL`. The result is `PASS` only when there's no `ERROR` line and every other line is `PASS`.
 
    ![The checker's output in VS Code](../assets/img/vscode-lab-03-checker.png){fig-alt="TO BE WRITTEN FROM THE SCREENSHOT"}
 
@@ -229,7 +229,7 @@ When you've finished for the day, close VS Code: **File → Exit**, or **Code �
 1. Why is the E5 peak 6.6 dB below A4 and not 6.0 dB? (Answered in Part 1, step 3.)
 2. Why can't a 0.1 s recording place the hidden tone any closer than about 5 Hz? (Answered in Part 2, step 4.)
 3. Why does clipping with $\tanh$ add only odd harmonics? (Answered in Part 3, step 2.)
-4. Below what sample rate does a 200 Hz tone alias? (Answered in Part 4, steps 2 and 3.)
+4. How fast do you have to sample a 200 Hz tone so that it doesn't alias? (Answered in Part 4, steps 2 and 3.)
 
 ### Submit
 

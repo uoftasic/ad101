@@ -28,9 +28,9 @@ cd labs/lab-03-spectrum-detective
 |----|----------|-----------------|
 | F7 | Twin panel: five test signals in time and in frequency | `twin_panel()` |
 | F8 | Hidden-tone hunt: a quiet tone under noise | `hidden_tone_hunt()` |
-| F9 | Distortion and THD | `distortion_meter()` |
-| F10 | Spectral leakage (optional Part 5) | `leakage_explorer()` |
-| F11 | Sampling and aliasing | `aliasing_explorer()` |
+| F9 | Distortion meter: a sine clipped by tanh, its harmonics and its THD | `distortion_meter()` |
+| F10 | Leakage explorer, with and without a Hann window (optional Part 5) | `leakage_explorer()` |
+| F11 | Aliasing explorer: a 200 Hz tone sampled at a rate you choose | `aliasing_explorer()` |
 
 ## Files
 
