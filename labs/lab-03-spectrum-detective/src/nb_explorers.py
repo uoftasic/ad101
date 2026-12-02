@@ -163,6 +163,12 @@ def f11_text(values, fs):
 # ---------------------------------------------------------------------------
 
 
+def _long_label(s):
+    """Widen a slider's label, so that a name such as Gain (into tanh) isn't cut off."""
+    s.style.description_width = "125px"
+    return s
+
+
 def _checkbox(description, value):
     return widgets.Checkbox(value=value, description=description, indent=False,
                             layout=widgets.Layout(width="130px"))
@@ -179,7 +185,7 @@ def build_f7():
     ax_t.set_xlabel("Time (ms)")
     ax_t.set_ylabel("Voltage (V)")
     ax_f.set_xlabel("Frequency (Hz)")
-    fig.subplots_adjust(left=0.1, right=0.97, bottom=0.1, top=0.93, hspace=0.45)
+    fig.subplots_adjust(left=0.13, right=0.97, bottom=0.1, top=0.93, hspace=0.45)
     v = f7_values()
     (lt,) = ax_t.plot(T * 1e3, v["y"], color=COLORS["signal"], lw=1.2)
     (lf,) = ax_f.plot(v["freqs"], v["mag"], color=COLORS["spectrum"], lw=1.2)
@@ -228,7 +234,7 @@ def build_f8():
     ax_f.set_xlim(0, 1000)
     ax_f.set_ylim(-80, 5)
     fig.text(0.5, 0.015, "Tip: look for a narrow peak above the noise floor.", ha="center", fontsize=9)
-    fig.subplots_adjust(left=0.1, right=0.97, bottom=0.14, top=0.93, hspace=0.45)
+    fig.subplots_adjust(left=0.13, right=0.97, bottom=0.14, top=0.93, hspace=0.45)
     v = f8_values()
     (lt,) = ax_t.plot(T * 1e3, v["y"], color=COLORS["signal"], lw=0.8)
     (lf,) = ax_f.plot(v["freqs"], v["db"], color=COLORS["spectrum"], lw=1.0)
@@ -249,7 +255,7 @@ def build_f8():
 def build_f9():
     """F9, the distortion meter. Returns (widget, figure, sliders)."""
     fig = new_figure((8, 3.6))
-    ax_t = fig.add_axes([0.09, 0.15, 0.56, 0.75])
+    ax_t = fig.add_axes([0.12, 0.15, 0.53, 0.75])
     ax_f = fig.add_axes([0.73, 0.15, 0.25, 0.75])
     for ax in (ax_t, ax_f):
         house_style(ax)
@@ -267,7 +273,7 @@ def build_f9():
     stems = ax_f.stem(v["ns"], v["amps"], linefmt=COLORS["spectrum"], markerfmt="o", basefmt=" ")
     readout = readout_box(ax_t)
 
-    s_g = slider("Gain (into tanh)", 0.5, 8.0, 1.5, 0.1, ".1f")
+    s_g = _long_label(slider("Gain (into tanh)", 0.5, 8.0, 1.5, 0.1, ".1f"))
 
     def update(_=None):
         v = f9_values(s_g.value)
@@ -290,7 +296,7 @@ def build_f10():
     ax.set_ylabel("Magnitude (dB)")
     ax.set_xlim(0, 600)
     ax.set_ylim(-80, 5)
-    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.15, top=0.9)
+    fig.subplots_adjust(left=0.12, right=0.98, bottom=0.15, top=0.9)
     v = f10_values()
     (line,) = ax.plot(v["freqs"], v["db"], color=COLORS["spectrum"], lw=1.2)
     ax.axvline(200.0, color=COLORS["marker"], ls="--", alpha=0.6, label="200 Hz")
@@ -298,7 +304,7 @@ def build_f10():
     tip = ax.text(0.98, 0.95, "", transform=ax.transAxes, ha="right", va="top", fontsize=9,
                   bbox=dict(boxstyle="round", facecolor="wheat", alpha=0.7))
 
-    s_cycles = slider("Cycles in window", 3.0, 12.0, 5.0, 0.1, ".1f")
+    s_cycles = _long_label(slider("Cycles in window", 3.0, 12.0, 5.0, 0.1, ".1f"))
     hann = _checkbox("Hann window", False)
 
     def update(_=None):
@@ -316,7 +322,7 @@ def build_f10():
 def build_f11():
     """F11, sampling and aliasing. Returns (widget, figure, sliders)."""
     fig = new_figure((8, 3.9))
-    ax_t = fig.add_axes([0.09, 0.25, 0.56, 0.66])
+    ax_t = fig.add_axes([0.12, 0.25, 0.53, 0.66])
     ax_s = fig.add_axes([0.73, 0.25, 0.25, 0.66])
     for ax in (ax_t, ax_s):
         house_style(ax)
@@ -337,7 +343,7 @@ def build_f11():
     ax_s.set_xlabel("Hz")
     readout = _readout_below(fig)
 
-    s_fs = slider("Sample rate (Hz)", 50.0, 1000.0, 1000.0, 10.0, ".0f")
+    s_fs = _long_label(slider("Sample rate (Hz)", 50.0, 1000.0, 1000.0, 10.0, ".0f"))
 
     def update(_=None):
         fs = s_fs.value
