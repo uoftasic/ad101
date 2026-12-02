@@ -27,6 +27,7 @@ cd labs/lab-05-signal-workshop
 | `lab-05.ipynb` | The lab: the functions to write, with blanks marked `# TODO`, and answer cells |
 | `src/blanks.py` | Gives the setup cell the `___` blank from `labs/common/blanks.py`, which stops a cell with a message naming the line still to fill in |
 | `src/check.py` | Lab 05's checks, with their values, tolerances and hints. `labs/common/checker.py` runs a copy of the notebook from the top and checks its code and answers against them |
+| `src/kernel_fix.py` | Imported by the Setup cell: applies `labs/common/kernel_fix.py`, which works around a bug in ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0) that can leave a cell running while the kernel sits idle. It does nothing with ipykernel 7.4 or later |
 | `src/_path.py` | Adds `labs/` to `sys.path` so `from common.adsig import ...` works |
 | `solutions/lab-05-solution.ipynb` | Worked answers, for after the lab. Its WAV files go into `solutions/results/` |
 | `requirements.txt` | numpy, matplotlib, JupyterLab, ipywidgets, ipympl and nbclient, already inside IIC-OSIC-TOOLS |
