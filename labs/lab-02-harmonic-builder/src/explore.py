@@ -148,7 +148,10 @@ def _build_f6(fig, t, fs):
     )
 
     def update(_=None):
-        y = pulse_train(t, amplitude=1.0, frequency=f0, duty=s_duty.val)
+        # The slider gives 0.7500000000000001 for 0.75, which would add a
+        # sample to every pulse.
+        duty = round(s_duty.val, 2)
+        y = pulse_train(t, amplitude=1.0, frequency=f0, duty=duty)
         l_t.set_ydata(y)
         freqs, mag = spectrum(y, fs)
         # Show first ~10 harmonics as stems
@@ -166,8 +169,9 @@ def _build_f6(fig, t, fs):
         ax_s.set_title("Spectrum")
         ax_s.set_xlim(-0.5, 10.5)
         ax_s.set_ylim(0, 1.1)
-        tip = "even harmonics GONE (50% duty)" if abs(s_duty.val - 0.5) < 0.01 else "even harmonics PRESENT"
-        note.set_text(f"duty = {s_duty.val:.0%}   →   {tip}")
+        ax_s.set_xticks(range(0, 11))
+        tip = "even harmonics GONE (50% duty)" if abs(duty - 0.5) < 0.01 else "even harmonics PRESENT"
+        note.set_text(f"duty = {duty:.0%}   →   {tip}")
         fig.canvas.draw_idle()
 
     s_duty.on_changed(update)
