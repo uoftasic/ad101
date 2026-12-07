@@ -75,14 +75,14 @@ If you haven't set up the workbench, do [IC101 Lab 03](https://uoftasic.com/ic10
    ```text
    === AD101 environment check ===
    Python: 3.12.3  (/usr/bin/python3)
-   OK   numpy 2.5.2
-   OK   matplotlib 3.11.1
+   OK   numpy 2.5.5
+   OK   matplotlib 3.11.2
    OK   adsig smoke: peak ≈ 100 Hz (expect ~100)
 
    === All checks passed ===
    ```
 
-   We checked the outputs in Labs 01–05 with these numpy and matplotlib versions, in the IIC-OSIC-TOOLS 2026.08 image that the workbench runs. If your versions differ and a number disagrees with these pages, the difference may come from the version rather than from your code. `adsig` is the course's small signal library, in `labs/common/`, and the explorers use it, so the `adsig smoke` line checks that it works.
+   We checked the outputs in Labs 01–05 with these numpy and matplotlib versions, in the IIC-OSIC-TOOLS 2026.11 image that the workbench runs. If your versions differ and a number disagrees with these pages, the difference may come from the version rather than from your code. `adsig` is the course's small signal library, in `labs/common/`, and the explorers use it, so the `adsig smoke` line checks that it works.
 
    If `check_env.py` prints `FAIL numpy` or `FAIL matplotlib`, run `pip install --user numpy matplotlib` in the same terminal, then run `check_env.py` again. The packages are installed inside the container rather than in your `workspace` folder, so you'll have to repeat the install after a rebuild of the container. For anything else about VS Code, Docker or `mod`, see IC101's [Troubleshooting](https://uoftasic.com/ic101/reference/troubleshooting.html) page.
 

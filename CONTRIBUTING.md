@@ -47,7 +47,7 @@ Do not put grades, solution keys, or PII under `docs/`. Prefer `labs/**/solution
 
 AD101's labs are Jupyter notebooks, and a new lab is written as one. Lab 01 is the one to copy: [`labs/lab-01-signal-explorer/`](labs/lab-01-signal-explorer/) and its page, [`docs/labs/lab-01-signal-explorer-overview.md`](docs/labs/lab-01-signal-explorer-overview.md). This section lists what a notebook lab has, and the conventions that the shared checker depends on.
 
-Students run the notebooks in the UofT ASIC workbench, which IC101's [The workbench in VS Code](https://uoftasic.com/ic101/guide/workbench.html) explains: VS Code attached to the Dev Container of their `workspace` folder. The container runs `hpretl/iic-osic-tools-devcontainer:2026.08`, the IIC-OSIC-TOOLS image `hpretl/iic-osic-tools:2026.08` with a user added, and both images have every package the notebooks need. The workspace folder is `/foss/designs` in the container, and `mod add ad101` clones this course into its `modules/ad101` folder. VS Code saves a notebook about a second after the student stops typing, and the checker reads that saved file.
+Students run the notebooks in the UofT ASIC workbench, which IC101's [The workbench in VS Code](https://uoftasic.com/ic101/guide/workbench.html) explains: VS Code attached to the Dev Container of their `workspace` folder. The container runs `hpretl/iic-osic-tools-devcontainer:2026.11`, the IIC-OSIC-TOOLS image `hpretl/iic-osic-tools:2026.11` with a user added, and both images have every package the notebooks need. The workspace folder is `/foss/designs` in the container, and `mod add ad101` clones this course into its `modules/ad101` folder. VS Code saves a notebook about a second after the student stops typing, and the checker reads that saved file.
 
 ### Files
 
@@ -71,7 +71,7 @@ Every lab shares the files in `labs/common/`:
 | `adsig.py` | Signal generators, spectra, the RC filter and the plot style |
 | `blanks.py` | The `___` blank and `BlankError` |
 | `explorers.py` | Parts for explorers: an ipympl figure made without pyplot, the readout box, a slider, and the layout with the controls under the plot. Its docstring shows how an explorer fits together |
-| `kernel_fix.py` | A fix for a bug in ipykernel 7.0 to 7.3 that can leave a cell running while the kernel sits idle. The image has ipykernel 7.3.0. It does nothing with 7.4 or later |
+| `kernel_fix.py` | A fix for a bug in ipykernel 7.0 to 7.3 that can leave a cell running while the kernel sits idle. It does nothing with 7.4 or later, so it does nothing in the 2026.11 image, which has ipykernel 7.4.0; the 2026.08 image has 7.3.0 |
 | `notebook.py` | Runs a copy of a notebook in a fresh kernel and records the values that the checks need |
 | `checker.py` | The kinds of check, the tolerances for plot readings, the hints and the report |
 
@@ -172,7 +172,7 @@ Before you commit, run the checker on the solution notebook and on the empty stu
 
 ```bash
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/w \
-  -w /w/labs/lab-NN-short-name --entrypoint python3 hpretl/iic-osic-tools:2026.08 \
+  -w /w/labs/lab-NN-short-name --entrypoint python3 hpretl/iic-osic-tools:2026.11 \
   src/check.py solutions/lab-NN-solution.ipynb
 ```
 

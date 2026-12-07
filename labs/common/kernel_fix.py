@@ -1,7 +1,8 @@
 """A fix for a kernel bug that can hang a cell: ipykernel 7.0 to 7.3.
 
 Each lab's Setup cell imports it, through the lab's src/kernel_fix.py. In
-ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0), the kernel reads
+ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0; 2026.11 has 7.4.0,
+where apply() does nothing), the kernel reads
 requests from its shell socket through a ZMQStream but writes its replies to
 that socket directly. A request that
 arrives while a reply is being written can stay unread: the kernel sits idle,

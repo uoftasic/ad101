@@ -35,7 +35,7 @@ cd labs/lab-02-harmonic-builder
 | `lab-02.ipynb` | The lab: code cells with blanks marked `# TODO`, the explorers, and answer cells |
 | `src/nb_explorers.py` | F4/F5 and F6 for the notebook (ipympl figures with ipywidgets tick boxes and sliders), built from the parts in `labs/common/explorers.py` |
 | `src/blanks.py` | Gives the setup cell the `___` blank from `labs/common/blanks.py`, which stops a cell with a message naming the line still to fill in |
-| `src/kernel_fix.py` | Imported by the Setup cell: applies `labs/common/kernel_fix.py`, which works around a bug in ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0) that can leave a cell running while the kernel sits idle. It does nothing with ipykernel 7.4 or later |
+| `src/kernel_fix.py` | Imported by the Setup cell: applies `labs/common/kernel_fix.py`, which works around a bug in ipykernel 7.0 to 7.3 that can leave a cell running while the kernel sits idle. It does nothing with ipykernel 7.4 or later, so it does nothing in IIC-OSIC-TOOLS 2026.11, which has 7.4.0; it stays for the 2026.08 image, which has 7.3.0 |
 | `src/check.py` | Lab 02's checks, with their values, tolerances and hints. `labs/common/checker.py` runs a copy of the notebook from the top and checks its code and answers against them |
 | `src/explore.py` | Kept for maintainers only: an older version of the explorers, from before the notebook. The lab doesn't use it |
 | `src/export_figures.py` | Draws F4/F5 and F6 as the PNGs on the course site; `scripts/build_figures.py` runs it |
