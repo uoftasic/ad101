@@ -47,7 +47,7 @@ Do not put grades, solution keys, or PII under `docs/`. Prefer `labs/**/solution
 
 AD101's labs are Jupyter notebooks, and a new lab is written as one. Lab 01 is the one to copy: [`labs/lab-01-signal-explorer/`](labs/lab-01-signal-explorer/) and its page, [`docs/labs/lab-01-signal-explorer-overview.md`](docs/labs/lab-01-signal-explorer-overview.md). This section lists what a notebook lab has, and the conventions that the shared checker depends on.
 
-Students run the notebooks in the UofT ASIC workbench, which IC101's [The workbench in VS Code](https://uoftasic.com/ic101/guide/workbench.html) explains: VS Code attached to the Dev Container of their `workspace` folder. The container runs `hpretl/iic-osic-tools-devcontainer:2026.08`, the IIC-OSIC-TOOLS image `hpretl/iic-osic-tools:2026.08` with a user added, and both images have every package the notebooks need. The workspace folder is `/foss/designs` in the container, and `mod add ad101` clones this course into its `modules/ad101` folder. VS Code saves a notebook about a second after the student stops typing, and the checker reads that saved file.
+Students run the notebooks in the UofT ASIC workbench, which IC101's [The workbench in VS Code](https://uoftasic.com/ic101/guide/workbench.html) explains: VS Code attached to the Dev Container of their `workspace` folder. The container runs `hpretl/iic-osic-tools-devcontainer:2026.11`, the IIC-OSIC-TOOLS image `hpretl/iic-osic-tools:2026.11` with a user added, and both images have every package the notebooks need. The workspace folder is `/foss/designs` in the container, and `mod add ad101` clones this course into its `modules/ad101` folder. VS Code saves a notebook about a second after the student stops typing, and the checker reads that saved file.
 
 ### Files
 
@@ -58,7 +58,6 @@ Students run the notebooks in the UofT ASIC workbench, which IC101's [The workbe
 | `labs/<id>/src/check.py` | The lab's list of checks, which `labs/common/checker.py` runs |
 | `labs/<id>/src/nb_explorers.py` | The lab's explorers, and the functions that compute what they show. `check.py` uses the same functions for its expected values |
 | `labs/<id>/src/blanks.py` | Lets the setup cell import `___` from `labs/common/blanks.py`. Copy Lab 01's and change the notebook's name in its docstring |
-| `labs/<id>/src/kernel_fix.py` | Lets the setup cell apply `labs/common/kernel_fix.py`. Copy Lab 01's and change the notebook's name in its docstring |
 | `labs/<id>/src/_path.py` | Adds `labs/` to `sys.path`, so that the files in `src/` that import it can use `common`. Copy Lab 01's |
 | `labs/<id>/requirements.txt` | Copy Lab 01's: numpy and matplotlib, ipywidgets and ipympl for the explorers, nbclient for the checker, and jupyterlab |
 | `labs/<id>/README.md` | A link to the page, the commands, and the file list |
@@ -71,7 +70,6 @@ Every lab shares the files in `labs/common/`:
 | `adsig.py` | Signal generators, spectra, the RC filter and the plot style |
 | `blanks.py` | The `___` blank and `BlankError` |
 | `explorers.py` | Parts for explorers: an ipympl figure made without pyplot, the readout box, a slider, and the layout with the controls under the plot. Its docstring shows how an explorer fits together |
-| `kernel_fix.py` | A fix for a bug in ipykernel 7.0 to 7.3 that can leave a cell running while the kernel sits idle. The image has ipykernel 7.3.0. It does nothing with 7.4 or later |
 | `notebook.py` | Runs a copy of a notebook in a fresh kernel and records the values that the checks need |
 | `checker.py` | The kinds of check, the tolerances for plot readings, the hints and the report |
 
@@ -98,7 +96,6 @@ Start from a copy of Lab 01's notebook and replace its content. In order, it has
 
    import sys
    sys.path.insert(0, "src")       # the lab's explorer code is in src/
-   import kernel_fix               # works around a kernel bug that can hang a cell (src/kernel_fix.py)
    from nb_explorers import sine_explorer, signal_zoo, two_signal_comparator
    from blanks import ___          # lets a cell with an unfilled blank stop with a clear message
    ```
@@ -114,8 +111,6 @@ Start from a copy of Lab 01's notebook and replace its content. In order, it has
 Every cell needs an id (the notebook is nbformat 4.5). The checker finds a code cell that it checks by its id first, and by its first line if the id has changed, so only those ids matter to it. VS Code doesn't show cell ids or let you choose them, so write them into the `.ipynb` file. Lab 01 gives each cell a short name: `setup`, `measure-sine`, `f1`, `answer-p3s2`, `written-p3s2`. Save the notebook with no outputs and no execution counts: `jupyter nbconvert --clear-output --inplace lab-NN.ipynb` clears them and keeps the ids.
 
 Draw plots as Lab 01 does. With `%matplotlib widget` in the setup cell, each `plt.show()` makes an interactive ipympl figure, which the student can zoom and read times off with the pointer readout, and the explorers are ipympl figures too. Each of these figures sends the kernel messages of its own while Run All goes on, so don't add a plot that the step doesn't need.
-
-Keep `import kernel_fix` in the setup cell for as long as the image has ipykernel below 7.4. In ipykernel 7.3.0, a request that arrives while the kernel is sending a reply can stay unread (ipython/ipykernel#1529), so VS Code shows a cell as running while the kernel sits idle. The figures' messages make that much more likely: in testing, Restart, then Run All, stopped this way in 3 of 17 runs without the fix and in none of 20 with it.
 
 Don't switch a cell to `%matplotlib inline` while the notebook imports ipympl, directly or through `nb_explorers`. Importing ipympl after matplotlib sets its own backend again and quietly undoes the switch.
 
@@ -172,7 +167,7 @@ Before you commit, run the checker on the solution notebook and on the empty stu
 
 ```bash
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/w \
-  -w /w/labs/lab-NN-short-name --entrypoint python3 hpretl/iic-osic-tools:2026.08 \
+  -w /w/labs/lab-NN-short-name --entrypoint python3 hpretl/iic-osic-tools:2026.11 \
   src/check.py solutions/lab-NN-solution.ipynb
 ```
 

@@ -37,7 +37,6 @@ cd labs/lab-03-spectrum-detective
 | `lab-03.ipynb` | The lab: code cells with blanks marked `# TODO`, the explorers, and answer cells |
 | `src/nb_explorers.py` | F7 to F11 for the notebook (ipympl figures with ipywidgets controls), built from the parts in `labs/common/explorers.py`; also F7's test signals, F8's hidden tone, and `hidden_signal()` for the Part 2, step 3 cell |
 | `src/blanks.py` | Gives the setup cell the `___` blank from `labs/common/blanks.py`, which stops a cell with a message naming the line still to fill in |
-| `src/kernel_fix.py` | Imported by the Setup cell: applies `labs/common/kernel_fix.py`, which works around a bug in ipykernel 7.0 to 7.3 (IIC-OSIC-TOOLS 2026.08 has 7.3.0) that can leave a cell running while the kernel sits idle. It does nothing with ipykernel 7.4 or later |
 | `src/check.py` | Lab 03's checks, with their values, tolerances and hints. `labs/common/checker.py` runs a copy of the notebook from the top and checks its code and answers against them |
 | `src/explore.py` | Kept for maintainers only: an older version of the explorers, from before the notebook. The lab doesn't use it |
 | `src/export_figures.py` | Draws F7, F9, F10 and F11 as the PNGs on the course site (not F8, which would show where the hidden tone is); `scripts/build_figures.py` runs it |
